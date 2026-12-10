@@ -30,7 +30,7 @@ export class Home {
   protected readonly lessonsDone = computed(() => LESSONS.filter((x) => this.p.doneLessons().has(x.id)).length);
 
   protected readonly facts: UiKey[] = [
-    'fact.passing', 'fact.domains', 'fact.weight', 'fact.duration', 'fact.check', 'fact.replace', 'fact.renew',
+    'fact.passing', 'fact.domains', 'fact.weight', 'fact.duration', 'fact.lang', 'fact.check', 'fact.practice', 'fact.replace', 'fact.renew',
   ];
 
   protected readonly domains = [

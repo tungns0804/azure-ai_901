@@ -26,6 +26,16 @@
       </ul>
     </section>
 
+    <!-- In plain words -->
+    @if (x.plain?.length) {
+      <section class="card plain">
+        <h2><app-icon name="bulb" /> {{ i18n.t('lesson.plain') }}</h2>
+        <ul class="lines">
+          @for (pl of x.plain; track $index) { <li>{{ i18n.p(pl) }}</li> }
+        </ul>
+      </section>
+    }
+
     <!-- Sections -->
     @for (s of x.sections; track $index; let i = $index) {
       <section class="card block">
@@ -76,6 +86,10 @@
             @if (s.note) {
               <div class="note"><app-icon name="bulb" [size]="18" /><span>{{ i18n.p(s.note) }}</span></div>
             }
+
+            @if (s.diagram) {
+              <app-diagram [name]="s.diagram" />
+            }
           </div>
           @if (s.illo && i > 0) {
             <app-illo [name]="s.illo" class="side-illo" />
@@ -100,9 +114,22 @@
       </section>
     </div>
 
+    <!-- Official sources -->
+    @if (x.refs?.length) {
+      <section class="card refs">
+        <h2><app-icon name="book" /> {{ i18n.t('lesson.refs') }}</h2>
+        <ul class="ref-list">
+          @for (r of x.refs; track r.url) {
+            <li><a [href]="r.url" target="_blank" rel="noopener">{{ r.title }} <app-icon name="arrowRight" [size]="14" /></a></li>
+          }
+        </ul>
+        <p class="muted small">{{ i18n.t('lesson.refsNote') }}</p>
+      </section>
+    }
+
     <!-- Actions -->
     <section class="card actions">
-      <button type="button" class="btn" [class.success]="done()" (click)="p.toggleLesson(x.id)">
+      <button type="button" class="btn" [class.success]="done()" (click)="toggleDone(x.id)">
         <app-icon [name]="done() ? 'check' : 'flag'" [size]="16" />
         {{ done() ? i18n.t('lesson.learned') : i18n.t('lesson.markDone') }}
       </button>

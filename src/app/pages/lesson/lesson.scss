@@ -36,3 +36,15 @@ h2 { display: flex; align-items: center; gap: 8px; }
   .right { text-align: right; align-items: flex-end; }
   @media (max-width: 560px) { grid-template-columns: 1fr; }
 }
+
+.plain {
+  border: 0;
+  background: linear-gradient(135deg, var(--primary-soft), color-mix(in srgb, var(--primary-2) 12%, var(--surface)));
+  .lines li { background: var(--surface); font-weight: 550; }
+}
+.block-main app-diagram { margin-top: 4px; }
+.refs {
+  .ref-list { list-style: none; margin: 0 0 10px; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  a { display: inline-flex; align-items: center; gap: 6px; font-weight: 650; }
+  a:hover { text-decoration: underline; }
+}

@@ -27,6 +27,26 @@ export type IlloName =
   | 'quiz'
   | 'summary';
 
+export type DiagramName =
+  | 'next-token'
+  | 'rag'
+  | 'rai-stages'
+  | 'temperature'
+  | 'text-pipeline'
+  | 'speech-pipeline'
+  | 'vision-tasks'
+  | 'diffusion'
+  | 'extraction'
+  | 'foundry-flow'
+  | 'chat-history'
+  | 'agent-loop'
+  | 'cu-flow';
+
+export interface Ref {
+  title: string;
+  url: string;
+}
+
 export interface Term {
   term: L;
   def: L;
@@ -41,6 +61,8 @@ export interface Section {
   code?: { lang: string; src: string; caption?: L };
   note?: L;
   illo?: IlloName;
+  /** Animated, step-by-step concept diagram shown under the section. */
+  diagram?: DiagramName;
 }
 
 export interface Lesson {
@@ -52,9 +74,13 @@ export interface Lesson {
   minutes: number;
   illo: IlloName;
   objectives: L[];
+  /** "In plain words": an everyday explanation shown before the details. One idea per line. */
+  plain?: L[];
   sections: Section[];
   keyPoints: L[];
   examTips: L[];
+  /** Official Microsoft Learn sources for this lesson. */
+  refs?: Ref[];
 }
 
 export interface Question {

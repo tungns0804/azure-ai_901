@@ -310,7 +310,7 @@ button { font: inherit; color: inherit; }
     inset: auto 0 0 0;
     z-index: 20;
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(6, 1fr);
     padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
     background: color-mix(in srgb, var(--surface) 92%, transparent);
     backdrop-filter: blur(12px);
@@ -726,4 +726,72 @@ table.tbl {
 /* Very small phones: keep the top bar on one line */
 @media (max-width: 420px) {
   .topbar .brand strong { display: none; }
+}
+
+/* ── Loading: route progress bar, spinner, toasts, splash */
+.route-bar {
+  position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 100;
+  pointer-events: none; opacity: 0; transition: opacity 0.3s 0.1s;
+  i {
+    display: block; height: 100%; width: 40%;
+    background: linear-gradient(90deg, var(--primary), var(--primary-2), var(--accent));
+    box-shadow: 0 0 10px var(--primary);
+    animation: route-slide 1s ease-in-out infinite;
+  }
+  &.on { opacity: 1; transition-delay: 0s; }
+}
+@keyframes route-slide {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(260%); }
+}
+
+.content { position: relative; }
+.content.busy > :not(.route-spinner) { opacity: 0.45; filter: blur(1px); transition: opacity 0.2s, filter 0.2s; pointer-events: none; }
+.route-spinner {
+  position: absolute; top: 120px; left: 50%; transform: translateX(-50%); z-index: 5;
+  display: flex; align-items: center; gap: 12px; padding: 12px 18px; border-radius: 999px;
+  background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-lg);
+  font-weight: 700; font-size: 0.9rem;
+}
+.spinner {
+  width: 22px; height: 22px; border-radius: 50%; flex: none;
+  border: 3px solid var(--primary-soft); border-top-color: var(--primary);
+  animation: spin 0.8s linear infinite;
+  &.lg { width: 44px; height: 44px; border-width: 4px; }
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.toasts {
+  position: fixed; right: 20px; bottom: 20px; z-index: 90;
+  display: flex; flex-direction: column; gap: 8px; align-items: flex-end;
+  @media (max-width: 900px) { right: 12px; left: 12px; bottom: 86px; align-items: stretch; }
+}
+.toast {
+  display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 14px;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+  box-shadow: var(--shadow-lg); font-weight: 650; font-size: 0.9rem; cursor: pointer; text-align: left;
+  animation: toast-in 0.35s cubic-bezier(0.2, 1.2, 0.4, 1) both;
+  border-left: 4px solid var(--success);
+  .icon { color: var(--success); }
+  &.info { border-left-color: var(--primary); .icon { color: var(--primary); } }
+  &.warn { border-left-color: var(--warn); .icon { color: var(--warn); } }
+}
+@keyframes toast-in { from { opacity: 0; transform: translateY(12px) scale(0.96); } }
+
+/* Shown by index.html before Angular starts */
+.splash {
+  position: fixed; inset: 0; display: grid; place-items: center; align-content: center; gap: 18px;
+  font-family: var(--font); color: var(--muted); font-weight: 600;
+  .logo {
+    width: 64px; height: 64px; border-radius: 18px; display: grid; place-items: center;
+    background: linear-gradient(135deg, var(--primary), var(--primary-2)); color: var(--on-primary);
+    font-weight: 800; font-size: 1.1rem; animation: il-pulse 1.4s ease-in-out infinite;
+  }
+}
+
+/* Busy overlay used while an exam is being graded */
+.grading {
+  position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; align-content: center; gap: 16px;
+  background: color-mix(in srgb, var(--bg) 70%, transparent); backdrop-filter: blur(4px);
+  font-weight: 700; font-size: 1.05rem; animation: page-in 0.2s ease both;
 }

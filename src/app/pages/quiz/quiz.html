@@ -1,3 +1,9 @@
+@if (grading()) {
+  <div class="grading" role="status">
+    <span class="spinner lg"></span>
+    <span>{{ i18n.t('quiz.grading') }}</span>
+  </div>
+}
 <div class="page">
   @if (!items().length) {
     <!-- Empty -->

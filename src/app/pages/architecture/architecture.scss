@@ -1,0 +1,21 @@
+h2, h3 { display: flex; align-items: center; gap: 8px; }
+.vs { margin-bottom: 20px; }
+.vs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; margin: 12px 0; }
+.vs-head { display: flex; align-items: center; gap: 8px; font-weight: 800; padding: 6px 4px; }
+.vs-head.ai { color: var(--muted); }
+.vs-head.az { color: var(--primary); }
+.vs-cell { padding: 10px 14px; border-radius: 12px; font-size: 0.92rem; }
+.vs-cell.ai { background: var(--surface-2); color: var(--muted); }
+.vs-cell.az { background: var(--primary-soft); font-weight: 600; }
+@media (max-width: 600px) { .vs-grid { grid-template-columns: 1fr; } .vs-head.az { margin-top: 8px; } }
+
+.picker { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+.pick {
+  padding: 10px 16px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface);
+  font-weight: 700; font-size: 0.88rem; cursor: pointer; transition: background 0.2s, color 0.2s;
+  &.on { background: linear-gradient(135deg, var(--primary), var(--primary-2)); color: var(--on-primary); border-color: transparent; }
+}
+.scenario > p { margin-bottom: 14px; }
+.below { margin-top: 20px; }
+.flow { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 8px; li::marker { color: var(--primary); font-weight: 800; } }
+.related { margin-top: 12px; }

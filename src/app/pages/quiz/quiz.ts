@@ -17,6 +17,7 @@ import { QUESTIONS, domainOf, getLesson, questionsFor } from '../../data/content
 import { UiKey } from '../../data/ui-text';
 import { Icon } from '../../shared/icon';
 import { Illo } from '../../shared/illo';
+import { ToastService } from '../../core/toast.service';
 
 const MOCK_D1 = 17;
 const MOCK_D2 = 23;
@@ -69,6 +70,9 @@ export class Quiz {
   protected readonly timedOut = signal(false);
   protected readonly remaining = signal(MOCK_SECONDS);
   protected readonly onlyWrong = signal(false);
+  /** Short "grading" state so the user sees the submit is being processed. */
+  protected readonly grading = signal(false);
+  private readonly toast = inject(ToastService);
   private startedAt = Date.now();
   private secondsUsed = 0;
   private timer?: ReturnType<typeof setInterval>;
@@ -198,8 +202,17 @@ export class Quiz {
   }
 
   protected finish(): void {
-    if (this.finished()) return;
+    if (this.finished() || this.grading()) return;
     clearInterval(this.timer);
+    this.grading.set(true);
+    setTimeout(() => {
+      this.grading.set(false);
+      this.complete();
+      this.toast.show(this.i18n.t('toast.submitted'), 'trophy');
+    }, 700);
+  }
+
+  private complete(): void {
     this.secondsUsed = Math.round((Date.now() - this.startedAt) / 1000);
     this.finished.set(true);
     const r = this.results();
@@ -225,6 +238,7 @@ export class Quiz {
   }
 
   protected restart(): void {
+    this.grading.set(false);
     this.finished.set(false);
     this.timedOut.set(false);
     this.confirming.set(false);

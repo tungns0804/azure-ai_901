@@ -6,6 +6,7 @@ import { domainOf, LESSONS, QUESTIONS, questionsFor } from '../../data/content';
 import { UiKey } from '../../data/ui-text';
 import { Icon, IconName } from '../../shared/icon';
 import { Illo } from '../../shared/illo';
+import { ToastService } from '../../core/toast.service';
 
 interface Mode {
   id: string;
@@ -38,6 +39,13 @@ export class Practice {
 
   /** Last 12 attempts, oldest first, for the mini chart. */
   protected readonly chart = computed(() => this.p.attempts().slice(0, 12).reverse());
+
+  private readonly toast = inject(ToastService);
+
+  protected clear(): void {
+    this.p.clearAttempts();
+    this.toast.show(this.i18n.t('toast.cleared'), 'trash', 'info');
+  }
 
   protected pct(a: { correct: number; total: number }): number {
     return Math.round((a.correct / a.total) * 100);

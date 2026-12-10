@@ -1,3 +1,5 @@
+<div class="route-bar" [class.on]="loading.navigating()" role="progressbar" aria-hidden="true"><i></i></div>
+
 <div class="shell">
   <aside class="sidebar">
     <a class="brand" routerLink="/">
@@ -37,7 +39,13 @@
       <app-prefs [compact]="true" />
     </header>
 
-    <main class="content">
+    <main class="content" [class.busy]="loading.slow()" [attr.aria-busy]="loading.navigating()">
+      @if (loading.slow()) {
+        <div class="route-spinner" role="status">
+          <span class="spinner"></span>
+          <span>{{ i18n.t('common.loading') }}</span>
+        </div>
+      }
       <router-outlet />
     </main>
   </div>
@@ -50,4 +58,13 @@
       </a>
     }
   </nav>
+</div>
+
+<div class="toasts" aria-live="polite">
+  @for (t of toast.toasts(); track t.id) {
+    <button type="button" class="toast" [class]="'toast ' + t.kind" (click)="toast.dismiss(t.id)">
+      <app-icon [name]="t.icon" [size]="18" />
+      <span>{{ t.text }}</span>
+    </button>
+  }
 </div>

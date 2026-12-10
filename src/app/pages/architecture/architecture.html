@@ -1,0 +1,64 @@
+<div class="page">
+  <header class="page-head">
+    <div class="text">
+      <div class="eyebrow"><app-icon name="grid" [size]="16" /> {{ i18n.t('nav.arch') }}</div>
+      <h1>{{ i18n.t('arch.title') }}</h1>
+      <p class="sub">{{ i18n.t('arch.sub') }}</p>
+    </div>
+    <app-illo name="foundry" />
+  </header>
+
+  <!-- Just AI vs Azure -->
+  <section class="card vs">
+    <h2><app-icon name="layers" /> {{ i18n.t('arch.vs.title') }}</h2>
+    <div class="vs-grid">
+      <div class="vs-head ai"><app-icon name="sparkles" [size]="18" /> {{ i18n.t('arch.vs.ai') }}</div>
+      <div class="vs-head az"><app-icon name="cloud" [size]="18" /> {{ i18n.t('arch.vs.azure') }}</div>
+      @for (r of vs; track $index) {
+        <div class="vs-cell ai">{{ i18n.p(r.ai) }}</div>
+        <div class="vs-cell az">{{ i18n.p(r.azure) }}</div>
+      }
+    </div>
+    <p class="note small">
+      <app-icon name="bulb" [size]="16" />
+      <span>{{ i18n.lang() === 'vi'
+        ? 'AI-901 không kiểm tra thiết kế kiến trúc chi tiết (đó là phạm vi của các kỳ thi cấp Associate). Nhưng đề thi hay hỏi theo tình huống, và hiểu bức tranh tổng thể giúp bạn chọn đúng dịch vụ.'
+        : 'AI-901 does not test detailed architecture design (that belongs to the associate-level exams). But it asks scenario questions, and seeing the big picture helps you pick the right service.' }}</span>
+    </p>
+  </section>
+
+  <!-- Scenario picker -->
+  <div class="picker" role="tablist">
+    @for (a of archs; track a.id) {
+      <button type="button" role="tab" class="pick" [class.on]="selected() === a.id" [attr.aria-selected]="selected() === a.id" (click)="selected.set(a.id)">
+        {{ i18n.p(a.title) }}
+      </button>
+    }
+  </div>
+
+  <section class="card scenario">
+    <h2>{{ i18n.p(arch().title) }}</h2>
+    <p class="muted">{{ i18n.p(arch().scenario) }}</p>
+    <app-arch-player [arch]="arch()" />
+
+    <div class="grid c2 below">
+      <div>
+        <h3><app-icon name="list" [size]="18" /> {{ i18n.t('arch.flow') }}</h3>
+        <ol class="flow">
+          @for (f of arch().flow; track $index) { <li>{{ i18n.p(f.text) }}</li> }
+        </ol>
+      </div>
+      <div>
+        <h3><app-icon name="target" [size]="18" /> {{ i18n.t('arch.exam') }}</h3>
+        <ul class="lines tip">
+          @for (e of arch().exam; track $index) { <li>{{ i18n.p(e) }}</li> }
+        </ul>
+        @if (lesson(); as l) {
+          <a class="btn sm related" [routerLink]="['/learn', l.id]">
+            <app-icon name="book" [size]="14" /> {{ i18n.t('arch.related') }}: {{ i18n.p(l.title) }}
+          </a>
+        }
+      </div>
+    </div>
+  </section>
+</div>

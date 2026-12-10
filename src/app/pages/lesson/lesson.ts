@@ -6,10 +6,12 @@ import { LESSONS, getLesson, questionsFor } from '../../data/content';
 import { Icon } from '../../shared/icon';
 import { Illo } from '../../shared/illo';
 import { CodeBlock } from './code-block';
+import { Diagram } from '../../shared/diagram';
+import { ToastService } from '../../core/toast.service';
 
 @Component({
   selector: 'app-lesson',
-  imports: [RouterLink, Icon, Illo, CodeBlock],
+  imports: [RouterLink, Icon, Illo, CodeBlock, Diagram],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './lesson.html',
   styleUrl: './lesson.scss',
@@ -28,4 +30,12 @@ export class LessonPage {
   protected readonly qCount = computed(() => questionsFor(this.id() ?? '').length);
   protected readonly done = computed(() => this.p.doneLessons().has(this.id() ?? ''));
   protected readonly total = LESSONS.length;
+  private readonly toast = inject(ToastService);
+
+  protected toggleDone(id: string): void {
+    this.p.toggleLesson(id);
+    this.p.doneLessons().has(id)
+      ? this.toast.show(this.i18n.t('toast.lessonDone'), 'check')
+      : this.toast.show(this.i18n.t('toast.lessonUndo'), 'refresh', 'info');
+  }
 }

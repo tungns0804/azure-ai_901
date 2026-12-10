@@ -14,7 +14,7 @@ export const PICK_TABLE = [
   [l('Translate documents or text', 'Dịch tài liệu hoặc văn bản'), l('Azure Translator', 'Azure Translator')],
   [l('Ask questions about a photo', 'Hỏi đáp về một bức ảnh'), l('Multimodal model (GPT-4.1 / GPT-4o)', 'Model đa phương thức (GPT-4.1 / GPT-4o)')],
   [l('Boxes around objects / OCR at scale', 'Khung bao đối tượng / OCR quy mô lớn'), l('Azure Vision Image Analysis', 'Azure Vision Image Analysis')],
-  [l('Create an image from text', 'Tạo ảnh từ văn bản'), l('gpt-image-1 / DALL-E 3', 'gpt-image-1 / DALL-E 3')],
+  [l('Create an image from text', 'Tạo ảnh từ văn bản'), l('gpt-image-2 / gpt-image-1', 'gpt-image-2 / gpt-image-1')],
   [l('Fields from invoices, calls and videos', 'Trường dữ liệu từ hoá đơn, cuộc gọi và video'), l('Azure Content Understanding', 'Azure Content Understanding')],
   [l('Semantic search by meaning', 'Tìm kiếm theo ngữ nghĩa'), l('Embedding model (text-embedding-3)', 'Model embedding (text-embedding-3)')],
   [l('Block jailbreak attempts', 'Chặn tấn công jailbreak'), l('Content safety: Prompt Shields', 'Content safety: Prompt Shields')],

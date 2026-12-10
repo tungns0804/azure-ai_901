@@ -8,6 +8,7 @@ import { UiKey } from '../../data/ui-text';
 import { Icon } from '../../shared/icon';
 import { Illo } from '../../shared/illo';
 import { PlanTaskList } from './plan-task-list';
+import { ToastService } from '../../core/toast.service';
 
 @Component({
   selector: 'app-roadmap',
@@ -41,5 +42,24 @@ export class Roadmap {
 
   protected value(e: Event): string {
     return (e.target as HTMLInputElement).value;
+  }
+
+  private readonly toast = inject(ToastService);
+
+  protected toggle(day: number): void {
+    this.p.toggleDay(day);
+    this.p.doneDays().has(day)
+      ? this.toast.show(this.i18n.t('toast.dayDone', { n: day }), 'check')
+      : this.toast.show(this.i18n.t('toast.dayUndo', { n: day }), 'refresh', 'info');
+  }
+
+  protected setStart(e: Event): void {
+    this.p.setStartDate(this.value(e));
+    this.toast.show(this.i18n.t('toast.saved'), 'calendar', 'info');
+  }
+
+  protected setExam(e: Event): void {
+    this.p.setExamDate(this.value(e));
+    this.toast.show(this.i18n.t('toast.saved'), 'calendar', 'info');
   }
 }

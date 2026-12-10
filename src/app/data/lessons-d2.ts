@@ -15,6 +15,12 @@ export const LESSONS_D2: Lesson[] = [
       l('Deploy a model and chat with it in the portal.', 'Triển khai model và chat với nó trong portal.'),
       l('Write effective system and user prompts.', 'Viết system prompt và user prompt hiệu quả.'),
     ],
+    plain: [
+      l("Microsoft Foundry is a workshop. The resource is the building, a project is your workbench, and a deployment is a tool you have set up and labelled.", "Microsoft Foundry giống một xưởng làm việc. Resource là toà nhà, project là bàn làm việc của bạn, deployment là dụng cụ bạn đã lắp sẵn và dán nhãn."),
+      l("A system prompt is the briefing you give a new employee before their first customer.", "System prompt là lời dặn dò bạn đưa cho nhân viên mới trước khi họ gặp khách đầu tiên."),
+      l("The user prompt is what the customer actually says.", "User prompt là điều khách hàng thực sự nói."),
+      l("Good briefings are short and specific, and say what to do when unsure.", "Lời dặn tốt thì ngắn, cụ thể và nói rõ phải làm gì khi không chắc."),
+    ],
     sections: [
       {
         heading: l('Microsoft Foundry building blocks', 'Các thành phần của Microsoft Foundry'),
@@ -44,6 +50,7 @@ export const LESSONS_D2: Lesson[] = [
       },
       {
         heading: l('Deploy and test a model: the steps', 'Các bước triển khai và thử model'),
+        diagram: 'foundry-flow',
         points: [
           l('1. Sign in to the Foundry portal and create or open a project.', '1. Đăng nhập Foundry portal và tạo hoặc mở một project.'),
           l('2. Open the model catalog and choose a model, such as gpt-4.1.', '2. Mở danh mục model và chọn model, ví dụ gpt-4.1.'),
@@ -118,6 +125,11 @@ Return prices in USD.`,
       l('"Make the bot always reply in a formal tone" → change the system message.', '"Bot luôn trả lời trang trọng" → sửa system message.'),
       l('"The bot forgets earlier questions" → send the conversation history.', '"Bot quên câu hỏi trước" → gửi kèm lịch sử hội thoại.'),
     ],
+    refs: [
+      { title: "What is Microsoft Foundry?", url: "https://learn.microsoft.com/en-us/azure/ai-foundry/what-is-foundry" },
+      { title: "Prompt engineering techniques", url: "https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/prompt-engineering" },
+      { title: "Work with chat completions models", url: "https://learn.microsoft.com/en-us/azure/ai-foundry/openai/how-to/chatgpt" },
+    ],
   },
 
   // ───────────────────────────────────────── 10
@@ -134,6 +146,11 @@ Return prices in USD.`,
       l('Authenticate with Microsoft Entra ID.', 'Xác thực bằng Microsoft Entra ID.'),
       l('Write a chat loop that keeps conversation history.', 'Viết vòng lặp chat có giữ lịch sử hội thoại.'),
     ],
+    plain: [
+      l("The playground is a test drive. The SDK lets your own app drive the car.", "Playground là lái thử. SDK cho phép chính ứng dụng của bạn cầm lái."),
+      l("Your app needs two things: the address (project endpoint) and the name of the model to use (deployment name).", "Ứng dụng cần hai thứ: địa chỉ (endpoint của project) và tên model cần dùng (tên deployment)."),
+      l("A chat model has no memory. Your app keeps the conversation and sends it again every time.", "Model chat không có trí nhớ. Ứng dụng của bạn giữ cuộc hội thoại và gửi lại mỗi lần."),
+    ],
     sections: [
       {
         heading: l('What you need', 'Bạn cần gì'),
@@ -141,7 +158,8 @@ Return prices in USD.`,
         points: [
           l('The project endpoint, copied from the project overview page.', 'Endpoint của project, lấy ở trang tổng quan project.'),
           l('The deployment name of your model.', 'Tên deployment của model.'),
-          l('Python packages: azure-ai-projects, azure-identity, openai.', 'Các package Python: azure-ai-projects, azure-identity, openai.'),
+          l('Endpoint format: https://<resource>.services.ai.azure.com/api/projects/<project>', 'Định dạng endpoint: https://<resource>.services.ai.azure.com/api/projects/<project>'),
+          l('Python packages: azure-ai-projects (version 2.x), azure-identity and openai.', 'Các package Python: azure-ai-projects (phiên bản 2.x), azure-identity và openai.'),
           l('Signed in with az login so DefaultAzureCredential can find you.', 'Đăng nhập bằng az login để DefaultAzureCredential tìm được bạn.'),
         ],
         code: {
@@ -160,6 +178,7 @@ az login`,
       },
       {
         heading: l('A lightweight chat client', 'Một chat client gọn nhẹ'),
+        diagram: 'chat-history',
         code: {
           lang: 'python',
           src: `import os
@@ -215,18 +234,30 @@ while True:
         ],
       },
       {
-        heading: l('The Responses API', 'Responses API'),
+        heading: l('The Responses API (official quickstart)', 'Responses API (quickstart chính thức)'),
         points: [
-          l('Newer apps can use the Responses API instead of chat completions.', 'Ứng dụng mới có thể dùng Responses API thay cho chat completions.'),
-          l('It can keep state on the server with previous_response_id.', 'Nó có thể giữ trạng thái trên server bằng previous_response_id.'),
+          l("Microsoft's current Foundry quickstart uses the Responses API, not chat completions.", 'Quickstart Foundry hiện tại của Microsoft dùng Responses API, không dùng chat completions.'),
+          l('You pass input instead of a messages list.', 'Bạn truyền input thay cho danh sách messages.'),
+          l('The text is in response.output_text.', 'Văn bản nằm ở response.output_text.'),
+          l('Both styles appear in learning material, so recognise both.', 'Tài liệu học dùng cả hai kiểu, nên hãy nhận ra được cả hai.'),
         ],
         code: {
           lang: 'python',
-          src: `response = client.responses.create(
-    model="gpt-4.1",
-    input="Suggest three things to do in Da Nang.",
+          src: `from azure.identity import DefaultAzureCredential
+from azure.ai.projects import AIProjectClient
+
+project = AIProjectClient(
+    endpoint=FOUNDRY_PROJECT_ENDPOINT,
+    credential=DefaultAzureCredential(),
+)
+openai = project.get_openai_client()
+
+response = openai.responses.create(
+    model="gpt-5-mini",
+    input="What is the size of France in square miles?",
 )
 print(response.output_text)`,
+          caption: l('Adapted from the Microsoft Foundry quickstart.', 'Trích từ quickstart Microsoft Foundry.'),
         },
       },
       {
@@ -251,6 +282,11 @@ print(response.output_text)`,
       l('If a question asks how to keep context, the answer is to append messages to the history.', 'Nếu câu hỏi hỏi cách giữ ngữ cảnh, đáp án là thêm tin nhắn vào lịch sử.'),
       l('Prefer keyless (Entra ID) authentication when asked for the most secure option.', 'Ưu tiên xác thực không dùng khoá (Entra ID) khi được hỏi cách an toàn nhất.'),
     ],
+    refs: [
+      { title: "Microsoft Foundry SDK overview", url: "https://learn.microsoft.com/en-us/azure/ai-foundry/how-to/develop/sdk-overview" },
+      { title: "Quickstart: Get started with code in Microsoft Foundry", url: "https://learn.microsoft.com/en-us/azure/ai-foundry/quickstarts/get-started-code" },
+      { title: "Work with chat completions models", url: "https://learn.microsoft.com/en-us/azure/ai-foundry/openai/how-to/chatgpt" },
+    ],
   },
 
   // ───────────────────────────────────────── 11
@@ -261,15 +297,22 @@ print(response.output_text)`,
     illo: 'agent',
     minutes: 50,
     title: l('Build a single agent in Foundry', 'Xây dựng một agent trong Foundry'),
-    subtitle: l('Instructions, tools, threads and a client app', 'Chỉ dẫn, công cụ, thread và ứng dụng client'),
+    subtitle: l('Instructions, tools, conversations and a client app', 'Chỉ dẫn, công cụ, conversation và ứng dụng client'),
     objectives: [
       l('Describe the parts of an agent.', 'Mô tả các thành phần của agent.'),
       l('Create and test an agent in the portal.', 'Tạo và thử agent trong portal.'),
       l('Write a small client app that talks to the agent.', 'Viết ứng dụng client nhỏ để trò chuyện với agent.'),
     ],
+    plain: [
+      l("A chatbot answers. An agent gets things done.", "Chatbot thì trả lời. Agent thì làm việc."),
+      l("Picture a capable assistant with a phone and a computer. The model is their brain, the instructions are their job description, and the tools are the phone and the computer.", "Hãy hình dung một trợ lý giỏi có điện thoại và máy tính. Model là bộ não, chỉ dẫn là bản mô tả công việc, còn công cụ là điện thoại và máy tính."),
+      l("When you ask \"where is my order?\", they look it up in your system before answering.", "Khi bạn hỏi \"đơn hàng của tôi đâu?\", họ tra trong hệ thống của bạn rồi mới trả lời."),
+      l("The conversation is their notebook: everything said and done is written there.", "Conversation là cuốn sổ ghi chép: mọi điều đã nói và đã làm đều được ghi lại ở đó."),
+    ],
     sections: [
       {
         heading: l('What is an agent?', 'Agent là gì?'),
+        diagram: 'agent-loop',
         illo: 'agent',
         points: [
           l('An agent = model + instructions + tools.', 'Agent = model + chỉ dẫn + công cụ.'),
@@ -283,22 +326,26 @@ print(response.output_text)`,
         heading: l('Foundry Agent Service concepts', 'Khái niệm trong Foundry Agent Service'),
         terms: [
           {
-            term: l('Agent', 'Agent'),
-            def: l('The definition: model deployment, name, instructions and tools.', 'Bản định nghĩa: model deployment, tên, chỉ dẫn và công cụ.'),
+            term: l('Agent (version)', 'Agent (version)'),
+            def: l('The definition: model, instructions and tools. Each change creates a new version.', 'Bản định nghĩa: model, chỉ dẫn và công cụ. Mỗi lần sửa tạo ra một version mới.'),
           },
           {
-            term: l('Thread (conversation)', 'Thread (cuộc hội thoại)'),
-            def: l('Stores the messages of one conversation on the service.', 'Lưu các tin nhắn của một cuộc hội thoại trên dịch vụ.'),
+            term: l('Conversation', 'Conversation'),
+            def: l('Stores the history of one chat on the service.', 'Lưu lịch sử của một cuộc trò chuyện trên dịch vụ.'),
           },
           {
-            term: l('Message', 'Message'),
-            def: l('One user or agent turn inside a thread.', 'Một lượt của người dùng hoặc agent trong thread.'),
+            term: l('Item', 'Item'),
+            def: l('One entry in a conversation: a message, a tool call or a tool output.', 'Một mục trong conversation: tin nhắn, lần gọi công cụ hoặc kết quả công cụ.'),
           },
           {
-            term: l('Run', 'Run'),
-            def: l('One execution: the agent reads the thread, calls tools and replies.', 'Một lần thực thi: agent đọc thread, gọi công cụ và trả lời.'),
+            term: l('Response', 'Response'),
+            def: l('One execution: the agent reads the conversation, may call tools, and replies.', 'Một lần thực thi: agent đọc conversation, có thể gọi công cụ, rồi trả lời.'),
           },
         ],
+        note: l(
+          'Classic agents used threads, messages and runs. Mapping: thread → conversation, message → item, run → response. Classic agents are deprecated and retire on March 31, 2027.',
+          'Agent kiểu cũ (classic) dùng thread, message và run. Tương ứng: thread → conversation, message → item, run → response. Agent classic đã bị khai tử và sẽ ngừng ngày 31/03/2027.',
+        ),
       },
       {
         heading: l('Tools you can add', 'Các công cụ có thể thêm'),
@@ -306,11 +353,12 @@ print(response.output_text)`,
           head: [l('Tool', 'Công cụ'), l('Use it to…', 'Dùng để…')],
           rows: [
             [l('File search', 'File search'), l('Answer from uploaded files (vector store)', 'Trả lời từ file đã tải lên (vector store)')],
-            [l('Azure AI Search', 'Azure AI Search'), l('Ground on an existing search index', 'Grounding trên chỉ mục tìm kiếm có sẵn')],
-            [l('Grounding with Bing Search', 'Grounding with Bing Search'), l('Get fresh public web information', 'Lấy thông tin web công khai mới nhất')],
+            [l('Foundry IQ (Azure AI Search)', 'Foundry IQ (Azure AI Search)'), l('Ground on an existing search index', 'Grounding trên chỉ mục tìm kiếm có sẵn')],
+            [l('Web search / Grounding with Bing Search', 'Web search / Grounding with Bing Search'), l('Get fresh public web information', 'Lấy thông tin web công khai mới nhất')],
             [l('Code interpreter', 'Code interpreter'), l('Run Python to calculate, analyse data or draw charts', 'Chạy Python để tính toán, phân tích dữ liệu hoặc vẽ biểu đồ')],
             [l('Function calling', 'Function calling'), l('Call your own code, such as "get order status"', 'Gọi code của bạn, như "lấy trạng thái đơn hàng"')],
             [l('OpenAPI / MCP tools', 'Công cụ OpenAPI / MCP'), l('Call external APIs and MCP servers', 'Gọi API bên ngoài và MCP server')],
+            [l('Agent-to-agent (A2A)', 'Agent-to-agent (A2A)'), l('Hand part of the work to another agent', 'Giao một phần việc cho agent khác')],
           ],
         },
       },
@@ -322,7 +370,7 @@ print(response.output_text)`,
           l('3. Give the agent a name and clear instructions.', '3. Đặt tên agent và viết chỉ dẫn rõ ràng.'),
           l('4. Add knowledge (files, search) and actions (tools).', '4. Thêm knowledge (file, search) và action (công cụ).'),
           l('5. Open the agent playground and chat to test it.', '5. Mở agent playground và chat để thử.'),
-          l('6. Check the run details to see which tools were called.', '6. Xem chi tiết run để biết công cụ nào đã được gọi.'),
+          l('6. Check the traces to see which tools were called.', '6. Xem trace để biết công cụ nào đã được gọi.'),
         ],
       },
       {
@@ -331,31 +379,35 @@ print(response.output_text)`,
           lang: 'python',
           src: `from azure.identity import DefaultAzureCredential
 from azure.ai.projects import AIProjectClient
+from azure.ai.projects.models import PromptAgentDefinition
 
 project = AIProjectClient(
-    endpoint=PROJECT_ENDPOINT,
+    endpoint=FOUNDRY_PROJECT_ENDPOINT,
     credential=DefaultAzureCredential(),
 )
 
-agent = project.agents.get_agent(AGENT_ID)         # agent made in the portal
-thread = project.agents.threads.create()          # new conversation
-
-project.agents.messages.create(
-    thread_id=thread.id, role="user",
-    content="What is the baggage allowance for my flight?",
+# 1. Create (or update) the agent: model + instructions
+agent = project.agents.create_version(
+    agent_name="travel-helper",
+    definition=PromptAgentDefinition(
+        model="gpt-5-mini",
+        instructions="You help customers with flight bookings.",
+    ),
 )
 
-run = project.agents.runs.create_and_process(     # agent thinks + uses tools
-    thread_id=thread.id, agent_id=agent.id,
+# 2. Chat with it inside a conversation
+openai = project.get_openai_client(agent_name="travel-helper")
+conversation = openai.conversations.create()
+response = openai.responses.create(
+    conversation=conversation.id,
+    input="What is the baggage allowance for my flight?",
 )
-
-for msg in project.agents.messages.list(thread_id=thread.id):
-    print(msg.role, ":", msg.text_messages[-1].text.value)`,
-          caption: l('Pattern: get agent → create thread → add message → run → read messages.', 'Mẫu: lấy agent → tạo thread → thêm message → run → đọc message.'),
+print(response.output_text)`,
+          caption: l('Adapted from the Microsoft Foundry quickstart. Pattern: create agent version → create conversation → responses.create → read output_text.', 'Trích từ quickstart Microsoft Foundry. Mẫu: tạo agent version → tạo conversation → responses.create → đọc output_text.'),
         },
         note: l(
-          'Newer SDK versions use "conversations" and the Responses API with an agent reference. The idea is the same.',
-          'SDK mới dùng "conversations" và Responses API kèm tham chiếu agent. Ý tưởng vẫn giống nhau.',
+          'An agent made in the portal can be used the same way: get a client with its agent_name, then send input in a conversation.',
+          'Agent tạo trong portal cũng dùng giống vậy: lấy client theo agent_name, rồi gửi input trong một conversation.',
         ),
       },
       {
@@ -365,21 +417,26 @@ for msg in project.agents.messages.list(thread_id=thread.id):
           l('Only add the tools the agent really needs.', 'Chỉ thêm công cụ agent thật sự cần.'),
           l('Use tracing to see each step the agent took.', 'Dùng tracing để xem từng bước agent đã làm.'),
           l('Keep a human in the loop for risky actions.', 'Giữ con người trong vòng kiểm soát cho hành động rủi ro.'),
-          l('Multi-agent solutions connect several agents for bigger tasks.', 'Giải pháp đa agent kết nối nhiều agent cho nhiệm vụ lớn hơn.'),
+          l('Multi-agent solutions connect several agents, for example with the agent-to-agent (A2A) tool.', 'Giải pháp đa agent kết nối nhiều agent, ví dụ bằng công cụ agent-to-agent (A2A).'),
         ],
       },
     ],
     keyPoints: [
       l('Agent = model + instructions + tools.', 'Agent = model + chỉ dẫn + công cụ.'),
-      l('Thread = conversation history. Run = one execution.', 'Thread = lịch sử hội thoại. Run = một lần thực thi.'),
+      l('Conversation = history. Response = one execution. (Classic: thread and run.)', 'Conversation = lịch sử. Response = một lần thực thi. (Classic: thread và run.)'),
       l('Calculations or charts → code interpreter.', 'Tính toán hoặc biểu đồ → code interpreter.'),
       l('Answer from your PDFs → file search.', 'Trả lời từ PDF của bạn → file search.'),
       l('Current web news → Grounding with Bing Search.', 'Tin tức web hiện tại → Grounding with Bing Search.'),
       l('Your business API → function calling or OpenAPI tool.', 'API nghiệp vụ của bạn → function calling hoặc OpenAPI tool.'),
     ],
     examTips: [
-      l('The agent itself does not store chat history. The thread does.', 'Bản thân agent không lưu lịch sử chat. Thread mới lưu.'),
+      l('The agent itself does not store chat history. The conversation does.', 'Bản thân agent không lưu lịch sử chat. Conversation mới lưu.'),
       l('To make the agent behave differently, edit its instructions.', 'Muốn agent hành xử khác, hãy sửa chỉ dẫn của nó.'),
+    ],
+    refs: [
+      { title: "What is Foundry Agent Service?", url: "https://learn.microsoft.com/en-us/azure/ai-foundry/agents/overview" },
+      { title: "Quickstart: Get started with code in Microsoft Foundry", url: "https://learn.microsoft.com/en-us/azure/ai-foundry/quickstarts/get-started-code" },
+      { title: "Migrate from classic agents", url: "https://learn.microsoft.com/en-us/azure/ai-foundry/agents/how-to/migrate" },
     ],
   },
 
@@ -396,6 +453,11 @@ for msg in project.agents.messages.list(thread_id=thread.id):
       l('Build a small text analysis app.', 'Xây dựng ứng dụng phân tích văn bản nhỏ.'),
       l('Send a spoken prompt to a multimodal model.', 'Gửi prompt bằng giọng nói tới model đa phương thức.'),
       l('Use Azure Speech for speech to text and text to speech.', 'Dùng Azure Speech cho giọng nói thành chữ và chữ thành giọng nói.'),
+    ],
+    plain: [
+      l("This lesson moves from \"what can it do\" to \"how do I call it from code\".", "Bài này chuyển từ \"nó làm được gì\" sang \"gọi nó từ code thế nào\"."),
+      l("Every Foundry Tool works the same way: create a client with an endpoint and a credential, call one method, read the result.", "Mọi Foundry Tool đều dùng giống nhau: tạo client bằng endpoint và credential, gọi một hàm, đọc kết quả."),
+      l("An audio-capable model can also listen to your voice directly, so you can skip the transcription step.", "Model hỗ trợ âm thanh còn nghe trực tiếp giọng nói của bạn, nên có thể bỏ qua bước chuyển giọng nói thành chữ."),
     ],
     sections: [
       {
@@ -435,7 +497,7 @@ for e in client.recognize_entities(reviews)[0].entities:
       {
         heading: l('Respond to spoken prompts with a multimodal model', 'Trả lời prompt bằng giọng nói với model đa phương thức'),
         points: [
-          l('Deploy an audio-capable model, such as a gpt-4o audio model.', 'Triển khai model hỗ trợ âm thanh, như model gpt-4o audio.'),
+          l('Deploy an audio-capable model, such as gpt-audio or gpt-audio-mini.', 'Triển khai model hỗ trợ âm thanh, như gpt-audio hoặc gpt-audio-mini.'),
           l('Send the audio file inside the user message.', 'Gửi file âm thanh trong user message.'),
           l('The model understands the speech and answers in text or audio.', 'Model hiểu lời nói và trả lời bằng chữ hoặc giọng nói.'),
           l('No separate speech-to-text step is needed.', 'Không cần bước chuyển giọng nói thành chữ riêng.'),
@@ -446,7 +508,7 @@ for e in client.recognize_entities(reviews)[0].entities:
 audio_b64 = base64.b64encode(open("question.wav", "rb").read()).decode()
 
 response = client.chat.completions.create(
-    model="gpt-4o-audio-preview",
+    model="gpt-audio-mini",
     modalities=["text"],
     messages=[
         {"role": "system", "content": "You are a helpful assistant."},
@@ -473,7 +535,7 @@ print(response.choices[0].message.content)`,
           lang: 'python',
           src: `import azure.cognitiveservices.speech as speechsdk
 
-speech_config = speechsdk.SpeechConfig(subscription=KEY, region=REGION)
+speech_config = speechsdk.SpeechConfig(subscription=KEY, endpoint=ENDPOINT)
 speech_config.speech_recognition_language = "en-US"
 
 # Speech to text from the default microphone
@@ -520,7 +582,13 @@ synthesizer.speak_text_async("Your order has shipped.").get()`,
     ],
     examTips: [
       l('Choose the voice with speech_synthesis_voice_name.', 'Chọn giọng bằng speech_synthesis_voice_name.'),
-      l('recognize_once listens to a single utterance. Continuous recognition is for long audio.', 'recognize_once nghe một câu. Continuous recognition dành cho audio dài.'),
+      l('recognize_once listens to one utterance: up to 30 seconds or until silence. Use continuous recognition for long audio.', 'recognize_once nghe một câu: tối đa 30 giây hoặc đến khi im lặng. Audio dài thì dùng continuous recognition.'),
+    ],
+    refs: [
+      { title: "What is Azure Language?", url: "https://learn.microsoft.com/en-us/azure/ai-services/language-service/overview" },
+      { title: "Quickstart: Recognize speech to text (Python)", url: "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/get-started-speech-to-text?pivots=programming-language-python" },
+      { title: "How to synthesize speech from text", url: "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/how-to-speech-synthesis" },
+      { title: "Quickstart: Audio generation with chat completions", url: "https://learn.microsoft.com/en-us/azure/ai-foundry/openai/audio-completions-quickstart" },
     ],
   },
 
@@ -537,6 +605,11 @@ synthesizer.speak_text_async("Your order has shipped.").get()`,
       l('Send an image in a prompt to a multimodal model.', 'Gửi ảnh trong prompt tới model đa phương thức.'),
       l('Generate an image with an image model.', 'Tạo ảnh bằng model tạo ảnh.'),
       l('Analyse an image with Azure Vision.', 'Phân tích ảnh bằng Azure Vision.'),
+    ],
+    plain: [
+      l("To show a model a picture, you attach it to the message, just like sending a photo in a chat app.", "Muốn cho model xem ảnh, bạn đính kèm vào tin nhắn, giống gửi ảnh trong ứng dụng chat."),
+      l("To make a picture, you describe it and the image model draws it.", "Muốn tạo ảnh, bạn mô tả và model tạo ảnh sẽ vẽ."),
+      l("For precise, repeatable jobs like reading text or drawing boxes, use Azure Vision.", "Với việc cần chính xác và lặp lại như đọc chữ hay vẽ khung, hãy dùng Azure Vision."),
     ],
     sections: [
       {
@@ -568,11 +641,11 @@ print(response.choices[0].message.content)`,
       {
         heading: l('Create new images', 'Tạo ảnh mới'),
         points: [
-          l('Deploy an image model such as gpt-image-1 or dall-e-3.', 'Triển khai model ảnh như gpt-image-1 hoặc dall-e-3.'),
+          l('Deploy an image model such as gpt-image-2, or gpt-image-1 if you have Limited Access approval.', 'Triển khai model ảnh như gpt-image-2, hoặc gpt-image-1 nếu đã được duyệt Limited Access.'),
           l('Test it in the images playground first.', 'Thử trong images playground trước.'),
           l('A good image prompt describes subject, style, lighting and composition.', 'Prompt ảnh tốt mô tả chủ thể, phong cách, ánh sáng và bố cục.'),
-          l('Parameters include size, quality and number of images.', 'Tham số gồm kích thước, chất lượng và số lượng ảnh.'),
-          l('The result is a URL or base64 image data.', 'Kết quả là URL hoặc dữ liệu ảnh base64.'),
+          l('Parameters include size, quality (low, medium, high) and n, the number of images.', 'Tham số gồm size, quality (low, medium, high) và n là số lượng ảnh.'),
+          l('GPT-image models always return the image as base64 data (b64_json), not a URL.', 'Model GPT-image luôn trả ảnh dưới dạng dữ liệu base64 (b64_json), không phải URL.'),
         ],
         code: {
           lang: 'python',
@@ -580,13 +653,15 @@ print(response.choices[0].message.content)`,
     model="gpt-image-1",          # deployment name
     prompt="A watercolor painting of Ha Long Bay at sunrise",
     size="1024x1024",
+    quality="high",
     n=1,
 )
-image_b64 = result.data[0].b64_json`,
+image_b64 = result.data[0].b64_json   # base64, save it as a .png file`,
         },
       },
       {
         heading: l('Azure Vision Image Analysis', 'Azure Vision Image Analysis'),
+        note: l('Image Analysis 4.0 is deprecated and retires on September 25, 2028. Read results use bounding_polygon.', 'Image Analysis 4.0 đã bị khai tử và sẽ ngừng ngày 25/09/2028. Kết quả Read dùng bounding_polygon.'),
         points: [
           l('Package: azure-ai-vision-imageanalysis.', 'Package: azure-ai-vision-imageanalysis.'),
           l('Choose the visual features you want in one call.', 'Chọn các đặc trưng hình ảnh cần lấy trong một lần gọi.'),
@@ -631,6 +706,11 @@ for obj in result.objects.list:
       l('A text-only model cannot read images. Deploy a multimodal model.', 'Model chỉ hỗ trợ văn bản không đọc được ảnh. Hãy triển khai model đa phương thức.'),
       l('Image prompts are also checked by content filters.', 'Prompt tạo ảnh cũng bị bộ lọc nội dung kiểm tra.'),
     ],
+    refs: [
+      { title: "Use vision-enabled chat models", url: "https://learn.microsoft.com/en-us/azure/ai-foundry/openai/how-to/gpt-with-vision" },
+      { title: "How to use image generation models", url: "https://learn.microsoft.com/en-us/azure/ai-foundry/openai/how-to/dall-e" },
+      { title: "Quickstart: Image Analysis 4.0 (Python)", url: "https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/quickstarts-sdk/image-analysis-client-library-40?pivots=programming-language-python" },
+    ],
   },
 
   // ───────────────────────────────────────── 14
@@ -647,6 +727,11 @@ for obj in result.objects.list:
       l('Build an analyzer in the Foundry portal.', 'Xây dựng analyzer trong Foundry portal.'),
       l('Call an analyzer from a client application.', 'Gọi analyzer từ ứng dụng client.'),
     ],
+    plain: [
+      l("An analyzer is a reusable form-filling robot.", "Analyzer là một robot điền biểu mẫu có thể dùng lại."),
+      l("You design the form once (the field schema). The robot fills it in for every invoice, call or video you send.", "Bạn thiết kế biểu mẫu một lần (lược đồ trường). Robot điền nó cho mọi hoá đơn, cuộc gọi hay video bạn gửi."),
+      l("Big files take time, so it gives you a ticket (Operation-Location) and you come back to collect the result.", "File lớn cần thời gian, nên nó đưa bạn một tấm vé (Operation-Location) để quay lại lấy kết quả."),
+    ],
     sections: [
       {
         heading: l('Core concepts', 'Khái niệm cốt lõi'),
@@ -658,11 +743,11 @@ for obj in result.objects.list:
           },
           {
             term: l('Prebuilt analyzer', 'Analyzer dựng sẵn'),
-            def: l('Ready-made analyzers for common cases, such as invoices, receipts or call analysis.', 'Analyzer làm sẵn cho trường hợp phổ biến, như hoá đơn, biên lai hoặc phân tích cuộc gọi.'),
+            def: l('Ready-made analyzers such as prebuilt-invoice, prebuilt-receipt, prebuilt-callCenter and prebuilt-documentSearch.', 'Analyzer làm sẵn như prebuilt-invoice, prebuilt-receipt, prebuilt-callCenter và prebuilt-documentSearch.'),
           },
           {
             term: l('Custom analyzer', 'Analyzer tuỳ chỉnh'),
-            def: l('Your own analyzer with your own field schema.', 'Analyzer của riêng bạn với lược đồ trường riêng.'),
+            def: l('Your own analyzer with your own field schema. It builds on a base analyzer: prebuilt-document, prebuilt-image, prebuilt-audio or prebuilt-video.', 'Analyzer của riêng bạn với lược đồ trường riêng. Nó dựa trên một analyzer gốc: prebuilt-document, prebuilt-image, prebuilt-audio hoặc prebuilt-video.'),
           },
           {
             term: l('Field schema', 'Lược đồ trường'),
@@ -691,7 +776,7 @@ for obj in result.objects.list:
         terms: [
           {
             term: l('extract', 'extract'),
-            def: l('Return the value exactly as it appears. Example: InvoiceTotal.', 'Trả về giá trị đúng như xuất hiện. Ví dụ: InvoiceTotal.'),
+            def: l('Return the value exactly as it appears. Example: InvoiceTotal. Documents only.', 'Trả về giá trị đúng như xuất hiện. Ví dụ: InvoiceTotal. Chỉ dùng cho tài liệu.'),
           },
           {
             term: l('classify', 'classify'),
@@ -714,28 +799,29 @@ for obj in result.objects.list:
           l('6. Build the analyzer and note its analyzer ID.', '6. Build analyzer và ghi lại analyzer ID.'),
         ],
         note: l(
-          'Content Understanding uses generative models behind the scenes, so your resource needs supported model deployments.',
-          'Content Understanding dùng model tạo sinh phía sau, nên resource cần có các model deployment được hỗ trợ.',
+          'First set up default model deployments, for example gpt-4.1, gpt-4.1-mini and text-embedding-3-large. Content Understanding uses them to extract fields. prebuilt-read and prebuilt-layout do not need them.',
+          'Trước tiên hãy thiết lập model deployment mặc định, ví dụ gpt-4.1, gpt-4.1-mini và text-embedding-3-large. Content Understanding dùng chúng để trích xuất trường. prebuilt-read và prebuilt-layout không cần.',
         ),
       },
       {
         heading: l('Call it from an app (REST pattern)', 'Gọi từ ứng dụng (mẫu REST)'),
+        diagram: 'cu-flow',
         points: [
           l('1. POST the file or its URL to the analyzer.', '1. POST file hoặc URL của file tới analyzer.'),
-          l('2. The service returns an Operation-Location header.', '2. Dịch vụ trả về header Operation-Location.'),
-          l('3. Poll that URL until the status is Succeeded.', '3. Gọi lại URL đó cho đến khi trạng thái là Succeeded.'),
+          l('2. The service answers 202 Accepted with an Operation-Location header.', '2. Dịch vụ trả về 202 Accepted kèm header Operation-Location.'),
+          l('3. Poll that URL every 1–2 seconds. Status goes NotStarted → Running → Succeeded.', '3. Gọi lại URL đó mỗi 1–2 giây. Trạng thái đi từ NotStarted → Running → Succeeded.'),
           l('4. Read the fields from the JSON result.', '4. Đọc các trường từ kết quả JSON.'),
         ],
         code: {
           lang: 'python',
           src: `import time, requests
 
-url = f"{ENDPOINT}/contentunderstanding/analyzers/{ANALYZER_ID}:analyze?api-version=2025-11-01"
+url = f"{ENDPOINT}/contentunderstanding/analyzers/prebuilt-invoice:analyze?api-version=2025-11-01"
 headers = {"Ocp-Apim-Subscription-Key": KEY, "Content-Type": "application/json"}
 body = {"inputs": [{"url": "https://example.com/invoice.pdf"}]}
 
 resp = requests.post(url, headers=headers, json=body)
-op_url = resp.headers["Operation-Location"]      # long-running operation
+op_url = resp.headers["Operation-Location"]      # 202 Accepted: come back later
 
 while True:
     result = requests.get(op_url, headers=headers).json()
@@ -743,9 +829,11 @@ while True:
         break
     time.sleep(2)
 
-fields = result["result"]["contents"][0]["fields"]
-print(fields["InvoiceTotal"])`,
-          caption: l('Check the current api-version in the docs. The flow stays the same.', 'Kiểm tra api-version hiện tại trong tài liệu. Luồng xử lý vẫn giữ nguyên.'),
+content = result["result"]["contents"][0]
+print(content["markdown"][:200])                 # the document as markdown
+for name, field in content["fields"].items():    # each field has a confidence
+    print(name, field.get("confidence"))`,
+          caption: l('Based on the REST quickstart. 2025-11-01 is the GA api-version.', 'Dựa trên quickstart REST. 2025-11-01 là api-version GA.'),
         },
       },
       {
@@ -766,6 +854,12 @@ print(fields["InvoiceTotal"])`,
     examTips: [
       l('"Categorise each call as sales, support or billing" → classify field.', '"Phân loại cuộc gọi thành bán hàng, hỗ trợ hay thanh toán" → trường classify.'),
       l('"Get the vendor name printed on the receipt" → extract field.', '"Lấy tên nhà cung cấp in trên biên lai" → trường extract.'),
+    ],
+    refs: [
+      { title: "What is Azure Content Understanding?", url: "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/overview" },
+      { title: "Quickstart: Content Understanding REST API", url: "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/quickstart/use-rest-api" },
+      { title: "Prebuilt analyzers", url: "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/concepts/analyzer-templates" },
+      { title: "Content Understanding service limits and supported models", url: "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/service-limits" },
     ],
   },
 ];

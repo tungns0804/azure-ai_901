@@ -13,11 +13,11 @@
     <div class="grid c4">
       <label class="field">
         {{ i18n.t('road.startDate') }}
-        <input type="date" [value]="p.startDate()" (change)="p.setStartDate(value($event))" />
+        <input type="date" [value]="p.startDate()" (change)="setStart($event)" />
       </label>
       <label class="field">
         {{ i18n.t('road.examDate') }}
-        <input type="date" [value]="p.examDate()" (change)="p.setExamDate(value($event))" />
+        <input type="date" [value]="p.examDate()" (change)="setExam($event)" />
       </label>
       <div class="kpi">
         <span>{{ i18n.t('road.totalHours') }}</span>
@@ -72,7 +72,7 @@
               <h3>{{ i18n.p(d.title) }}</h3>
               <app-plan-task-list [tasks]="d.tasks" />
               <div class="row actions">
-                <button type="button" class="btn sm" [class.success]="done" (click)="p.toggleDay(d.day)">
+                <button type="button" class="btn sm" [class.success]="done" (click)="toggle(d.day)">
                   <app-icon [name]="done ? 'refresh' : 'check'" [size]="14" />
                   {{ done ? i18n.t('road.undo') : i18n.t('road.markDone') }}
                 </button>

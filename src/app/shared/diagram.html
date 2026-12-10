@@ -1,0 +1,250 @@
+<figure class="dg">
+  <figcaption class="dg-head">
+    <span class="dg-badge"><app-icon name="play" [size]="12" /></span>
+    <strong>{{ i18n.p(def().title) }}</strong>
+    <span class="dg-count">{{ step() + 1 }}/{{ def().steps.length }}</span>
+  </figcaption>
+
+  <div class="stage">
+    @if (def().nodes; as nodes) {
+      <!-- Pipeline diagrams -->
+      <ol class="pipe">
+        @for (n of nodes; track $index; let i = $index) {
+          <li class="pnode" [class.on]="at(i)" [class.cur]="step() === i">
+            <span class="pico"><app-icon [name]="n.icon" [size]="22" /></span>
+            <strong>{{ i18n.p(n.label) }}</strong>
+            @if (n.sub) { <small>{{ i18n.p(n.sub) }}</small> }
+          </li>
+          @if (i < nodes.length - 1) {
+            <li class="plink" [class.on]="at(i + 1)" aria-hidden="true"><i></i></li>
+          }
+        }
+      </ol>
+      @if (def().loop) {
+        <div class="loop-back" [class.on]="step() === last()">
+          <app-icon name="refresh" [size]="16" /> {{ t('Back to the first step', 'Quay lại bước đầu tiên') }}
+        </div>
+      }
+    } @else {
+      <svg viewBox="0 0 640 260" class="svg" role="img" [attr.aria-label]="i18n.p(def().title)">
+        <defs>
+          <marker [attr.id]="uid + '-arrow'" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0L10 5L0 10z" fill="var(--primary)" />
+          </marker>
+        </defs>
+
+        @switch (name()) {
+          <!-- ───────────── next token ───────────── -->
+          @case ('next-token') {
+            @for (tk of tokens; track $index; let i = $index) {
+              <g class="el" [class.on]="i < 3 || at(i)" [class.new]="(i === 3 && step() === 3) || (i === 4 && step() === 4)">
+                <rect [attr.x]="60 + i * 90" y="24" width="78" height="38" rx="10" class="box" [class.hot]="i >= 3" />
+                <text [attr.x]="99 + i * 90" y="49" class="lbl" text-anchor="middle">{{ tk }}</text>
+              </g>
+            }
+            <path d="M320 66 L320 106" class="link el" [class.on]="at(1)" [class.flow]="step() === 1" [attr.marker-end]="arrow" />
+            <g class="el on">
+              <rect x="230" y="110" width="180" height="66" rx="14" class="box model" [class.glow]="step() === 1 || step() === 2" />
+              <text x="320" y="140" class="lbl" text-anchor="middle">{{ t('Language model', 'Model ngôn ngữ') }}</text>
+              <text x="320" y="160" class="sub" text-anchor="middle">{{ t('predicts the next token', 'đoán token tiếp theo') }}</text>
+            </g>
+            <path d="M412 143 L440 143" class="link el" [class.on]="at(2)" [attr.marker-end]="arrow" />
+            @for (p of probs; track p.w; let i = $index) {
+              <g class="el" [class.on]="at(2)" [style.transition-delay]="i * 0.12 + 's'">
+                <text x="448" [attr.y]="112 + i * 26" class="sub">{{ p.w }}</text>
+                <rect x="510" [attr.y]="100 + i * 26" [attr.width]="p.p * 160" height="16" rx="5" class="bar" [class.win]="i === 0 && at(3)" />
+                <text [attr.x]="516 + p.p * 160" [attr.y]="112 + i * 26" class="sub">{{ (p.p * 100).toFixed(0) }}%</text>
+              </g>
+            }
+            <path d="M560 210 C 560 250, 120 250, 120 66" class="link dashed el" [class.on]="at(4)" [class.flow]="step() === 4" [attr.marker-end]="arrow" />
+            <text x="340" y="232" class="sub el" [class.on]="at(4)" text-anchor="middle">{{ t('append and repeat', 'nối thêm và lặp lại') }}</text>
+          }
+
+          <!-- ───────────── temperature ───────────── -->
+          @case ('temperature') {
+            <text x="20" y="26" class="lbl">"The sky is …"</text>
+            <g class="temp-pill">
+              <rect x="470" y="8" width="150" height="28" rx="14" class="box hot" />
+              <text x="545" y="27" class="lbl" text-anchor="middle">temperature = {{ tempLabel() }}</text>
+            </g>
+            @for (p of tempProbs(); track p.w; let i = $index) {
+              <rect [attr.x]="70 + i * 130" y="50" width="70" height="160" rx="8" class="bar-bg" />
+              <rect [attr.x]="70 + i * 130" y="50" width="70" height="160" rx="8" class="bar vbar" [class.win]="i === 0" [style.transform]="'scaleY(' + p.p + ')'" />
+              <text [attr.x]="105 + i * 130" y="228" class="lbl" text-anchor="middle">{{ p.w }}</text>
+              <text [attr.x]="105 + i * 130" y="44" class="sub" text-anchor="middle">{{ (p.p * 100).toFixed(0) }}%</text>
+            }
+            @if (samples().length) {
+              <text x="320" y="252" class="sub" text-anchor="middle">{{ t('3 runs', '3 lần chạy') }}: {{ samples().join(' · ') }}</text>
+            }
+          }
+
+          <!-- ───────────── vision tasks ───────────── -->
+          @case ('vision-tasks') {
+            <rect x="150" y="14" width="340" height="232" rx="16" class="photo" />
+            <rect x="150" y="180" width="340" height="66" rx="0" class="ground" />
+            <circle cx="440" cy="50" r="18" class="sun" />
+            <!-- dog -->
+            <g class="dog">
+              <ellipse cx="270" cy="168" rx="62" ry="30" />
+              <circle cx="335" cy="138" r="26" />
+              <ellipse cx="350" cy="118" rx="9" ry="16" transform="rotate(25 350 118)" />
+              <rect x="222" y="184" width="12" height="36" rx="5" /><rect x="300" y="184" width="12" height="36" rx="5" />
+              <circle cx="342" cy="134" r="3" class="eye" />
+            </g>
+            <circle cx="420" cy="208" r="20" class="ball" />
+            <!-- 1: classification -->
+            <g class="el" [class.on]="step() === 1">
+              <rect x="164" y="26" width="128" height="32" rx="10" class="tag" />
+              <text x="228" y="47" class="tag-t" text-anchor="middle">{{ t('Dog', 'Chó') }} · 0.97</text>
+            </g>
+            <!-- 2: detection -->
+            <g class="el" [class.on]="step() === 2">
+              <rect x="200" y="104" width="166" height="120" rx="4" class="bbox" />
+              <rect x="200" y="84" width="92" height="22" rx="4" class="bbox-t" />
+              <text x="246" y="100" class="tag-t" text-anchor="middle">{{ t('dog', 'chó') }} 0.96</text>
+              <rect x="394" y="182" width="54" height="52" rx="4" class="bbox b2" />
+              <rect x="394" y="162" width="70" height="22" rx="4" class="bbox-t b2" />
+              <text x="429" y="178" class="tag-t" text-anchor="middle">{{ t('ball', 'bóng') }} 0.91</text>
+            </g>
+            <!-- 3: segmentation -->
+            <g class="el mask" [class.on]="step() === 3">
+              <ellipse cx="270" cy="168" rx="62" ry="30" />
+              <circle cx="335" cy="138" r="26" />
+              <ellipse cx="350" cy="118" rx="9" ry="16" transform="rotate(25 350 118)" />
+              <rect x="222" y="184" width="12" height="36" rx="5" /><rect x="300" y="184" width="12" height="36" rx="5" />
+              <circle cx="420" cy="208" r="20" class="m2" />
+            </g>
+            <text x="20" y="40" class="lbl el" [class.on]="step() >= 1">{{ step() === 1 ? t('Classification', 'Phân loại') : step() === 2 ? t('Detection', 'Phát hiện') : t('Segmentation', 'Phân đoạn') }}</text>
+            <text x="20" y="62" class="sub el" [class.on]="step() >= 1">{{ step() === 1 ? t('one label', 'một nhãn') : step() === 2 ? t('label + box', 'nhãn + khung') : t('pixel mask', 'mặt nạ điểm ảnh') }}</text>
+          }
+
+          <!-- ───────────── diffusion ───────────── -->
+          @case ('diffusion') {
+            <g>
+              <rect x="20" y="96" width="160" height="60" rx="12" class="box" />
+              <text x="100" y="122" class="sub" text-anchor="middle">prompt</text>
+              <text x="100" y="142" class="lbl" text-anchor="middle">{{ t('"mountains at sunrise"', '"núi lúc bình minh"') }}</text>
+              <path d="M184 126 L206 126" class="link on" [attr.marker-end]="arrow" />
+            </g>
+            <g transform="translate(212 26)">
+              <rect width="240" height="200" rx="14" class="canvas" />
+              <g class="img" [style.opacity]="1 - noiseLevel()">
+                <rect width="240" height="200" rx="14" class="sky" />
+                <circle cx="168" cy="78" r="26" class="sun" />
+                <path d="M0 200 L70 96 L120 150 L170 80 L240 170 L240 200 Z" class="mtn" />
+                <path d="M0 200 L50 150 L110 190 L180 140 L240 200 Z" class="mtn2" />
+              </g>
+              <g class="noise" [style.opacity]="noiseLevel()">
+                @for (d of noise; track $index) {
+                  <circle [attr.cx]="d.x" [attr.cy]="d.y" [attr.r]="d.r" [attr.fill]="d.c" />
+                }
+              </g>
+            </g>
+            <text x="560" y="112" class="lbl" text-anchor="middle">{{ t('step', 'bước') }}</text>
+            <text x="560" y="146" class="big" text-anchor="middle">{{ [0, 15, 35, 50][step()] }}/50</text>
+            <rect x="490" y="166" width="140" height="10" rx="5" class="bar-bg" />
+            <rect x="490" y="166" [attr.width]="[0, 15, 35, 50][step()] / 50 * 140" height="10" rx="5" class="bar grow" />
+          }
+
+          <!-- ───────────── chat history ───────────── -->
+          @case ('chat-history') {
+            <text x="20" y="26" class="mono">messages = [</text>
+            @for (m of messages; track $index; let i = $index) {
+              <g class="el" [class.on]="i < msgCount()" [class.new]="i === msgCount() - 1">
+                <rect x="34" [attr.y]="36 + i * 38" width="370" height="32" rx="9" class="box" [class.hot]="step() === 4 && (i === 1 || i === 3)" />
+                <rect x="42" [attr.y]="43 + i * 38" width="78" height="18" rx="9" [attr.class]="'role ' + m.role" />
+                <text x="81" [attr.y]="56 + i * 38" class="role-t" text-anchor="middle">{{ m.role }}</text>
+                <text x="130" [attr.y]="57 + i * 38" class="sub strong">{{ i18n.p(m.text) }}</text>
+              </g>
+            }
+            <text x="20" [attr.y]="58 + msgCount() * 38" class="mono">]</text>
+            <path d="M410 140 L470 140" class="link el on" [class.flow]="step() === 1 || step() === 3" [attr.marker-end]="arrow" />
+            <text x="440" y="128" class="sub" text-anchor="middle">{{ t('all of it', 'toàn bộ') }}</text>
+            <rect x="476" y="104" width="150" height="72" rx="14" class="box model" [class.glow]="step() === 1 || step() === 3" />
+            <text x="551" y="136" class="lbl" text-anchor="middle">{{ t('Model', 'Model') }}</text>
+            <text x="551" y="156" class="sub" text-anchor="middle">{{ t('no memory', 'không có trí nhớ') }}</text>
+            <path d="M404 165 C 440 150, 440 100, 404 89" class="link dashed el" [class.on]="step() === 4" [attr.marker-end]="arrow" />
+          }
+
+          <!-- ───────────── agent loop ───────────── -->
+          @case ('agent-loop') {
+            <rect x="16" y="70" width="120" height="70" rx="14" class="box" [class.hot]="step() === 0 || step() === 4" />
+            <text x="76" y="102" class="lbl" text-anchor="middle">{{ t('Customer', 'Khách hàng') }}</text>
+            <text x="76" y="122" class="sub" text-anchor="middle">{{ t('chat app', 'ứng dụng chat') }}</text>
+
+            <rect x="236" y="56" width="168" height="98" rx="16" class="box model" [class.glow]="step() === 1 || step() === 2 || step() === 4" />
+            <text x="320" y="88" class="lbl" text-anchor="middle">Agent</text>
+            <text x="320" y="110" class="sub" text-anchor="middle">{{ t('model + instructions', 'model + chỉ dẫn') }}</text>
+            <text x="320" y="130" class="sub" text-anchor="middle">{{ t('+ tools', '+ công cụ') }}</text>
+
+            <rect x="496" y="40" width="130" height="58" rx="12" class="box" [class.hot]="step() === 2 || step() === 3" />
+            <text x="561" y="66" class="lbl" text-anchor="middle">{{ t('Tool', 'Công cụ') }}</text>
+            <text x="561" y="86" class="mono sm" text-anchor="middle">get_order_status</text>
+            <rect x="496" y="118" width="130" height="44" rx="12" class="box" />
+            <text x="561" y="145" class="sub" text-anchor="middle">{{ t('Your order API', 'API đơn hàng') }}</text>
+            <path d="M561 100 L561 116" class="link on" />
+
+            <path d="M138 96 L232 96" class="link el" [class.on]="at(0)" [class.flow]="step() === 0" [attr.marker-end]="arrow" />
+            <path d="M406 80 L492 66" class="link el" [class.on]="at(2)" [class.flow]="step() === 2" [attr.marker-end]="arrow" />
+            <path d="M492 84 L406 100" class="link el ok" [class.on]="at(3)" [class.flow]="step() === 3" [attr.marker-end]="arrow" />
+            <path d="M232 124 L140 124" class="link el ok" [class.on]="at(4)" [class.flow]="step() === 4" [attr.marker-end]="arrow" />
+
+            <g class="el" [class.on]="step() === 0">
+              <rect x="120" y="22" width="220" height="28" rx="14" class="bubble" />
+              <text x="230" y="41" class="sub strong" text-anchor="middle">{{ t('"Where is my order 1042?"', '"Đơn 1042 của tôi đâu rồi?"') }}</text>
+            </g>
+            <g class="el" [class.on]="step() === 3">
+              <rect x="380" y="166" width="246" height="26" rx="13" class="bubble ok" />
+              <text x="503" y="184" class="sub strong" text-anchor="middle">{{ t('{ status: "shipped", eta: "Fri" }', '{ status: "đã gửi", eta: "T6" }') }}</text>
+            </g>
+            <g class="el" [class.on]="step() === 4">
+              <rect x="40" y="150" width="270" height="28" rx="14" class="bubble ok" />
+              <text x="175" y="169" class="sub strong" text-anchor="middle">{{ t('"It shipped and arrives Friday!"', '"Đơn đã gửi, thứ Sáu sẽ tới!"') }}</text>
+            </g>
+
+            <rect x="16" y="200" width="610" height="50" rx="12" class="strip" [class.hot]="step() === 5" />
+            <text x="30" y="230" class="sub strong">{{ t('Conversation', 'Conversation') }}</text>
+            @for (it of [{ s: 0, en: 'user message', vi: 'tin nhắn user' }, { s: 2, en: 'tool call', vi: 'gọi công cụ' }, { s: 3, en: 'tool output', vi: 'kết quả công cụ' }, { s: 4, en: 'agent reply', vi: 'agent trả lời' }]; track it.s; let i = $index) {
+              <g class="el" [class.on]="at(it.s)">
+                <rect [attr.x]="130 + i * 122" y="212" width="112" height="26" rx="13" class="chip-r" />
+                <text [attr.x]="186 + i * 122" y="229" class="sub" text-anchor="middle">{{ t(it.en, it.vi) }}</text>
+              </g>
+            }
+          }
+        }
+      </svg>
+    }
+  </div>
+
+  <div class="caption" aria-live="polite">
+    <span class="cnum">{{ step() + 1 }}</span>
+    <p>{{ i18n.p(def().steps[step()]) }}</p>
+  </div>
+
+  <div class="controls">
+    <button type="button" class="ctl" (click)="go(step() - 1)" [disabled]="step() === 0" [attr.aria-label]="i18n.t('common.prev')">
+      <app-icon name="arrowLeft" [size]="16" />
+    </button>
+    <button type="button" class="ctl main" (click)="toggle()" [attr.aria-label]="playing() ? 'Pause' : 'Play'">
+      @if (playing()) {
+        <svg viewBox="0 0 24 24" width="16" height="16"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor" /><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor" /></svg>
+      } @else {
+        <app-icon name="play" [size]="16" />
+      }
+    </button>
+    <button type="button" class="ctl" (click)="go(step() + 1)" [disabled]="step() === last()" [attr.aria-label]="i18n.t('common.next')">
+      <app-icon name="arrowRight" [size]="16" />
+    </button>
+    <div class="dots">
+      @for (s of def().steps; track $index; let i = $index) {
+        <button type="button" class="dot" [class.on]="i === step()" [class.past]="i < step()" (click)="go(i)" [attr.aria-label]="'Step ' + (i + 1)">
+          @if (i === step()) {
+            @for (k of tick(); track k) {
+              <i [class.run]="running()" [style.animation-duration.ms]="stepMs"></i>
+            }
+          }
+        </button>
+      }
+    </div>
+  </div>
+</figure>

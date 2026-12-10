@@ -9,6 +9,7 @@ export const UI = {
   'nav.learn': l('Lessons', 'Bài học'),
   'nav.summary': l('Summary', 'Tóm tắt'),
   'nav.practice': l('Practice exam', 'Luyện thi'),
+  'nav.arch': l('Architecture', 'Kiến trúc'),
 
   'theme.light': l('Light', 'Sáng'),
   'theme.dark': l('Dark', 'Tối'),
@@ -32,6 +33,37 @@ export const UI = {
   'common.domain': l('Domain', 'Phần'),
   'common.all': l('All', 'Tất cả'),
   'common.today': l('Today', 'Hôm nay'),
+  'common.loading': l('Loading…', 'Đang tải…'),
+
+  'toast.dayDone': l('Day {n} marked as done. Keep going!', 'Đã xong ngày {n}. Tiếp tục nhé!'),
+  'toast.dayUndo': l('Day {n} is open again.', 'Đã mở lại ngày {n}.'),
+  'toast.lessonDone': l('Lesson saved as learned.', 'Đã lưu: bài học đã hoàn thành.'),
+  'toast.lessonUndo': l('Lesson marked as not learned.', 'Đã bỏ đánh dấu bài học.'),
+  'toast.saved': l('Saved.', 'Đã lưu.'),
+  'toast.cleared': l('History cleared.', 'Đã xoá lịch sử.'),
+  'toast.submitted': l('Exam submitted and graded.', 'Đã nộp bài và chấm điểm.'),
+  'quiz.grading': l('Grading your answers…', 'Đang chấm bài…'),
+
+  'lesson.plain': l('In plain words', 'Hiểu đơn giản'),
+  'lesson.refs': l('Official sources (Microsoft Learn)', 'Nguồn chính thức (Microsoft Learn)'),
+  'lesson.refsNote': l(
+    'Content checked against these pages in December 2026. Azure changes often, so check the page if something looks different.',
+    'Nội dung đã được đối chiếu với các trang này vào tháng 12/2026. Azure thay đổi thường xuyên, hãy mở trang gốc nếu thấy khác.',
+  ),
+  'lesson.watch': l('Watch how it works', 'Xem cách nó hoạt động'),
+
+  'arch.title': l('Azure architectures, step by step', 'Kiến trúc Azure, từng bước một'),
+  'arch.sub': l(
+    'An AI model alone is not an app. These are the Azure pieces that turn it into a real solution.',
+    'Chỉ có model AI thì chưa thành ứng dụng. Đây là các mảnh ghép Azure biến nó thành giải pháp thật.',
+  ),
+  'arch.vs.title': l('"Just AI" vs a real Azure solution', '"Chỉ có AI" và một giải pháp Azure thật'),
+  'arch.vs.ai': l('Just the AI model', 'Chỉ có model AI'),
+  'arch.vs.azure': l('A real solution on Azure', 'Giải pháp thật trên Azure'),
+  'arch.components': l('Components in this design', 'Các thành phần trong thiết kế này'),
+  'arch.exam': l('What the exam expects you to know', 'Đề thi muốn bạn biết gì'),
+  'arch.flow': l('Request flow', 'Luồng xử lý'),
+  'arch.related': l('Related lesson', 'Bài học liên quan'),
 
   'domain1': l('Identify AI concepts and capabilities', 'Nhận biết khái niệm và năng lực AI'),
   'domain2': l('Implement AI solutions by using Microsoft Foundry', 'Triển khai giải pháp AI bằng Microsoft Foundry'),
@@ -64,8 +96,10 @@ export const UI = {
   'fact.passing': l('Passing score: 700 / 1000', 'Điểm đậu: 700 / 1000'),
   'fact.domains': l('2 domains, 7 skill groups', '2 phần, 7 nhóm kỹ năng'),
   'fact.weight': l('Foundry hands-on is 55–60% of the exam', 'Thực hành Foundry chiếm 55–60% đề thi'),
-  'fact.replace': l('AI-901 replaces AI-900 (retired June 30, 2026)', 'AI-901 thay thế AI-900 (ngừng ngày 30/06/2026)'),
-  'fact.duration': l('Fundamentals exams are usually about 45 minutes', 'Bài thi Fundamentals thường khoảng 45 phút'),
+  'fact.replace': l('Official course: AI-901T00 Introduction to AI in Azure (1 day)', 'Khoá học chính thức: AI-901T00 Introduction to AI in Azure (1 ngày)'),
+  'fact.lang': l('Not offered in Vietnamese: you can request 30 extra minutes', 'Không có bản tiếng Việt: bạn có thể xin thêm 30 phút'),
+  'fact.practice': l('Free official practice assessment: aka.ms/AI901-PA', 'Bài luyện tập chính thức miễn phí: aka.ms/AI901-PA'),
+  'fact.duration': l('The exam page does not list the duration. Fundamentals exams are usually about 45 minutes', 'Trang thi không ghi thời lượng. Bài thi Fundamentals thường khoảng 45 phút'),
   'fact.check': l('Check duration and languages when you book', 'Kiểm tra lại thời lượng và ngôn ngữ khi đăng ký'),
   'fact.renew': l('Renewal: free online assessment every year', 'Gia hạn: bài đánh giá online miễn phí mỗi năm'),
 

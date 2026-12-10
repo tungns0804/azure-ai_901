@@ -112,7 +112,8 @@ export const PLAN: PlanDay[] = [
     title: l('Vision and image generation apps', 'Ứng dụng thị giác và tạo ảnh'),
     tasks: [
       { text: l('Lesson 13: Vision and image generation apps.', 'Bài 13: Ứng dụng thị giác và tạo ảnh.'), lesson: 'vision-apps' },
-      { text: l('Lab: attach an image in the chat playground and generate one image.', 'Lab: đính kèm ảnh trong chat playground và tạo một ảnh.') },
+      { text: l('Open the Architecture page and watch the four scenarios.', 'Mở trang Kiến trúc và xem bốn tình huống.') },
+      { text: l('Lab: attach an image in the chat playground, then generate one image with gpt-image-2.', 'Lab: đính kèm ảnh trong chat playground, rồi tạo một ảnh bằng gpt-image-2.') },
       { text: l('Quiz on lesson 13.', 'Làm quiz bài 13.'), lesson: 'vision-apps', quiz: 'lesson' },
     ],
   },

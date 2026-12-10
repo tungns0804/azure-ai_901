@@ -16,6 +16,13 @@ export const LESSONS_D1: Lesson[] = [
       l('Match a business scenario to the right workload.', 'Ghép một tình huống thực tế với đúng workload.'),
       l('Match each workload to a Microsoft Foundry service.', 'Ghép mỗi workload với một dịch vụ trong Microsoft Foundry.'),
     ],
+    plain: [
+      l("Think of each AI workload as a job title for software.", "Hãy coi mỗi workload AI như một chức danh công việc của phần mềm."),
+      l("A writer creates new text or images. That is generative AI.", "Người viết tạo ra chữ hoặc ảnh mới. Đó là AI tạo sinh."),
+      l("An assistant who also clicks the buttons for you is an agent.", "Người trợ lý còn tự bấm nút làm việc giúp bạn là agent."),
+      l("A reader, a listener, a pair of eyes and a data-entry clerk: text, speech, vision and information extraction.", "Người đọc, người nghe, đôi mắt và nhân viên nhập liệu: văn bản, giọng nói, thị giác và trích xuất thông tin."),
+      l("In the exam, first ask what job the software does. Then pick the workload.", "Khi đi thi, hãy hỏi trước: phần mềm này làm công việc gì? Rồi mới chọn workload."),
+    ],
     sections: [
       {
         heading: l('The basic vocabulary', 'Từ vựng cơ bản'),
@@ -92,6 +99,11 @@ export const LESSONS_D1: Lesson[] = [
       l('Look for the verb in the scenario: create, act, understand, hear, see, extract.', 'Tìm động từ trong tình huống: tạo, hành động, hiểu, nghe, nhìn, trích xuất.'),
       l('If the scenario says "uses tools" or "completes tasks", the answer is an agent.', 'Nếu tình huống nói "dùng công cụ" hoặc "hoàn thành nhiệm vụ", đáp án là agent.'),
     ],
+    refs: [
+      { title: "Study guide for Exam AI-901", url: "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-901" },
+      { title: "What is Microsoft Foundry?", url: "https://learn.microsoft.com/en-us/azure/ai-foundry/what-is-foundry" },
+      { title: "Course AI-901T00: Introduction to AI in Azure", url: "https://learn.microsoft.com/en-us/training/courses/ai-901t00" },
+    ],
   },
 
   // ───────────────────────────────────────── 2
@@ -107,6 +119,13 @@ export const LESSONS_D1: Lesson[] = [
       l('Name all six responsible AI principles.', 'Kể tên đủ sáu nguyên tắc AI có trách nhiệm.'),
       l('Match a scenario to the right principle.', 'Ghép tình huống với đúng nguyên tắc.'),
       l('Describe how harms are reduced in a generative AI solution.', 'Mô tả cách giảm tác hại trong giải pháp AI tạo sinh.'),
+    ],
+    plain: [
+      l("Imagine a new employee who never sleeps and talks to millions of customers.", "Hãy tưởng tượng một nhân viên mới không bao giờ ngủ và nói chuyện với hàng triệu khách hàng."),
+      l("You want them to treat everyone equally (fairness) and not make dangerous mistakes (reliability and safety).", "Bạn muốn người đó đối xử với mọi người như nhau (công bằng) và không mắc lỗi nguy hiểm (tin cậy và an toàn)."),
+      l("You want them to keep secrets (privacy and security) and to serve everyone, including people with disabilities (inclusiveness).", "Bạn muốn người đó giữ bí mật (riêng tư và bảo mật) và phục vụ được mọi người, kể cả người khuyết tật (toàn diện)."),
+      l("Customers should know they are talking to an AI and how it reaches decisions (transparency).", "Khách hàng cần biết họ đang nói chuyện với AI và AI đưa ra quyết định thế nào (minh bạch)."),
+      l("And when something goes wrong, a real person is responsible, not the software (accountability).", "Và khi có sự cố, một con người thật chịu trách nhiệm, không phải phần mềm (trách nhiệm giải trình)."),
     ],
     sections: [
       {
@@ -155,30 +174,31 @@ export const LESSONS_D1: Lesson[] = [
       },
       {
         heading: l('Responsible generative AI: the four stages', 'AI tạo sinh có trách nhiệm: bốn giai đoạn'),
+        diagram: 'rai-stages',
         points: [
-          l('Map: identify the potential harms of your solution.', 'Map (xác định): tìm các tác hại tiềm ẩn của giải pháp.'),
+          l('Identify: find the potential harms of your solution.', 'Identify (xác định): tìm các tác hại tiềm ẩn của giải pháp.'),
           l('Measure: test how often the harms happen.', 'Measure (đo lường): kiểm tra tần suất tác hại xảy ra.'),
           l('Mitigate: reduce harms in several layers.', 'Mitigate (giảm thiểu): giảm tác hại ở nhiều lớp.'),
-          l('Manage: run the solution with monitoring and a response plan.', 'Manage (vận hành): vận hành có giám sát và kế hoạch xử lý sự cố.'),
+          l('Operate: run the solution with monitoring and an incident response plan.', 'Operate (vận hành): vận hành có giám sát và kế hoạch xử lý sự cố.'),
         ],
       },
       {
-        heading: l('Layers of mitigation', 'Các lớp giảm thiểu'),
+        heading: l('Four levels of mitigation', 'Bốn cấp giảm thiểu'),
         points: [
-          l('Model layer: choose a model that fits the task.', 'Lớp model: chọn model phù hợp với nhiệm vụ.'),
-          l('Safety system layer: content filters and guardrails in Foundry.', 'Lớp hệ thống an toàn: bộ lọc nội dung và guardrails trong Foundry.'),
-          l('System message and grounding layer: clear instructions and trusted data.', 'Lớp system message và grounding: chỉ dẫn rõ ràng và dữ liệu tin cậy.'),
-          l('User experience layer: explain limits and let users give feedback.', 'Lớp trải nghiệm người dùng: nói rõ giới hạn và cho phép phản hồi.'),
+          l('Model level: choose a model that fits the task and has been aligned for safety.', 'Cấp model: chọn model phù hợp nhiệm vụ và đã được tinh chỉnh cho an toàn.'),
+          l('Safety system level: guardrails in Foundry (previously called content filters).', 'Cấp hệ thống an toàn: guardrails trong Foundry (trước đây gọi là content filters).'),
+          l('Application level: a clear system message, grounding in trusted data and a safe user interface.', 'Cấp ứng dụng: system message rõ ràng, grounding bằng dữ liệu tin cậy và giao diện an toàn.'),
+          l('Positioning level: be honest about what the AI can and cannot do, and teach users how to use it.', 'Cấp định vị: nói thật AI làm được gì, không làm được gì, và hướng dẫn người dùng cách dùng.'),
         ],
       },
       {
         heading: l('Content safety in Foundry', 'An toàn nội dung trong Foundry'),
         points: [
-          l('Content filters check prompts and responses.', 'Bộ lọc nội dung kiểm tra cả prompt và câu trả lời.'),
-          l('Harm categories: hate, sexual, violence and self-harm.', 'Nhóm tác hại: thù ghét, tình dục, bạo lực và tự hại.'),
+          l('Guardrails (content filters) check both the prompt and the response.', 'Guardrails (bộ lọc nội dung) kiểm tra cả prompt và câu trả lời.'),
+          l('Harm categories: hate and fairness, sexual, violence and self-harm.', 'Nhóm tác hại: thù ghét và công bằng, tình dục, bạo lực và tự hại.'),
           l('Each category has severity levels: safe, low, medium, high.', 'Mỗi nhóm có mức độ: an toàn, thấp, trung bình, cao.'),
-          l('Prompt Shields detect jailbreak and prompt injection attacks.', 'Prompt Shields phát hiện tấn công jailbreak và prompt injection.'),
-          l('Groundedness detection finds answers not supported by the source data.', 'Groundedness detection phát hiện câu trả lời không dựa trên dữ liệu nguồn.'),
+          l('Prompt Shields detect user prompt attacks (jailbreaks) and indirect attacks hidden in documents.', 'Prompt Shields phát hiện tấn công từ prompt người dùng (jailbreak) và tấn công gián tiếp giấu trong tài liệu.'),
+          l('Groundedness detection (preview) finds answers not supported by the source data.', 'Groundedness detection (preview) phát hiện câu trả lời không dựa trên dữ liệu nguồn.'),
           l('Protected material detection finds copyrighted text or code.', 'Protected material detection phát hiện văn bản hoặc code có bản quyền.'),
         ],
       },
@@ -189,11 +209,16 @@ export const LESSONS_D1: Lesson[] = [
       l('Bias → Fairness.', 'Thiên vị → Công bằng.'),
       l('Explain how it works → Transparency.', 'Giải thích cách hoạt động → Minh bạch.'),
       l('Humans are responsible → Accountability.', 'Con người chịu trách nhiệm → Trách nhiệm giải trình.'),
-      l('Generative AI process: Map → Measure → Mitigate → Manage.', 'Quy trình AI tạo sinh: Map → Measure → Mitigate → Manage.'),
+      l('Generative AI process: Identify → Measure → Mitigate → Operate.', 'Quy trình AI tạo sinh: Identify → Measure → Mitigate → Operate.'),
     ],
     examTips: [
       l('Transparency is about understanding. Accountability is about responsibility.', 'Minh bạch là về sự hiểu. Trách nhiệm giải trình là về ai chịu trách nhiệm.'),
       l('Inclusiveness is about access for everyone. Fairness is about equal treatment.', 'Toàn diện là ai cũng dùng được. Công bằng là đối xử như nhau.'),
+    ],
+    refs: [
+      { title: "Responsible AI overview for Foundry (Azure OpenAI)", url: "https://learn.microsoft.com/en-us/azure/ai-foundry/responsible-ai/openai/overview" },
+      { title: "Content filtering (guardrails)", url: "https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/content-filter" },
+      { title: "What is Azure AI Content Safety?", url: "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview" },
     ],
   },
 
@@ -212,9 +237,17 @@ export const LESSONS_D1: Lesson[] = [
       l('Explain hallucination and how grounding (RAG) helps.', 'Giải thích hallucination và cách grounding (RAG) giúp ích.'),
       l('Compare large and small language models.', 'So sánh model ngôn ngữ lớn và nhỏ.'),
     ],
+    plain: [
+      l("Your phone keyboard suggests the next word. A language model is the same idea, trained on a huge library and far better at it.", "Bàn phím điện thoại gợi ý từ tiếp theo. Model ngôn ngữ cũng vậy, nhưng được học từ cả một thư viện khổng lồ và giỏi hơn rất nhiều."),
+      l("It does not look facts up. It predicts the text that is most likely to come next.", "Nó không tra cứu sự thật. Nó đoán đoạn chữ có khả năng xuất hiện tiếp theo nhất."),
+      l("That is why it can sound sure of itself and still be wrong.", "Vì thế nó có thể nói rất chắc chắn mà vẫn sai."),
+      l("RAG is like an open-book exam: you hand the model the right pages first, then ask the question.", "RAG giống thi được mở tài liệu: bạn đưa cho model đúng những trang cần đọc, rồi mới hỏi."),
+      l("Embeddings are GPS coordinates for meaning: \"car\" and \"automobile\" sit right next to each other.", "Embedding là toạ độ GPS của ý nghĩa: \"ô tô\" và \"xe hơi\" nằm sát cạnh nhau."),
+    ],
     sections: [
       {
         heading: l('Language models in one picture', 'Model ngôn ngữ trong một hình'),
+        diagram: 'next-token',
         illo: 'genai',
         points: [
           l('A language model is trained on a huge amount of text.', 'Model ngôn ngữ được huấn luyện trên lượng văn bản khổng lồ.'),
@@ -259,6 +292,7 @@ export const LESSONS_D1: Lesson[] = [
       },
       {
         heading: l('Hallucination and grounding', 'Hallucination và grounding'),
+        diagram: 'rag',
         points: [
           l('A hallucination is a confident answer that is wrong or made up.', 'Hallucination là câu trả lời tự tin nhưng sai hoặc bịa ra.'),
           l('Grounding means giving the model trusted data in the prompt.', 'Grounding là cung cấp dữ liệu tin cậy cho model trong prompt.'),
@@ -313,6 +347,11 @@ export const LESSONS_D1: Lesson[] = [
       l('"Use company documents to answer" means RAG, not fine-tuning.', '"Dùng tài liệu công ty để trả lời" nghĩa là RAG, không phải fine-tuning.'),
       l('"Compare the meaning of two sentences" means embeddings.', '"So sánh ý nghĩa hai câu" nghĩa là embedding.'),
     ],
+    refs: [
+      { title: "Prompt engineering techniques", url: "https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/prompt-engineering" },
+      { title: "Foundry Models sold directly by Azure", url: "https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure" },
+      { title: "What is Microsoft Foundry?", url: "https://learn.microsoft.com/en-us/azure/ai-foundry/what-is-foundry" },
+    ],
   },
 
   // ───────────────────────────────────────── 4
@@ -329,14 +368,19 @@ export const LESSONS_D1: Lesson[] = [
       l('Compare deployment types in Foundry.', 'So sánh các kiểu triển khai trong Foundry.'),
       l('Explain temperature, top_p, max tokens and stop sequences.', 'Giải thích temperature, top_p, max tokens và stop sequences.'),
     ],
+    plain: [
+      l("The model catalog is a menu. A deployment is your order: one model, with a name, that your app can call.", "Danh mục model là thực đơn. Deployment là món bạn gọi: một model cụ thể, có tên, để ứng dụng gọi tới."),
+      l("Deployment types are like transport: pay per trip (Standard), rent a car for the month (Provisioned), or take the slow bus to save money (Batch).", "Kiểu triển khai giống đi lại: trả tiền theo chuyến (Standard), thuê xe theo tháng (Provisioned), hoặc đi xe buýt chậm cho rẻ (Batch)."),
+      l("Temperature is a creativity dial. Turn it down for a bank's support bot. Turn it up for marketing slogans.", "Temperature là núm vặn độ sáng tạo. Vặn thấp cho bot hỗ trợ của ngân hàng. Vặn cao khi viết slogan quảng cáo."),
+    ],
     sections: [
       {
         heading: l('The Foundry model catalog', 'Danh mục model trong Foundry'),
         illo: 'model',
         points: [
           l('The catalog has thousands of models.', 'Danh mục có hàng nghìn model.'),
-          l('Models sold directly by Azure include the Azure OpenAI models.', 'Model do Azure bán trực tiếp gồm các model Azure OpenAI.'),
-          l('Other providers include Meta Llama, Mistral, DeepSeek and xAI.', 'Nhà cung cấp khác gồm Meta Llama, Mistral, DeepSeek và xAI.'),
+          l('Foundry Models sold by Azure are billed through your Azure subscription and supported by Microsoft. They include the Azure OpenAI models.', 'Foundry Models sold by Azure được tính tiền qua subscription Azure và được Microsoft hỗ trợ. Nhóm này gồm các model Azure OpenAI.'),
+          l('Foundry Models from partners and community come from other providers and are billed through Azure Marketplace.', 'Foundry Models from partners and community đến từ nhà cung cấp khác và được tính tiền qua Azure Marketplace.'),
           l('Open models also come from Hugging Face.', 'Model mở còn đến từ Hugging Face.'),
           l('Use model cards, benchmarks and leaderboards to compare.', 'Dùng model card, benchmark và leaderboard để so sánh.'),
         ],
@@ -350,10 +394,10 @@ export const LESSONS_D1: Lesson[] = [
             [l('Hard maths, logic, planning', 'Toán khó, logic, lập kế hoạch'), l('Reasoning model', 'Model suy luận'), l('o3, o4-mini, GPT-5', 'o3, o4-mini, GPT-5')],
             [l('Low cost or on-device', 'Chi phí thấp hoặc chạy trên thiết bị'), l('Small language model', 'Model ngôn ngữ nhỏ'), l('Phi-4, GPT-4.1-nano', 'Phi-4, GPT-4.1-nano')],
             [l('Understand images', 'Hiểu hình ảnh'), l('Multimodal model', 'Model đa phương thức'), l('GPT-4o, GPT-4.1', 'GPT-4o, GPT-4.1')],
-            [l('Create images', 'Tạo hình ảnh'), l('Image generation model', 'Model tạo ảnh'), l('gpt-image-1, DALL-E 3', 'gpt-image-1, DALL-E 3')],
+            [l('Create images', 'Tạo hình ảnh'), l('Image generation model', 'Model tạo ảnh'), l('gpt-image-1, gpt-image-2', 'gpt-image-1, gpt-image-2')],
             [l('Speech to text', 'Giọng nói thành chữ'), l('Transcription model', 'Model phiên âm'), l('Whisper, gpt-4o-transcribe', 'Whisper, gpt-4o-transcribe')],
             [l('Text to speech', 'Chữ thành giọng nói'), l('TTS model', 'Model TTS'), l('gpt-4o-mini-tts, Azure Speech voices', 'gpt-4o-mini-tts, giọng Azure Speech')],
-            [l('Live voice conversation', 'Hội thoại giọng nói trực tiếp'), l('Realtime audio model', 'Model âm thanh thời gian thực'), l('gpt-4o-realtime', 'gpt-4o-realtime')],
+            [l('Live voice conversation', 'Hội thoại giọng nói trực tiếp'), l('Realtime audio model', 'Model âm thanh thời gian thực'), l('gpt-realtime', 'gpt-realtime')],
             [l('Semantic search / RAG', 'Tìm kiếm ngữ nghĩa / RAG'), l('Embedding model', 'Model embedding'), l('text-embedding-3-small / large', 'text-embedding-3-small / large')],
           ],
         },
@@ -378,19 +422,23 @@ export const LESSONS_D1: Lesson[] = [
           },
           {
             term: l('Data Zone Standard', 'Data Zone Standard'),
-            def: l('Pay per token. Data is processed only inside a zone such as the US or the EU.', 'Trả theo token. Dữ liệu chỉ được xử lý trong một vùng như Mỹ hoặc EU.'),
+            def: l('Pay per token. Data is processed only inside a Microsoft-defined zone: US, EU or Asia Pacific.', 'Trả theo token. Dữ liệu chỉ được xử lý trong một vùng do Microsoft xác định: Mỹ, EU hoặc châu Á – Thái Bình Dương.'),
           },
           {
             term: l('Standard (regional)', 'Standard (theo vùng)'),
-            def: l('Pay per token. Processed in one specific Azure region.', 'Trả theo token. Xử lý trong một vùng Azure cụ thể.'),
+            def: l('Pay per token. Processed within the Azure geography of your resource.', 'Trả theo token. Xử lý trong khu vực địa lý Azure của resource.'),
           },
           {
             term: l('Provisioned (PTU)', 'Provisioned (PTU)'),
-            def: l('Reserve throughput units in advance. Predictable latency for high, steady traffic.', 'Đặt trước đơn vị thông lượng. Độ trễ ổn định cho lưu lượng lớn và đều.'),
+            def: l('Buy provisioned throughput units (PTU) in advance. Lower, more consistent latency for high, steady traffic.', 'Mua trước provisioned throughput units (PTU). Độ trễ thấp và ổn định hơn cho lưu lượng lớn, đều đặn.'),
           },
           {
             term: l('Batch', 'Batch'),
-            def: l('Send many requests as a file. Results within 24 hours at about 50% lower cost.', 'Gửi nhiều yêu cầu dạng file. Có kết quả trong 24 giờ với chi phí thấp hơn khoảng 50%.'),
+            def: l('Send many requests as a file. Targets completion within 24 hours, at 50% less than Global Standard.', 'Gửi nhiều yêu cầu dạng file. Mục tiêu hoàn thành trong 24 giờ, rẻ hơn 50% so với Global Standard.'),
+          },
+          {
+            term: l('Developer', 'Developer'),
+            def: l('For testing fine-tuned models at low cost.', 'Dùng để thử nghiệm model đã fine-tune với chi phí thấp.'),
           },
           {
             term: l('Managed compute', 'Managed compute'),
@@ -400,10 +448,11 @@ export const LESSONS_D1: Lesson[] = [
       },
       {
         heading: l('Configuration parameters', 'Tham số cấu hình'),
+        diagram: 'temperature',
         terms: [
           {
             term: l('Temperature', 'Temperature'),
-            def: l('Controls randomness. Low (0–0.3) = focused and repeatable. High (0.8+) = creative.', 'Điều khiển độ ngẫu nhiên. Thấp (0–0.3) = tập trung, ổn định. Cao (0.8+) = sáng tạo.'),
+            def: l('Controls randomness, from 0 to 2. Low (0–0.3) = focused and repeatable. High (0.8+) = creative.', 'Điều khiển độ ngẫu nhiên, từ 0 đến 2. Thấp (0–0.3) = tập trung, ổn định. Cao (0.8+) = sáng tạo.'),
           },
           {
             term: l('Top P', 'Top P'),
@@ -426,13 +475,13 @@ export const LESSONS_D1: Lesson[] = [
             def: l('Encourages the model to talk about new topics.', 'Khuyến khích model nói về chủ đề mới.'),
           },
         ],
-        note: l('Change temperature or top_p, but usually not both.', 'Hãy chỉnh temperature hoặc top_p, thường không chỉnh cả hai.'),
+        note: l('Microsoft recommends changing temperature or top_p, not both. Reasoning models use max_completion_tokens instead of max_tokens and do not support temperature or top_p.', 'Microsoft khuyên chỉ chỉnh temperature hoặc top_p, không chỉnh cả hai. Model suy luận dùng max_completion_tokens thay cho max_tokens và không hỗ trợ temperature hay top_p.'),
       },
       {
         heading: l('Quota and limits', 'Hạn mức và giới hạn'),
         points: [
           l('Quota is measured in tokens per minute (TPM).', 'Hạn mức được tính bằng token mỗi phút (TPM).'),
-          l('Requests per minute (RPM) is derived from TPM.', 'Số yêu cầu mỗi phút (RPM) được suy ra từ TPM.'),
+          l('Requests per minute (RPM) is set in proportion to TPM. The ratio depends on the model.', 'Số yêu cầu mỗi phút (RPM) được đặt theo tỉ lệ với TPM. Tỉ lệ này tuỳ model.'),
           l('Too many requests returns HTTP 429.', 'Quá nhiều yêu cầu sẽ trả về lỗi HTTP 429.'),
         ],
       },
@@ -450,6 +499,13 @@ export const LESSONS_D1: Lesson[] = [
       l('A customer-support bot that must be consistent → lower the temperature.', 'Bot hỗ trợ khách hàng cần ổn định → giảm temperature.'),
       l('Answers are cut off → increase max tokens.', 'Câu trả lời bị cắt ngang → tăng max tokens.'),
     ],
+    refs: [
+      { title: "Foundry Models sold directly by Azure", url: "https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure" },
+      { title: "Foundry Models from partners and community", url: "https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/concepts/models-from-partners" },
+      { title: "Deployment types for Foundry Models", url: "https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/concepts/deployment-types" },
+      { title: "Manage quota (TPM and RPM)", url: "https://learn.microsoft.com/en-us/azure/ai-foundry/openai/how-to/quota" },
+      { title: "Work with chat completions models", url: "https://learn.microsoft.com/en-us/azure/ai-foundry/openai/how-to/chatgpt" },
+    ],
   },
 
   // ───────────────────────────────────────── 5
@@ -465,6 +521,12 @@ export const LESSONS_D1: Lesson[] = [
       l('Describe key phrase extraction, entity detection, sentiment and summarization.', 'Mô tả trích cụm từ khoá, nhận diện thực thể, phân tích cảm xúc và tóm tắt.'),
       l('Pick the right technique for a scenario.', 'Chọn đúng kỹ thuật cho tình huống.'),
       l('Know which features Azure Language offers.', 'Biết Azure Language có những tính năng gì.'),
+    ],
+    plain: [
+      l("Picture an assistant who reads thousands of customer reviews for you.", "Hãy hình dung một trợ lý đọc hộ bạn hàng nghìn review của khách hàng."),
+      l("They tell you the language, the topics people mention, the places and products named, and whether people are happy.", "Họ cho bạn biết ngôn ngữ, chủ đề khách nhắc tới, địa điểm và sản phẩm được nêu tên, và khách có hài lòng không."),
+      l("They can also black out phone numbers before anyone else reads the text.", "Họ còn có thể bôi đen số điện thoại trước khi người khác đọc."),
+      l("Each of those jobs is one text analysis feature.", "Mỗi việc đó là một tính năng phân tích văn bản."),
     ],
     sections: [
       {
@@ -493,7 +555,7 @@ export const LESSONS_D1: Lesson[] = [
           },
           {
             term: l('Sentiment analysis', 'Phân tích cảm xúc'),
-            def: l('Labels text as positive, negative, neutral or mixed, with confidence scores.', 'Gắn nhãn văn bản là tích cực, tiêu cực, trung tính hoặc lẫn lộn, kèm điểm tin cậy.'),
+            def: l('Labels text as positive, negative or neutral, with confidence scores from 0 to 1. A document with both praise and complaints can be labelled mixed.', 'Gắn nhãn văn bản là tích cực, tiêu cực hoặc trung tính, kèm điểm tin cậy từ 0 đến 1. Tài liệu vừa khen vừa chê có thể được gắn nhãn lẫn lộn (mixed).'),
           },
           {
             term: l('Opinion mining', 'Khai phá ý kiến'),
@@ -514,6 +576,7 @@ export const LESSONS_D1: Lesson[] = [
       },
       {
         heading: l('Example', 'Ví dụ'),
+        diagram: 'text-pipeline',
         table: {
           head: [l('Input', 'Đầu vào'), l('Technique', 'Kỹ thuật'), l('Output', 'Kết quả')],
           rows: [
@@ -531,6 +594,15 @@ export const LESSONS_D1: Lesson[] = [
           l('Custom question answering: answers from a knowledge base of FAQs.', 'Custom question answering: trả lời từ cơ sở tri thức dạng FAQ.'),
           l('Custom text classification: sorts text into your own categories.', 'Custom text classification: phân loại văn bản theo nhóm riêng của bạn.'),
           l('Translation is done by Azure Translator.', 'Dịch thuật do Azure Translator đảm nhận.'),
+        ],
+      },
+      {
+        heading: l('Feature status in 2026', 'Tình trạng các tính năng năm 2026'),
+        points: [
+          l('Microsoft now recommends these Azure Language features: PII detection, language detection, named entity recognition and text analytics for health.', 'Microsoft hiện khuyến nghị các tính năng Azure Language này: phát hiện PII, nhận diện ngôn ngữ, nhận diện thực thể và text analytics for health.'),
+          l('Sentiment, key phrases, summarization, CLU, entity linking and question answering are marked as legacy.', 'Phân tích cảm xúc, cụm từ khoá, tóm tắt, CLU, liên kết thực thể và question answering được đánh dấu là legacy.'),
+          l('Sentiment analysis and summarization retire on March 31, 2029.', 'Phân tích cảm xúc và tóm tắt sẽ ngừng vào ngày 31/03/2029.'),
+          l('For new solutions Microsoft points to generative models in Foundry. The concepts are still tested.', 'Với giải pháp mới, Microsoft hướng tới model tạo sinh trong Foundry. Các khái niệm này vẫn có trong đề thi.'),
         ],
       },
       {
@@ -555,6 +627,11 @@ export const LESSONS_D1: Lesson[] = [
       l('Sentiment returns a label and confidence scores, not a star rating.', 'Phân tích cảm xúc trả về nhãn và điểm tin cậy, không phải số sao.'),
       l('Translating text is Azure Translator, not Azure Language.', 'Dịch văn bản là Azure Translator, không phải Azure Language.'),
     ],
+    refs: [
+      { title: "What is Azure Language?", url: "https://learn.microsoft.com/en-us/azure/ai-services/language-service/overview" },
+      { title: "Sentiment analysis and opinion mining", url: "https://learn.microsoft.com/en-us/azure/ai-services/language-service/sentiment-opinion-mining/overview" },
+      { title: "Summarization overview", url: "https://learn.microsoft.com/en-us/azure/ai-services/language-service/summarization/overview" },
+    ],
   },
 
   // ───────────────────────────────────────── 6
@@ -571,9 +648,16 @@ export const LESSONS_D1: Lesson[] = [
       l('Know what SSML and neural voices are.', 'Biết SSML và giọng nói neural là gì.'),
       l('Pick the right speech feature for a scenario.', 'Chọn đúng tính năng giọng nói cho tình huống.'),
     ],
+    plain: [
+      l("Speech recognition is a typist writing down what they hear, like live subtitles.", "Nhận dạng giọng nói giống người đánh máy ghi lại những gì nghe được, như phụ đề trực tiếp."),
+      l("Speech synthesis is a narrator reading your text out loud.", "Tổng hợp giọng nói giống người dẫn chuyện đọc to văn bản của bạn."),
+      l("SSML is the director's note for that narrator: slow down here, pause there, stress this word.", "SSML là ghi chú của đạo diễn cho người dẫn chuyện: chỗ này đọc chậm, chỗ kia ngừng, nhấn mạnh từ này."),
+      l("Speech translation is an interpreter standing between two people.", "Dịch giọng nói giống phiên dịch viên đứng giữa hai người."),
+    ],
     sections: [
       {
         heading: l('Speech recognition (speech to text)', 'Nhận dạng giọng nói (giọng nói thành chữ)'),
+        diagram: 'speech-pipeline',
         illo: 'speech',
         points: [
           l('Converts spoken audio into text.', 'Chuyển âm thanh lời nói thành văn bản.'),
@@ -581,6 +665,7 @@ export const LESSONS_D1: Lesson[] = [
           l('A language model turns sounds into likely words.', 'Language model chuyển âm vị thành các từ có khả năng nhất.'),
           l('Real-time: live captions and voice commands.', 'Thời gian thực: phụ đề trực tiếp và lệnh giọng nói.'),
           l('Batch: transcribe many recorded files.', 'Batch: phiên âm nhiều file đã ghi âm.'),
+          l('Fast transcription: get the text of one recorded file quickly, in a single call.', 'Fast transcription: lấy nhanh văn bản của một file ghi âm trong một lần gọi.'),
           l('Diarization: labels who spoke when.', 'Diarization: gắn nhãn ai nói vào lúc nào.'),
           l('Custom speech: improves accuracy for special words or noisy places.', 'Custom speech: tăng độ chính xác cho từ chuyên ngành hoặc nơi ồn.'),
         ],
@@ -592,7 +677,7 @@ export const LESSONS_D1: Lesson[] = [
           l('Neural voices sound natural and human-like.', 'Giọng neural nghe tự nhiên như người thật.'),
           l('You choose a voice by name, for example en-US-AvaMultilingualNeural.', 'Bạn chọn giọng theo tên, ví dụ en-US-AvaMultilingualNeural.'),
           l('SSML (Speech Synthesis Markup Language) controls rate, pitch, pauses and pronunciation.', 'SSML (Speech Synthesis Markup Language) điều khiển tốc độ, cao độ, ngắt nghỉ và cách phát âm.'),
-          l('Custom neural voice creates a brand voice. It has limited access.', 'Custom neural voice tạo giọng riêng cho thương hiệu. Bị giới hạn quyền truy cập.'),
+          l('Custom voice creates a unique brand voice. It is a Limited Access feature, so you must apply first.', 'Custom voice tạo giọng riêng cho thương hiệu. Đây là tính năng Limited Access, phải đăng ký trước.'),
         ],
       },
       {
@@ -609,7 +694,7 @@ export const LESSONS_D1: Lesson[] = [
         heading: l('Speech with generative models', 'Giọng nói với model tạo sinh'),
         points: [
           l('Audio-capable multimodal models can understand a spoken prompt directly.', 'Model đa phương thức hỗ trợ âm thanh có thể hiểu trực tiếp prompt bằng giọng nói.'),
-          l('Realtime models can listen and reply with speech in one step.', 'Model realtime có thể nghe và trả lời bằng giọng nói trong một bước.'),
+          l('Realtime models such as gpt-realtime can listen and reply with speech in one step.', 'Model realtime như gpt-realtime có thể nghe và trả lời bằng giọng nói trong một bước.'),
           l('Whisper and gpt-4o-transcribe are transcription models.', 'Whisper và gpt-4o-transcribe là model phiên âm.'),
         ],
       },
@@ -624,6 +709,12 @@ export const LESSONS_D1: Lesson[] = [
     examTips: [
       l('"Read the article aloud" = synthesis. "Create subtitles" = recognition.', '"Đọc to bài viết" = tổng hợp. "Tạo phụ đề" = nhận dạng.'),
       l('Translation of live speech is a Speech feature, not Translator text translation.', 'Dịch lời nói trực tiếp là tính năng của Speech, không phải dịch văn bản của Translator.'),
+    ],
+    refs: [
+      { title: "What is Azure Speech?", url: "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/overview" },
+      { title: "Text to speech overview", url: "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/text-to-speech" },
+      { title: "Speech Synthesis Markup Language (SSML)", url: "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/speech-synthesis-markup" },
+      { title: "Voice Live API overview", url: "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live" },
     ],
   },
 
@@ -641,6 +732,13 @@ export const LESSONS_D1: Lesson[] = [
       l('List Azure Vision image analysis features.', 'Liệt kê các tính năng phân tích ảnh của Azure Vision.'),
       l('Explain how image generation models work.', 'Giải thích cách model tạo ảnh hoạt động.'),
     ],
+    plain: [
+      l("Give the same photo to three people, each with a different question.", "Đưa cùng một bức ảnh cho ba người, mỗi người một câu hỏi khác nhau."),
+      l("The first says what it is: \"a dog\". That is classification.", "Người thứ nhất nói đó là gì: \"một chú chó\". Đó là phân loại."),
+      l("The second points: \"dog here, ball there\". That is object detection.", "Người thứ hai chỉ tay: \"chó ở đây, bóng ở kia\". Đó là phát hiện đối tượng."),
+      l("The third traces the exact outline with a pen. That is segmentation.", "Người thứ ba lấy bút tô đúng đường viền. Đó là phân đoạn."),
+      l("An image generator works the other way round: it starts from static noise and slowly develops a picture that matches your words.", "Model tạo ảnh làm ngược lại: bắt đầu từ nhiễu như TV mất sóng rồi dần \"rửa\" ra bức ảnh khớp với lời mô tả."),
+    ],
     sections: [
       {
         heading: l('How computers see', 'Máy tính "nhìn" thế nào'),
@@ -653,6 +751,7 @@ export const LESSONS_D1: Lesson[] = [
       },
       {
         heading: l('Core vision tasks', 'Các nhiệm vụ thị giác cốt lõi'),
+        diagram: 'vision-tasks',
         table: {
           head: [l('Task', 'Nhiệm vụ'), l('Answers the question', 'Trả lời câu hỏi'), l('Output', 'Kết quả')],
           rows: [
@@ -675,21 +774,23 @@ export const LESSONS_D1: Lesson[] = [
           l('People detection.', 'Phát hiện người (People).'),
           l('Read: OCR for printed and handwritten text.', 'Read: OCR cho chữ in và chữ viết tay.'),
           l('Smart crops: thumbnails that keep the important area.', 'Smart crops: ảnh thu nhỏ giữ vùng quan trọng.'),
+          l('Image Analysis 4.0 is deprecated and retires on September 25, 2028. Captions and smart crops work only in some regions.', 'Image Analysis 4.0 đã bị khai tử và sẽ ngừng ngày 25/09/2028. Caption và smart crops chỉ có ở một số vùng.'),
         ],
         note: l(
-          'Face identification and recognition need approved access under Microsoft responsible AI rules.',
-          'Nhận dạng và xác minh khuôn mặt cần được Microsoft phê duyệt theo quy định AI có trách nhiệm.',
+          'Face identification and verification are Limited Access features: you must apply. Emotion and gender recognition have been retired.',
+          'Nhận dạng và xác minh khuôn mặt là tính năng Limited Access, phải đăng ký. Nhận diện cảm xúc và giới tính đã bị ngừng.',
         ),
       },
       {
         heading: l('Image generation', 'Tạo ảnh'),
+        diagram: 'diffusion',
         points: [
           l('Image generation models create a new image from a text prompt.', 'Model tạo ảnh sinh ra ảnh mới từ prompt văn bản.'),
           l('Most use diffusion: start with random noise.', 'Đa số dùng diffusion: bắt đầu từ nhiễu ngẫu nhiên.'),
           l('Then remove noise step by step, guided by the prompt.', 'Sau đó khử nhiễu từng bước theo hướng dẫn của prompt.'),
-          l('Examples in Foundry: gpt-image-1 and DALL-E 3.', 'Ví dụ trong Foundry: gpt-image-1 và DALL-E 3.'),
+          l('Models in Foundry: gpt-image-2 (generally available) and gpt-image-1 (Limited Access preview). DALL-E 3 was retired on March 4, 2026.', 'Model trong Foundry: gpt-image-2 (GA) và gpt-image-1 (preview, Limited Access). DALL-E 3 đã ngừng từ ngày 04/03/2026.'),
           l('Image editing (inpainting) changes part of an existing image.', 'Chỉnh sửa ảnh (inpainting) thay đổi một phần ảnh có sẵn.'),
-          l('Video generation models (such as Sora) create short clips.', 'Model tạo video (như Sora) tạo đoạn clip ngắn.'),
+          l('Video generation models such as sora-2 (preview) create short clips.', 'Model tạo video như sora-2 (preview) tạo đoạn clip ngắn.'),
           l('Content filters also apply to generated images.', 'Bộ lọc nội dung cũng áp dụng cho ảnh được tạo.'),
         ],
       },
@@ -712,6 +813,11 @@ export const LESSONS_D1: Lesson[] = [
       l('Counting items on a shelf needs locations → object detection.', 'Đếm hàng trên kệ cần vị trí → phát hiện đối tượng.'),
       l('"Generate an alt text description" → image captioning.', '"Tạo mô tả alt text" → mô tả ảnh (captioning).'),
     ],
+    refs: [
+      { title: "What is Image Analysis?", url: "https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/overview-image-analysis" },
+      { title: "Face service overview and Limited Access", url: "https://learn.microsoft.com/en-us/azure/ai-services/face/overview-identity" },
+      { title: "How to use image generation models", url: "https://learn.microsoft.com/en-us/azure/ai-foundry/openai/how-to/dall-e" },
+    ],
   },
 
   // ───────────────────────────────────────── 8
@@ -728,9 +834,15 @@ export const LESSONS_D1: Lesson[] = [
       l('List techniques for each type of content.', 'Liệt kê kỹ thuật cho từng loại nội dung.'),
       l('Know when to use Content Understanding.', 'Biết khi nào dùng Content Understanding.'),
     ],
+    plain: [
+      l("Think of a data-entry clerk who reads invoices and types the numbers into a spreadsheet.", "Hãy nghĩ tới nhân viên nhập liệu đọc hoá đơn rồi gõ số vào bảng tính."),
+      l("Information extraction does that job for documents, photos, calls and videos.", "Trích xuất thông tin làm đúng việc đó, cho cả tài liệu, ảnh, cuộc gọi và video."),
+      l("You say which fields you want. It fills them in and tells you how sure it is.", "Bạn nói cần những trường nào. Nó điền vào và cho biết nó chắc chắn đến đâu."),
+    ],
     sections: [
       {
         heading: l('What it means', 'Ý nghĩa'),
+        diagram: 'extraction',
         illo: 'extract',
         points: [
           l('Most business content is unstructured: PDFs, photos, calls, videos.', 'Phần lớn nội dung doanh nghiệp là phi cấu trúc: PDF, ảnh, cuộc gọi, video.'),
@@ -771,7 +883,7 @@ export const LESSONS_D1: Lesson[] = [
       {
         heading: l('Three ways Content Understanding fills a field', 'Ba cách Content Understanding điền giá trị trường'),
         points: [
-          l('Extract: copy the value as it appears, such as an invoice date.', 'Extract: lấy giá trị đúng như xuất hiện, ví dụ ngày hoá đơn.'),
+          l('Extract: copy the value as it appears, such as an invoice date. Documents only.', 'Extract: lấy giá trị đúng như xuất hiện, ví dụ ngày hoá đơn. Chỉ dùng cho tài liệu.'),
           l('Classify: choose one value from a list, such as "complaint" or "question".', 'Classify: chọn một giá trị trong danh sách, như "khiếu nại" hoặc "câu hỏi".'),
           l('Generate: create a value with AI, such as a one-line summary.', 'Generate: tạo giá trị bằng AI, như một câu tóm tắt.'),
         ],
@@ -786,6 +898,10 @@ export const LESSONS_D1: Lesson[] = [
     examTips: [
       l('If one solution must handle calls AND videos AND forms → Content Understanding.', 'Nếu một giải pháp phải xử lý cả cuộc gọi, video và biểu mẫu → Content Understanding.'),
       l('"Summary of each call" is a generated field, not an extracted one.', '"Tóm tắt mỗi cuộc gọi" là trường generate, không phải extract.'),
+    ],
+    refs: [
+      { title: "What is Azure Content Understanding?", url: "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/overview" },
+      { title: "Prebuilt analyzers", url: "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/concepts/analyzer-templates" },
     ],
   },
 ];

@@ -17,11 +17,13 @@ npm run build      # bản production trong dist/ai901-academy
 |---|---|
 | Tổng quan | Đếm ngược ngày thi, tiến độ, kế hoạch hôm nay, tỉ trọng đề thi |
 | Lộ trình | Kế hoạch nước rút 21 ngày (~43 giờ), chọn ngày bắt đầu / ngày thi, đánh dấu hoàn thành |
-| Bài học | 14 bài bám sát khung kỹ năng chính thức, có hình minh hoạ động, bảng, code mẫu |
+| Bài học | 14 bài bám sát khung kỹ năng chính thức. Mỗi bài có phần "Hiểu đơn giản", sơ đồ động từng bước (13 sơ đồ), bảng, code mẫu và nguồn Microsoft Learn |
+| Kiến trúc | 4 kiến trúc Azure thực tế có hoạt hình từng bước: chatbot RAG, agent CSKH, xử lý hoá đơn, phân tích cuộc gọi |
 | Tóm tắt | Bảng tóm tắt, thẻ ghi nhớ lật được, bài tập "Chọn dịch vụ nào?" |
 | Luyện thi | 186 câu hỏi song ngữ có giải thích; Nhanh 10 câu, theo bài, theo phần, ôn câu sai, thi thử 40 câu / 45 phút |
 
 - Giao diện: Sáng, Tối, Ánh sáng đêm (tông ấm, ít ánh sáng xanh).
+- Thanh tiến trình khi chuyển trang, thông báo xác nhận sau mỗi thao tác, màn hình chờ khi chấm bài.
 - Mọi tiến độ được lưu trong `localStorage` của trình duyệt.
 - Có thể mở trực tiếp với theme / ngôn ngữ: `?theme=night&lang=vi`.
 - Phím tắt khi làm bài: `1`–`4` chọn đáp án, `←` `→` chuyển câu.
@@ -52,4 +54,5 @@ Thêm bài học: thêm một `Lesson` vào `lessons-d1.ts` hoặc `lessons-d2.t
 Khung kỹ năng lấy từ study guide chính thức của Microsoft (skills measured as of April 15, 2026):
 https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-901
 
+Nội dung bài học đã được đối chiếu với tài liệu Microsoft Learn vào tháng 12/2026; mỗi bài có danh sách nguồn ở cuối.
 Câu hỏi luyện tập do dự án tự biên soạn, không phải đề thi thật.

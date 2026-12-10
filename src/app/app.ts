@@ -3,6 +3,8 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { I18n } from './core/i18n.service';
 import { ThemeService } from './core/theme.service';
 import { ProgressService } from './core/progress.service';
+import { LoadingService } from './core/loading.service';
+import { ToastService } from './core/toast.service';
 import { Icon, IconName } from './shared/icon';
 import { Prefs } from './shared/prefs';
 import { UiKey } from './data/ui-text';
@@ -23,6 +25,8 @@ interface NavItem {
 export class App {
   protected readonly i18n = inject(I18n);
   protected readonly progress = inject(ProgressService);
+  protected readonly loading = inject(LoadingService);
+  protected readonly toast = inject(ToastService);
   // Injected so the saved theme is applied at start-up.
   private readonly theme = inject(ThemeService);
 
@@ -30,6 +34,7 @@ export class App {
     { path: '/', icon: 'home', key: 'nav.home', exact: true },
     { path: '/roadmap', icon: 'map', key: 'nav.roadmap' },
     { path: '/learn', icon: 'book', key: 'nav.learn' },
+    { path: '/architecture', icon: 'grid', key: 'nav.arch' },
     { path: '/summary', icon: 'layers', key: 'nav.summary' },
     { path: '/practice', icon: 'target', key: 'nav.practice' },
   ];
