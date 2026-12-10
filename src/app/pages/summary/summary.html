@@ -1,0 +1,106 @@
+<div class="page">
+  <header class="page-head">
+    <div class="text">
+      <div class="eyebrow"><app-icon name="layers" [size]="16" /> {{ i18n.t('nav.summary') }}</div>
+      <h1>{{ i18n.t('sum.title') }}</h1>
+      <p class="sub">{{ i18n.t('sum.sub') }}</p>
+    </div>
+    <app-illo name="summary" />
+  </header>
+
+  <div class="tabs seg" role="tablist">
+    <button type="button" role="tab" [class.on]="tab() === 'sheet'" [attr.aria-selected]="tab() === 'sheet'" (click)="tab.set('sheet')">
+      <app-icon name="list" [size]="16" /> {{ i18n.t('sum.tab.sheet') }}
+    </button>
+    <button type="button" role="tab" [class.on]="tab() === 'cards'" [attr.aria-selected]="tab() === 'cards'" (click)="tab.set('cards')">
+      <app-icon name="rotate" [size]="16" /> {{ i18n.t('sum.tab.cards') }}
+    </button>
+    <button type="button" role="tab" [class.on]="tab() === 'pick'" [attr.aria-selected]="tab() === 'pick'" (click)="tab.set('pick')">
+      <app-icon name="grid" [size]="16" /> {{ i18n.t('sum.tab.pick') }}
+    </button>
+  </div>
+
+  @switch (tab()) {
+    @case ('sheet') {
+      <div class="row filter">
+        @for (d of [0, 1, 2]; track d) {
+          <button type="button" class="btn sm" [class.primary]="domain() === d" (click)="domain.set($any(d))">
+            {{ d === 0 ? i18n.t('common.all') : i18n.t('common.domain') + ' ' + d }}
+          </button>
+        }
+      </div>
+      <div class="sheet stagger">
+        @for (x of sheetLessons(); track x.id) {
+          <article class="card sheet-card">
+            <header class="row">
+              <span class="num">{{ x.order }}</span>
+              <h3>{{ i18n.p(x.title) }}</h3>
+              <span class="spacer"></span>
+              <a class="btn sm ghost" [routerLink]="['/learn', x.id]"><app-icon name="book" [size]="14" /></a>
+            </header>
+            <ul class="lines check">
+              @for (k of x.keyPoints; track $index) { <li>{{ i18n.p(k) }}</li> }
+            </ul>
+            <ul class="lines tip">
+              @for (k of x.examTips; track $index) { <li>{{ i18n.p(k) }}</li> }
+            </ul>
+          </article>
+        }
+      </div>
+    }
+
+    @case ('cards') {
+      <div class="row filter">
+        <label class="field grow">
+          <select [value]="cardFilter()" (change)="setFilter(value($event))">
+            <option value="">{{ i18n.t('common.all') }} ({{ lessons.length }} {{ i18n.t('common.lessons') }})</option>
+            @for (x of lessons; track x.id) {
+              <option [value]="x.id">{{ x.order }}. {{ i18n.p(x.title) }}</option>
+            }
+          </select>
+        </label>
+        <button type="button" class="btn" (click)="shuffle()"><app-icon name="shuffle" [size]="16" /> {{ i18n.t('sum.shuffle') }}</button>
+      </div>
+
+      @if (current(); as c) {
+        <div class="flash-wrap">
+          <button type="button" class="flash" [class.flipped]="flipped()" (click)="flipped.set(!flipped())" [attr.aria-label]="i18n.t('sum.flip')">
+            <div class="face front">
+              <span class="chip primary">{{ lessonTitle(c.lesson) }}</span>
+              <strong>{{ i18n.p(c.term) }}</strong>
+              <span class="muted small"><app-icon name="rotate" [size]="14" /> {{ i18n.t('sum.flip') }}</span>
+            </div>
+            <div class="face back">
+              <span class="chip">{{ i18n.p(c.term) }}</span>
+              <p>{{ i18n.p(c.def) }}</p>
+            </div>
+          </button>
+          <div class="row nav">
+            <button type="button" class="btn" (click)="move(-1)"><app-icon name="arrowLeft" [size]="16" /></button>
+            <span class="counter">{{ idx() + 1 }} / {{ cards().length }}</span>
+            <button type="button" class="btn primary" (click)="move(1)"><app-icon name="arrowRight" [size]="16" /></button>
+          </div>
+          <div class="bar thin"><i [style.width.%]="((idx() + 1) / cards().length) * 100"></i></div>
+        </div>
+      }
+    }
+
+    @case ('pick') {
+      <div class="row filter">
+        <button type="button" class="btn sm" (click)="revealAll()"><app-icon name="rotate" [size]="14" /> {{ i18n.t('common.all') }}</button>
+      </div>
+      <div class="pick stagger">
+        @for (r of pick; track $index; let i = $index) {
+          <button type="button" class="card pick-row" [class.open]="revealed().has(i)" (click)="toggleReveal(i)">
+            <span class="scenario"><span class="muted small">{{ i18n.t('sum.scenario') }}</span>{{ i18n.p(r[0]) }}</span>
+            <app-icon name="arrowRight" [size]="18" class="arrow" />
+            <span class="answer">
+              <span class="muted small">{{ i18n.t('sum.service') }}</span>
+              <strong>{{ revealed().has(i) ? i18n.p(r[1]) : '? ? ?' }}</strong>
+            </span>
+          </button>
+        }
+      </div>
+    }
+  }
+</div>

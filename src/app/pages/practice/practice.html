@@ -1,0 +1,77 @@
+<div class="page">
+  <header class="page-head">
+    <div class="text">
+      <div class="eyebrow"><app-icon name="target" [size]="16" /> {{ i18n.t('nav.practice') }}</div>
+      <h1>{{ i18n.t('prac.title') }}</h1>
+      <p class="sub">{{ i18n.t('prac.sub') }}</p>
+    </div>
+    <app-illo name="quiz" />
+  </header>
+
+  <section class="grid c3 stagger modes">
+    @for (m of modes(); track m.id) {
+      @let empty = m.id === 'wrong' && m.count === 0;
+      <a class="card hover mode" [class.featured]="m.featured" [class.disabled]="empty"
+         [routerLink]="empty ? null : ['/practice', m.id]">
+        <div class="mode-ico"><app-icon [name]="m.icon" [size]="22" /></div>
+        <h3>{{ i18n.t(m.title) }}</h3>
+        <p class="muted small">{{ empty ? i18n.t('prac.wrong.none') : i18n.t(m.desc) }}</p>
+        <div class="row">
+          <span class="chip" [class.primary]="!m.featured">{{ m.count }} @if (m.id !== 'mock') { {{ i18n.t('common.questions') }} }</span>
+          <span class="spacer"></span>
+          <app-icon name="arrowRight" [size]="18" />
+        </div>
+      </a>
+    }
+  </section>
+
+  <section class="section">
+    <h2><app-icon name="book" /> {{ i18n.t('prac.byLesson') }}</h2>
+    <div class="grid c2 by-lesson">
+      @for (x of lessons; track x.id) {
+        <a class="card hover lesson-row" routerLink="/practice/lesson" [queryParams]="{ lesson: x.id }">
+          <span class="num" [class.d2]="x.domain === 2">{{ x.order }}</span>
+          <span class="grow">{{ i18n.p(x.title) }}</span>
+          <span class="chip">{{ count(x.id) }}</span>
+        </a>
+      }
+    </div>
+  </section>
+
+  <section class="section card">
+    <div class="row">
+      <h2><app-icon name="trophy" /> {{ i18n.t('prac.history') }}</h2>
+      <span class="spacer"></span>
+      @if (p.attempts().length) {
+        <button type="button" class="btn sm ghost" (click)="p.clearAttempts()"><app-icon name="trash" [size]="14" /> {{ i18n.t('prac.clear') }}</button>
+      }
+    </div>
+
+    @if (p.attempts().length) {
+      <div class="chart" role="img" aria-label="score history">
+        <div class="pass-line"><span>70%</span></div>
+        @for (a of chart(); track a.at) {
+          <div class="col" [class.pass]="pct(a) >= 70" [style.--h]="pct(a) + '%'" [attr.title]="a.label + ' · ' + pct(a) + '%'">
+            <span>{{ pct(a) }}</span>
+          </div>
+        }
+      </div>
+      <div class="table-wrap">
+        <table class="tbl">
+          <tbody>
+            @for (a of p.attempts().slice(0, 10); track a.at) {
+              <tr>
+                <td>{{ a.label }}</td>
+                <td class="muted">{{ when(a.at) }}</td>
+                <td>{{ a.correct }}/{{ a.total }}</td>
+                <td><span class="chip" [class.success]="pct(a) >= 70" [class.danger]="pct(a) < 70">{{ pct(a) }}%</span></td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else {
+      <p class="muted">{{ i18n.t('prac.noHistory') }}</p>
+    }
+  </section>
+</div>

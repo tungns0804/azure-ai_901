@@ -1,0 +1,53 @@
+<div class="shell">
+  <aside class="sidebar">
+    <a class="brand" routerLink="/">
+      <span class="logo">901</span>
+      <span>
+        <strong>{{ i18n.t('appName') }}</strong>
+        <small>{{ i18n.t('appTag') }}</small>
+      </span>
+    </a>
+
+    <nav class="side-nav">
+      @for (item of nav; track item.path) {
+        <a [routerLink]="item.path" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: !!item.exact }">
+          <app-icon [name]="item.icon" />
+          {{ i18n.t(item.key) }}
+        </a>
+      }
+    </nav>
+
+    <div class="side-foot">
+      @if (progress.daysToExam() >= 0) {
+        <a class="countdown-pill" routerLink="/roadmap">
+          <strong>{{ progress.daysToExam() }}</strong>
+          <span>{{ i18n.t('home.countdown') }}</span>
+        </a>
+      }
+      <app-prefs />
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <a class="brand" routerLink="/">
+        <span class="logo">901</span>
+        <strong>{{ i18n.t('appName') }}</strong>
+      </a>
+      <app-prefs [compact]="true" />
+    </header>
+
+    <main class="content">
+      <router-outlet />
+    </main>
+  </div>
+
+  <nav class="bottom-nav">
+    @for (item of nav; track item.path) {
+      <a [routerLink]="item.path" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: !!item.exact }">
+        <app-icon [name]="item.icon" [size]="22" />
+        {{ i18n.t(item.key) }}
+      </a>
+    }
+  </nav>
+</div>

@@ -1,0 +1,114 @@
+<div class="page">
+  <!-- Hero -->
+  <section class="hero card">
+    <div class="hero-text">
+      <span class="chip primary"><app-icon name="flag" [size]="14" /> {{ i18n.t('home.hello') }}</span>
+      <h1>{{ i18n.t('home.title') }}</h1>
+      <p class="muted">{{ i18n.t('home.sub') }}</p>
+
+      <div class="hero-count">
+        <div class="big">{{ p.daysToExam() < 0 ? 0 : p.daysToExam() }}</div>
+        <div>
+          <div class="lbl">{{ i18n.t('home.countdown') }}</div>
+          <div class="muted small"><app-icon name="calendar" [size]="14" /> {{ i18n.t('home.examOn') }}: {{ examDateLabel() }}</div>
+        </div>
+      </div>
+
+      <div class="row">
+        <a class="btn primary" routerLink="/roadmap" fragment="today"><app-icon name="play" [size]="16" /> {{ i18n.t('home.cta') }}</a>
+        <a class="btn" routerLink="/practice/quick"><app-icon name="zap" [size]="16" /> {{ i18n.t('home.cta2') }}</a>
+      </div>
+    </div>
+    <app-illo name="hero" class="hero-illo" />
+  </section>
+
+  <!-- Stats -->
+  <section class="grid c4 stagger stats">
+    <div class="card stat">
+      <div class="stat-ico"><app-icon name="map" /></div>
+      <div class="grow">
+        <div class="stat-val">{{ p.planPercent() }}%</div>
+        <div class="stat-lbl">{{ i18n.t('home.planProgress') }}</div>
+        <div class="bar thin"><i [style.width.%]="p.planPercent()"></i></div>
+      </div>
+    </div>
+    <div class="card stat">
+      <div class="stat-ico"><app-icon name="book" /></div>
+      <div>
+        <div class="stat-val">{{ lessonsDone() }}/{{ lessonsTotal }}</div>
+        <div class="stat-lbl">{{ i18n.t('home.lessonsDone') }}</div>
+      </div>
+    </div>
+    <div class="card stat">
+      <div class="stat-ico"><app-icon name="trophy" /></div>
+      <div>
+        <div class="stat-val">{{ p.bestMock() ?? '—' }}</div>
+        <div class="stat-lbl">{{ i18n.t('home.bestScore') }}</div>
+      </div>
+    </div>
+    <a class="card stat hover" routerLink="/practice/wrong">
+      <div class="stat-ico warn"><app-icon name="refresh" /></div>
+      <div>
+        <div class="stat-val">{{ p.wrong().length }}</div>
+        <div class="stat-lbl">{{ i18n.t('home.weak') }}</div>
+      </div>
+    </a>
+  </section>
+
+  <div class="grid c2 section">
+    <!-- Today -->
+    <section class="card today">
+      <div class="row head">
+        <h2><app-icon name="calendar" /> {{ i18n.t('home.todayCard') }}</h2>
+        <span class="spacer"></span>
+        @if (p.behindBy() > 0) {
+          <span class="chip danger"><app-icon name="alert" [size]="14" /> {{ i18n.t('home.behindBy') }} {{ p.behindBy() }} {{ i18n.t('common.days') }}</span>
+        } @else {
+          <span class="chip success"><app-icon name="check" [size]="14" /> {{ i18n.t('home.status.ahead') }}</span>
+        }
+      </div>
+      @if (today(); as d) {
+        <div class="today-title">
+          <span class="chip primary">{{ i18n.t('common.day') }} {{ d.day }}/{{ planLength }}</span>
+          <span class="chip"><app-icon name="clock" [size]="14" /> {{ d.hours }} {{ i18n.t('common.hours') }}</span>
+        </div>
+        <h3>{{ i18n.p(d.title) }}</h3>
+        <app-plan-task-list [tasks]="d.tasks" />
+      } @else {
+        <p class="muted">{{ i18n.t('home.noToday') }}</p>
+        <a class="btn" routerLink="/roadmap">{{ i18n.t('nav.roadmap') }} <app-icon name="arrowRight" [size]="16" /></a>
+      }
+    </section>
+
+    <!-- Domains -->
+    <section class="card">
+      <h2><app-icon name="target" /> {{ i18n.t('home.domains') }}</h2>
+      <div class="domains">
+        @for (d of domains; track d.n) {
+          <div class="domain">
+            <div class="row">
+              <span class="chip primary">{{ i18n.t('common.domain') }} {{ d.n }}</span>
+              <span class="spacer"></span>
+              <strong class="weight">{{ d.weight }}</strong>
+            </div>
+            <div class="domain-name">{{ i18n.t(d.key) }}</div>
+            <div class="bar"><i [style.width.%]="d.pct"></i></div>
+            <div class="muted small">{{ d.lessons }} {{ i18n.t('common.lessons') }}</div>
+          </div>
+        }
+      </div>
+      <a class="btn sm" routerLink="/learn">{{ i18n.t('nav.learn') }} <app-icon name="arrowRight" [size]="14" /></a>
+    </section>
+  </div>
+
+  <!-- Facts -->
+  <section class="section card">
+    <h2><app-icon name="bulb" /> {{ i18n.t('home.facts') }}</h2>
+    <ul class="lines check facts">
+      @for (f of facts; track f) {
+        <li>{{ i18n.t(f) }}</li>
+      }
+      <li>{{ i18n.t('home.bank') }}: {{ questionCount }} {{ i18n.t('common.questions') }}</li>
+    </ul>
+  </section>
+</div>

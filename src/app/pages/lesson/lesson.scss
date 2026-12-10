@@ -1,0 +1,38 @@
+.back { margin-bottom: 12px; }
+.lesson-head .row { margin-top: 10px; }
+
+.card + .card, .grid, .actions, .block { margin-top: 16px; }
+
+h2 { display: flex; align-items: center; gap: 8px; }
+
+.block-head {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 14px;
+  h2 { margin: 0; }
+}
+.step {
+  width: 32px; height: 32px; border-radius: 10px; flex: none;
+  display: grid; place-items: center; font-weight: 800;
+  background: var(--primary-soft); color: var(--primary);
+}
+
+.block-main { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.block-body.with-illo {
+  display: grid; grid-template-columns: 1fr 200px; gap: 20px; align-items: start;
+  @media (max-width: 760px) {
+    grid-template-columns: 1fr;
+    .side-illo { display: none; }
+  }
+}
+
+.key { border-top: 4px solid var(--success); }
+.tips { border-top: 4px solid var(--warn); }
+
+.actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+
+.pager {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px;
+  a { display: flex; flex-direction: column; gap: 4px; color: inherit; }
+  span { display: inline-flex; align-items: center; gap: 4px; }
+  .right { text-align: right; align-items: flex-end; }
+  @media (max-width: 560px) { grid-template-columns: 1fr; }
+}
