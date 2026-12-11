@@ -22,7 +22,7 @@
     <section class="card objectives">
       <h2><app-icon name="flag" /> {{ i18n.t('lesson.objectives') }}</h2>
       <ul class="lines check">
-        @for (o of x.objectives; track $index) { <li>{{ i18n.p(o) }}</li> }
+        @for (o of x.objectives; track $index) { <li><app-rich [text]="i18n.p(o)" /></li> }
       </ul>
     </section>
 
@@ -31,7 +31,7 @@
       <section class="card plain">
         <h2><app-icon name="bulb" /> {{ i18n.t('lesson.plain') }}</h2>
         <ul class="lines">
-          @for (pl of x.plain; track $index) { <li>{{ i18n.p(pl) }}</li> }
+          @for (pl of x.plain; track $index) { <li><app-rich [text]="i18n.p(pl)" /></li> }
         </ul>
       </section>
     }
@@ -48,7 +48,7 @@
           <div class="block-main">
             @if (s.points) {
               <ul class="lines">
-                @for (pt of s.points; track $index) { <li>{{ i18n.p(pt) }}</li> }
+                @for (pt of s.points; track $index) { <li><app-rich [text]="i18n.p(pt)" /></li> }
               </ul>
             }
 
@@ -57,7 +57,7 @@
                 @for (t of s.terms; track $index) {
                   <div class="term">
                     <strong>{{ i18n.p(t.term) }}</strong>
-                    <span>{{ i18n.p(t.def) }}</span>
+                    <span><app-rich [text]="i18n.p(t.def)" [lead]="false" /></span>
                   </div>
                 }
               </div>
@@ -84,7 +84,7 @@
             }
 
             @if (s.note) {
-              <div class="note"><app-icon name="bulb" [size]="18" /><span>{{ i18n.p(s.note) }}</span></div>
+              <div class="note"><app-icon name="bulb" [size]="18" /><span><app-rich [text]="i18n.p(s.note)" [lead]="false" /></span></div>
             }
 
             @if (s.diagram) {
@@ -103,13 +103,13 @@
       <section class="card key">
         <h2><app-icon name="sparkles" /> {{ i18n.t('lesson.keyPoints') }}</h2>
         <ul class="lines check">
-          @for (k of x.keyPoints; track $index) { <li>{{ i18n.p(k) }}</li> }
+          @for (k of x.keyPoints; track $index) { <li><app-rich [text]="i18n.p(k)" /></li> }
         </ul>
       </section>
       <section class="card tips">
         <h2><app-icon name="bulb" /> {{ i18n.t('lesson.examTips') }}</h2>
         <ul class="lines tip">
-          @for (k of x.examTips; track $index) { <li>{{ i18n.p(k) }}</li> }
+          @for (k of x.examTips; track $index) { <li><app-rich [text]="i18n.p(k)" /></li> }
         </ul>
       </section>
     </div>

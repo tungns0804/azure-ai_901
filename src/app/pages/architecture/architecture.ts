@@ -6,10 +6,11 @@ import { getLesson } from '../../data/content';
 import { Icon } from '../../shared/icon';
 import { Illo } from '../../shared/illo';
 import { ArchPlayer } from './arch-player';
+import { Rich } from '../../shared/rich';
 
 @Component({
   selector: 'app-architecture',
-  imports: [RouterLink, Icon, Illo, ArchPlayer],
+  imports: [RouterLink, Icon, Illo, ArchPlayer, Rich],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './architecture.html',
   styleUrl: './architecture.scss',

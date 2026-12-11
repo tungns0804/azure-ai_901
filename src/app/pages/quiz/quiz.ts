@@ -1,3 +1,4 @@
+import { Rich } from '../../shared/rich';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -44,7 +45,7 @@ const sameSet = (a: number[], b: number[]) => a.length === b.length && a.every((
 
 @Component({
   selector: 'app-quiz',
-  imports: [RouterLink, Icon, Illo],
+  imports: [Rich, RouterLink, Icon, Illo],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './quiz.html',
   styleUrl: './quiz.scss',

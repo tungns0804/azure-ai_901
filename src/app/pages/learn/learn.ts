@@ -52,7 +52,10 @@ import { Illo } from '../../shared/illo';
     .dhead { margin-bottom: 14px; h2 { margin: 0; } }
     .lesson-card { display: flex; flex-direction: column; color: inherit; padding: 16px; }
     .lesson-card h3 { margin: 10px 0 4px; }
-    .lesson-card p { margin: 0; }
+    .lesson-card p { margin: 0; color: var(--text-2); }
+    .lesson-card .thumb { transition: transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1); }
+    .lesson-card:hover .thumb { transform: scale(1.04) rotate(-1deg); }
+    .lesson-card:hover .num { animation: wiggle 0.5s ease; }
     .lesson-card.done { border-color: color-mix(in srgb, var(--success) 50%, var(--border)); }
     .thumb { border-radius: 12px; background: var(--surface-2); padding: 6px 18px; }
     .meta { margin-top: 12px; gap: 6px; }

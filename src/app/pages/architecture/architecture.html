@@ -45,13 +45,13 @@
       <div>
         <h3><app-icon name="list" [size]="18" /> {{ i18n.t('arch.flow') }}</h3>
         <ol class="flow">
-          @for (f of arch().flow; track $index) { <li>{{ i18n.p(f.text) }}</li> }
+          @for (f of arch().flow; track $index) { <li><app-rich [text]="i18n.p(f.text)" /></li> }
         </ol>
       </div>
       <div>
         <h3><app-icon name="target" [size]="18" /> {{ i18n.t('arch.exam') }}</h3>
         <ul class="lines tip">
-          @for (e of arch().exam; track $index) { <li>{{ i18n.p(e) }}</li> }
+          @for (e of arch().exam; track $index) { <li><app-rich [text]="i18n.p(e)" /></li> }
         </ul>
         @if (lesson(); as l) {
           <a class="btn sm related" [routerLink]="['/learn', l.id]">

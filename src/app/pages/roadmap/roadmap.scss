@@ -21,7 +21,7 @@
   position: relative;
   padding-left: 40px;
   transition: border-color 0.3s, box-shadow 0.3s, opacity 0.3s;
-  &.done { opacity: 0.78; }
+  &.done { filter: saturate(0.6) brightness(0.97); }
   &.done h3 { text-decoration: line-through; text-decoration-color: var(--success); }
   &.today {
     border-color: var(--primary);

@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { Rich } from '../../shared/rich';
 import { RouterLink } from '@angular/router';
 import { I18n } from '../../core/i18n.service';
 import { Term } from '../../core/models';
@@ -15,7 +16,7 @@ interface Card extends Term {
 
 @Component({
   selector: 'app-summary',
-  imports: [RouterLink, Icon, Illo],
+  imports: [Rich, RouterLink, Icon, Illo],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './summary.html',
   styleUrl: './summary.scss',

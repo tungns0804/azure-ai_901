@@ -19,7 +19,7 @@
 }
 
 .question { animation: page-in 0.35s ease both; }
-.q-text { font-size: 1.25rem; font-weight: 700; margin: 18px 0; line-height: 1.45; }
+.q-text { font-size: 1.3rem; font-weight: 720; margin: 18px 0; line-height: 1.45; color: var(--text); }
 
 .options { display: flex; flex-direction: column; gap: 10px; }
 .opt {
@@ -32,7 +32,8 @@
     width: 32px; height: 32px; border-radius: 9px; flex: none; display: grid; place-items: center;
     font-weight: 800; background: var(--surface-2); color: var(--muted);
   }
-  .opt-text { flex: 1; }
+  .opt-text { flex: 1; color: var(--text); font-weight: 520; }
+  &.picked .letter, &.right .letter, &.wrong .letter { animation: opt-pop 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); }
   .mark { flex: none; }
   &.picked { border-color: var(--primary); background: var(--primary-soft); .letter { background: var(--primary); color: var(--on-primary); } }
   &.right { border-color: var(--success); background: var(--success-soft); .letter { background: var(--success); color: #fff; } .mark { color: var(--success); } }
@@ -127,3 +128,7 @@
   li.bad { background: var(--danger-soft); }
   li.good { background: var(--success-soft); }
 }
+
+@keyframes opt-pop { 50% { transform: scale(1.25); } }
+.feedback p { color: var(--text); }
+.rv li.explain { color: var(--text-2); }

@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
+import { Rich } from '../../shared/rich';
 import { RouterLink } from '@angular/router';
 import { I18n } from '../../core/i18n.service';
 import { ProgressService } from '../../core/progress.service';
@@ -11,7 +12,7 @@ import { ToastService } from '../../core/toast.service';
 
 @Component({
   selector: 'app-lesson',
-  imports: [RouterLink, Icon, Illo, CodeBlock, Diagram],
+  imports: [Rich, RouterLink, Icon, Illo, CodeBlock, Diagram],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './lesson.html',
   styleUrl: './lesson.scss',

@@ -1,3 +1,4 @@
+import { Rich } from './rich';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -24,7 +25,7 @@ let uidSeq = 0;
  */
 @Component({
   selector: 'app-diagram',
-  imports: [Icon],
+  imports: [Rich, Icon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './diagram.html',
   styleUrl: './diagram.scss',

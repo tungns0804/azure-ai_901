@@ -113,3 +113,11 @@ h2 { display: flex; align-items: center; gap: 8px; }
   a { display: inline-flex; align-items: center; gap: 6px; font-weight: 650; }
   a:hover { text-decoration: underline; }
 }
+
+.block-head h2 { font-size: 1.28rem; }
+.objectives .lines li { color: var(--text); font-weight: 550; }
+.key .lines li { color: var(--text); }
+.key h2 { color: var(--success); }
+.tips h2 { color: var(--warn); }
+.step { transition: transform 0.3s; }
+.block:hover .step { transform: rotate(-8deg) scale(1.08); }

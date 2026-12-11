@@ -39,10 +39,10 @@
               <a class="btn sm ghost" [routerLink]="['/learn', x.id]"><app-icon name="book" [size]="14" /></a>
             </header>
             <ul class="lines check">
-              @for (k of x.keyPoints; track $index) { <li>{{ i18n.p(k) }}</li> }
+              @for (k of x.keyPoints; track $index) { <li><app-rich [text]="i18n.p(k)" /></li> }
             </ul>
             <ul class="lines tip">
-              @for (k of x.examTips; track $index) { <li>{{ i18n.p(k) }}</li> }
+              @for (k of x.examTips; track $index) { <li><app-rich [text]="i18n.p(k)" /></li> }
             </ul>
           </article>
         }

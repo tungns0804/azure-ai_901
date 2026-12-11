@@ -2,13 +2,14 @@ import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, afterNextRe
 import { I18n } from '../../core/i18n.service';
 import { ArchComponent, Architecture, ZONES } from '../../data/architectures';
 import { Icon } from '../../shared/icon';
+import { Rich } from '../../shared/rich';
 
 const STEP_MS = 4200;
 
 /** Animated architecture: each step lights up the Azure components involved, with a caption. */
 @Component({
   selector: 'app-arch-player',
-  imports: [Icon],
+  imports: [Icon, Rich],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="arch">
@@ -45,7 +46,7 @@ const STEP_MS = 4200;
 
       <div class="caption" aria-live="polite">
         <span class="cnum">{{ step() + 1 }}</span>
-        <p>{{ i18n.p(arch().flow[step()].text) }}</p>
+        <p><app-rich [text]="i18n.p(arch().flow[step()].text)" /></p>
       </div>
 
       <div class="controls">

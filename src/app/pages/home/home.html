@@ -7,7 +7,7 @@
       <p class="muted">{{ i18n.t('home.sub') }}</p>
 
       <div class="hero-count">
-        <div class="big">{{ p.daysToExam() < 0 ? 0 : p.daysToExam() }}</div>
+        <div class="big" [appCountUp]="p.daysToExam() < 0 ? 0 : p.daysToExam()"></div>
         <div>
           <div class="lbl">{{ i18n.t('home.countdown') }}</div>
           <div class="muted small"><app-icon name="calendar" [size]="14" /> {{ i18n.t('home.examOn') }}: {{ examDateLabel() }}</div>
@@ -27,7 +27,7 @@
     <div class="card stat">
       <div class="stat-ico"><app-icon name="map" /></div>
       <div class="grow">
-        <div class="stat-val">{{ p.planPercent() }}%</div>
+        <div class="stat-val" [appCountUp]="p.planPercent()" suffix="%"></div>
         <div class="stat-lbl">{{ i18n.t('home.planProgress') }}</div>
         <div class="bar thin"><i [style.width.%]="p.planPercent()"></i></div>
       </div>
@@ -35,21 +35,21 @@
     <div class="card stat">
       <div class="stat-ico"><app-icon name="book" /></div>
       <div>
-        <div class="stat-val">{{ lessonsDone() }}/{{ lessonsTotal }}</div>
+        <div class="stat-val" [appCountUp]="lessonsDone()" [suffix]="'/' + lessonsTotal"></div>
         <div class="stat-lbl">{{ i18n.t('home.lessonsDone') }}</div>
       </div>
     </div>
     <div class="card stat">
       <div class="stat-ico"><app-icon name="trophy" /></div>
       <div>
-        <div class="stat-val">{{ p.bestMock() ?? '—' }}</div>
+        <div class="stat-val" [appCountUp]="p.bestMock()"></div>
         <div class="stat-lbl">{{ i18n.t('home.bestScore') }}</div>
       </div>
     </div>
     <a class="card stat hover" routerLink="/practice/wrong">
       <div class="stat-ico warn"><app-icon name="refresh" /></div>
       <div>
-        <div class="stat-val">{{ p.wrong().length }}</div>
+        <div class="stat-val" [appCountUp]="p.wrong().length"></div>
         <div class="stat-lbl">{{ i18n.t('home.weak') }}</div>
       </div>
     </a>

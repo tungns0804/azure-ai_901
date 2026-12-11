@@ -41,7 +41,7 @@
 .caption {
   display: flex; gap: 12px; align-items: flex-start; margin-top: 14px; padding: 12px 14px; border-radius: 12px;
   background: var(--surface); border-left: 4px solid var(--primary); min-height: 64px;
-  p { margin: 0; font-weight: 550; animation: fade 0.45s ease; }
+  p { margin: 0; font-weight: 550; color: var(--text); animation: fade 0.45s ease; }
 }
 .cnum { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 0.8rem; font-weight: 800; background: var(--primary); color: var(--on-primary); }
 @keyframes fade { from { opacity: 0; transform: translateY(4px); } }
