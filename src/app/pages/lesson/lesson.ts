@@ -30,6 +30,7 @@ export class LessonPage {
   protected readonly qCount = computed(() => questionsFor(this.id() ?? '').length);
   protected readonly done = computed(() => this.p.doneLessons().has(this.id() ?? ''));
   protected readonly total = LESSONS.length;
+  protected readonly learnedCount = computed(() => LESSONS.filter((x) => this.p.doneLessons().has(x.id)).length);
   private readonly toast = inject(ToastService);
 
   protected toggleDone(id: string): void {

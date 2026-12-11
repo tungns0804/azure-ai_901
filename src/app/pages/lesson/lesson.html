@@ -127,31 +127,71 @@
       </section>
     }
 
-    <!-- Actions -->
-    <section class="card actions">
-      <button type="button" class="btn" [class.success]="done()" (click)="toggleDone(x.id)">
-        <app-icon [name]="done() ? 'check' : 'flag'" [size]="16" />
-        {{ done() ? i18n.t('lesson.learned') : i18n.t('lesson.markDone') }}
-      </button>
-      <a class="btn primary" routerLink="/practice/lesson" [queryParams]="{ lesson: x.id }">
-        <app-icon name="target" [size]="16" /> {{ i18n.t('lesson.practice') }}
-      </a>
-    </section>
+    <!-- Lesson footer: finish + navigate -->
+    <section class="card finish" id="finish" [class.is-done]="done()">
+      <div class="finish-top">
+        <div class="finish-status">
+          <span class="finish-ico"><app-icon [name]="done() ? 'trophy' : 'flag'" [size]="22" /></span>
+          <div>
+            <strong>{{ done() ? i18n.t('lesson.finishDone') : i18n.t('lesson.finishAsk') }}</strong>
+            <span class="muted small">{{ i18n.t('home.lessonsDone') }}: {{ learnedCount() }}/{{ total }}</span>
+            <div class="bar thin"><i [style.width.%]="(learnedCount() / total) * 100"></i></div>
+          </div>
+        </div>
+        <div class="finish-actions">
+          <button type="button" class="btn toggle" [class.on]="done()" [attr.aria-pressed]="done()" (click)="toggleDone(x.id)">
+            <span class="box"><app-icon name="check" [size]="14" /></span>
+            {{ done() ? i18n.t('lesson.learned') : i18n.t('lesson.markDone') }}
+          </button>
+          <a class="btn primary" routerLink="/practice/lesson" [queryParams]="{ lesson: x.id }">
+            <app-icon name="target" [size]="16" /> {{ i18n.t('lesson.practiceN', { n: qCount() }) }}
+          </a>
+        </div>
+      </div>
 
-    <nav class="pager">
-      @if (prev(); as pv) {
-        <a class="card hover" [routerLink]="['/learn', pv.id]">
-          <span class="muted small"><app-icon name="arrowLeft" [size]="13" /> {{ i18n.t('common.prev') }}</span>
-          <strong>{{ i18n.p(pv.title) }}</strong>
+      <nav class="pager" [attr.aria-label]="i18n.t('nav.learn')">
+        @if (prev(); as pv) {
+          <a class="pg prev" [routerLink]="['/learn', pv.id]">
+            <app-icon name="arrowLeft" [size]="18" class="pg-arrow" />
+            <span class="pg-num">{{ pv.order }}</span>
+            <span class="pg-text">
+              <small>{{ i18n.t('common.prev') }}</small>
+              <strong>{{ i18n.p(pv.title) }}</strong>
+            </span>
+          </a>
+        } @else {
+          <a class="pg prev ghost" routerLink="/learn">
+            <app-icon name="arrowLeft" [size]="18" class="pg-arrow" />
+            <span class="pg-text">
+              <small>{{ i18n.t('common.back') }}</small>
+              <strong>{{ i18n.t('lesson.allLessons') }}</strong>
+            </span>
+          </a>
+        }
+        <a class="pg-all" routerLink="/learn" [attr.title]="i18n.t('lesson.allLessons')" [attr.aria-label]="i18n.t('lesson.allLessons')">
+          <app-icon name="grid" [size]="18" />
+          <span>{{ x.order }}/{{ total }}</span>
         </a>
-      } @else { <span></span> }
-      @if (next(); as nx) {
-        <a class="card hover right" [routerLink]="['/learn', nx.id]">
-          <span class="muted small">{{ i18n.t('common.next') }} <app-icon name="arrowRight" [size]="13" /></span>
-          <strong>{{ i18n.p(nx.title) }}</strong>
-        </a>
-      }
-    </nav>
+        @if (next(); as nx) {
+          <a class="pg next" [routerLink]="['/learn', nx.id]">
+            <span class="pg-text">
+              <small>{{ i18n.t('common.next') }}</small>
+              <strong>{{ i18n.p(nx.title) }}</strong>
+            </span>
+            <span class="pg-num">{{ nx.order }}</span>
+            <app-icon name="arrowRight" [size]="18" class="pg-arrow" />
+          </a>
+        } @else {
+          <a class="pg next ghost" routerLink="/practice/mock">
+            <span class="pg-text">
+              <small>{{ i18n.t('lesson.lastLesson') }}</small>
+              <strong>{{ i18n.t('prac.mock') }}</strong>
+            </span>
+            <app-icon name="arrowRight" [size]="18" class="pg-arrow" />
+          </a>
+        }
+      </nav>
+    </section>
   </div>
 } @else {
   <div class="card">

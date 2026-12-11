@@ -44,6 +44,11 @@ export const UI = {
   'toast.submitted': l('Exam submitted and graded.', 'Đã nộp bài và chấm điểm.'),
   'quiz.grading': l('Grading your answers…', 'Đang chấm bài…'),
 
+  'lesson.finishAsk': l('Do you understand this lesson?', 'Bạn đã nắm được bài này chưa?'),
+  'lesson.finishDone': l('Nice work, this lesson is done!', 'Tốt lắm, bạn đã xong bài này!'),
+  'lesson.practiceN': l('Practice {n} questions', 'Luyện {n} câu hỏi'),
+  'lesson.allLessons': l('All lessons', 'Tất cả bài học'),
+  'lesson.lastLesson': l('Last lesson. Up next', 'Bài cuối. Tiếp theo'),
   'lesson.plain': l('In plain words', 'Hiểu đơn giản'),
   'lesson.refs': l('Official sources (Microsoft Learn)', 'Nguồn chính thức (Microsoft Learn)'),
   'lesson.refsNote': l(
