@@ -8,6 +8,7 @@ export const routes: Routes = [
   { path: 'architecture', loadComponent: () => import('./pages/architecture/architecture').then((m) => m.ArchitecturePage) },
   { path: 'summary', loadComponent: () => import('./pages/summary/summary').then((m) => m.Summary) },
   { path: 'practice', loadComponent: () => import('./pages/practice/practice').then((m) => m.Practice) },
+  { path: 'practice/bank', loadComponent: () => import('./pages/bank/bank').then((m) => m.Bank) },
   { path: 'practice/:mode', loadComponent: () => import('./pages/quiz/quiz').then((m) => m.Quiz) },
   { path: '**', redirectTo: '' },
 ];

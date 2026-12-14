@@ -1,0 +1,216 @@
+<div class="page">
+  @if (!running()) {
+    <!-- Intro -->
+    <header class="page-head">
+      <div class="text">
+        <div class="eyebrow"><app-icon name="target" [size]="16" /> {{ i18n.t('nav.practice') }}</div>
+        <h1>{{ i18n.t('bank.title') }}</h1>
+        <p class="sub">{{ i18n.t('bank.sub', { n: total }) }}</p>
+      </div>
+      <app-illo name="quiz" />
+    </header>
+
+    <section class="card intro">
+      <ul class="rules">
+        <li><app-icon name="check" [size]="18" /> {{ i18n.t('bank.rule1') }}</li>
+        <li><app-icon name="bulb" [size]="18" /> {{ i18n.t('bank.rule2') }}</li>
+        <li><app-icon name="trophy" [size]="18" /> {{ i18n.t('bank.rule3') }}</li>
+        <li><app-icon name="globe" [size]="18" /> {{ i18n.t('bank.rule4') }}</li>
+      </ul>
+
+      @if (session(); as s) {
+        <div class="resume">
+          <div>
+            <strong>{{ i18n.t('bank.saved') }}</strong>
+            <span class="muted small">{{ i18n.t('bank.savedAt', { n: s.idx + 1, total: total, right: tally().right, done: tally().done }) }}</span>
+          </div>
+          <span class="spacer"></span>
+          <button type="button" class="btn primary" (click)="resume()"><app-icon name="play" [size]="16" /> {{ i18n.t('common.continue') }}</button>
+        </div>
+      }
+
+      <div class="row starts">
+        <button type="button" class="btn" [class.primary]="!session()" (click)="start(false)">
+          <app-icon name="list" [size]="16" /> {{ i18n.t('bank.inOrder') }}
+        </button>
+        <button type="button" class="btn" (click)="start(true)">
+          <app-icon name="shuffle" [size]="16" /> {{ i18n.t('bank.shuffled') }}
+        </button>
+        <span class="spacer"></span>
+        <a class="btn ghost" routerLink="/practice">{{ i18n.t('res.backToPractice') }}</a>
+      </div>
+      @if (session()) {
+        <p class="muted small">{{ i18n.t('bank.restartNote') }}</p>
+      }
+    </section>
+  } @else if (!finished()) {
+    <!-- Runner -->
+    <header class="quiz-top card">
+      <button type="button" class="btn sm ghost" (click)="pause()"><app-icon name="x" [size]="14" /> {{ i18n.t('bank.pause') }}</button>
+      <div class="qt-title">
+        <strong>{{ i18n.t('bank.title') }}</strong>
+        <span class="muted small">{{ i18n.t('quiz.question') }} {{ idx() + 1 }} {{ i18n.t('quiz.of') }} {{ total }}</span>
+      </div>
+      <div class="tally" [attr.title]="i18n.t('bank.tally')">
+        <app-icon name="check" [size]="16" /> {{ tally().right }}/{{ tally().done }}
+      </div>
+    </header>
+    <div class="bar progress"><i [style.width.%]="(tally().done / total) * 100"></i></div>
+
+    @if (q(); as q) {
+      <section class="card question" [attr.data-q]="idx()">
+        <div class="row">
+          <span class="chip primary">#{{ q.n }}</span>
+          <span class="chip">
+            @if (q.kind === 'grid') {
+              {{ q.options.length === 2 && q.options[0] === 'Yes' ? i18n.t('bank.yesNo') : i18n.t('bank.match') }}
+            } @else if (q.answer.length > 1) {
+              {{ i18n.t('quiz.chooseN', { n: q.answer.length }) }}
+            } @else {
+              {{ i18n.t('quiz.chooseOne') }}
+            }
+          </span>
+        </div>
+
+        <h2 class="q-text">{{ q.q }}</h2>
+        @if (q.code) {
+          <pre class="exhibit"><code>{{ q.code }}</code></pre>
+        }
+
+        @if (q.kind === 'choice') {
+          <div class="options" role="group">
+            @for (o of q.options; track $index; let k = $index) {
+              <button type="button" [class]="'opt ' + optState(k)" (click)="choose(k)" [disabled]="isChecked()"
+                [attr.aria-pressed]="pick().includes(k)">
+                <span class="letter">{{ letter(k) }}</span>
+                <span class="opt-text">{{ o }}</span>
+                @switch (optState(k)) {
+                  @case ('right') { <app-icon name="check" [size]="18" class="mark" /> }
+                  @case ('wrong') { <app-icon name="x" [size]="18" class="mark" /> }
+                }
+              </button>
+            }
+          </div>
+        } @else {
+          <div class="grid-q">
+            @for (row of q.rows; track $index; let r = $index) {
+              <div class="g-row">
+                <p class="g-text"><span class="g-num">{{ r + 1 }}</span> {{ row }}</p>
+                <div class="g-opts" [class.yn]="q.options.length === 2">
+                  @for (o of q.options; track $index; let k = $index) {
+                    <button type="button" [class]="'g-opt ' + cellState(r, k)" (click)="choose(k, r)" [disabled]="isChecked()"
+                      [attr.aria-pressed]="pick()[r] === k">
+                      {{ o }}
+                      @switch (cellState(r, k)) {
+                        @case ('right') { <app-icon name="check" [size]="14" /> }
+                        @case ('wrong') { <app-icon name="x" [size]="14" /> }
+                      }
+                    </button>
+                  }
+                </div>
+              </div>
+            }
+          </div>
+        }
+
+        @if (isChecked()) {
+          <div class="feedback" [class.ok]="lastOk()">
+            <strong>
+              <app-icon [name]="lastOk() ? 'sparkles' : 'alert'" [size]="18" />
+              {{ lastOk() ? i18n.t('quiz.correct') : i18n.t('quiz.incorrect') }}
+            </strong>
+            @if (!lastOk()) {
+              <p class="right-ans"><b>{{ i18n.t('res.rightAnswer') }}:</b> {{ answerText(q, q.answer) }}</p>
+            }
+            <p><b>{{ i18n.t('quiz.explain') }}:</b> <app-rich [text]="i18n.p(q.explain)" [lead]="false" /></p>
+            @if (q.note) {
+              <p class="note"><app-icon name="alert" [size]="14" /> <span><b>{{ i18n.t('bank.note') }}:</b> {{ i18n.p(q.note) }}</span></p>
+            }
+          </div>
+        }
+
+        <div class="row nav">
+          <span class="muted small hint">{{ i18n.t('bank.keys') }}</span>
+          <span class="spacer"></span>
+          @if (!isChecked()) {
+            @if (q.kind === 'grid' || q.answer.length > 1) {
+              <button type="button" class="btn primary" [disabled]="!ready()" (click)="check()">
+                <app-icon name="check" [size]="16" /> {{ i18n.t('quiz.check') }}
+              </button>
+            }
+          } @else if (!isLast()) {
+            <button type="button" class="btn primary" (click)="next()">{{ i18n.t('common.next') }} <app-icon name="arrowRight" [size]="16" /></button>
+          } @else {
+            <button type="button" class="btn primary" (click)="next()"><app-icon name="trophy" [size]="16" /> {{ i18n.t('quiz.finish') }}</button>
+          }
+        </div>
+      </section>
+    }
+  } @else {
+    <!-- Results -->
+    @let r = results();
+    <section class="card result" [class.pass]="r.pass">
+      <div class="result-grid">
+        <div class="ring" [style.--p]="r.ratio">
+          <svg viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="52" class="track" />
+            <circle cx="60" cy="60" r="52" class="val" />
+          </svg>
+          <div class="ring-text">
+            <strong>{{ r.score }}</strong>
+            <span>/ 1000</span>
+          </div>
+        </div>
+        <div class="result-text">
+          <h1>{{ r.pass ? i18n.t('res.pass') : i18n.t('res.fail') }}</h1>
+          <p class="muted">{{ i18n.t('bank.title') }}</p>
+          <ul class="lines">
+            <li>{{ i18n.t('res.correct') }}: <b>{{ r.correct }}/{{ r.total }}</b> ({{ (r.ratio * 100).toFixed(0) }}%)</li>
+            <li>{{ i18n.t('res.score') }}: <b>{{ r.score }}</b> · 700 = pass</li>
+            <li>{{ i18n.t('res.time') }}: <b>{{ time(r.seconds) }}</b></li>
+          </ul>
+        </div>
+      </div>
+      <div class="row actions">
+        <button type="button" class="btn primary" (click)="start(false)"><app-icon name="refresh" [size]="16" /> {{ i18n.t('res.retry') }}</button>
+        <button type="button" class="btn" (click)="start(true)"><app-icon name="shuffle" [size]="16" /> {{ i18n.t('bank.shuffled') }}</button>
+        <a class="btn" routerLink="/practice">{{ i18n.t('res.backToPractice') }}</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="row">
+        <h2>{{ i18n.t('res.review') }}</h2>
+        <span class="spacer"></span>
+        <label class="toggle">
+          <input type="checkbox" [checked]="onlyWrong()" (change)="onlyWrong.set(!onlyWrong())" />
+          {{ i18n.t('res.onlyWrong') }}
+        </label>
+      </div>
+      <div class="review">
+        @for (row of review(); track row.q.n) {
+          <article class="card rv" [class.ok]="row.ok">
+            <div class="row">
+              <span class="badge"><app-icon [name]="row.ok ? 'check' : 'x'" [size]="16" /></span>
+              <span class="muted small">#{{ row.q.n }}</span>
+            </div>
+            <h3>{{ row.q.q }}</h3>
+            @if (row.q.rows) {
+              <ol class="rv-rows">
+                @for (t of row.q.rows; track $index) { <li>{{ t }}</li> }
+              </ol>
+            }
+            <ul class="lines">
+              <li [class.bad]="!row.ok"><b>{{ i18n.t('res.yourAnswer') }}:</b> {{ answerText(row.q, row.pick) }}</li>
+              <li class="good"><b>{{ i18n.t('res.rightAnswer') }}:</b> {{ answerText(row.q, row.q.answer) }}</li>
+              <li class="explain"><app-rich [text]="i18n.p(row.q.explain)" [lead]="false" /></li>
+              @if (row.q.note) { <li class="explain"><b>{{ i18n.t('bank.note') }}:</b> {{ i18n.p(row.q.note) }}</li> }
+            </ul>
+          </article>
+        } @empty {
+          <p class="muted">{{ i18n.t('bank.noWrong') }}</p>
+        }
+      </div>
+    </section>
+  }
+</div>

@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { I18n } from '../../core/i18n.service';
 import { ProgressService } from '../../core/progress.service';
 import { domainOf, LESSONS, QUESTIONS, questionsFor } from '../../data/content';
+import { EXAM_BANK } from '../../data/exam-bank';
 import { UiKey } from '../../data/ui-text';
 import { Icon, IconName } from '../../shared/icon';
 import { Illo } from '../../shared/illo';
@@ -30,6 +31,7 @@ export class Practice {
   protected readonly lessons = LESSONS;
 
   protected readonly modes = computed<Mode[]>(() => [
+    { id: 'bank', icon: 'list', title: 'bank.title', desc: 'bank.card.d', count: EXAM_BANK.length, featured: true },
     { id: 'mock', icon: 'clock', title: 'prac.mock', desc: 'prac.mock.d', count: '40 · 45′', featured: true },
     { id: 'quick', icon: 'zap', title: 'prac.quick', desc: 'prac.quick.d', count: 10 },
     { id: 'd1', icon: 'bulb', title: 'prac.d1', desc: 'prac.d1.d', count: QUESTIONS.filter((x) => domainOf(x) === 1).length },
