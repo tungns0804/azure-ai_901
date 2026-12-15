@@ -18,6 +18,8 @@ import { QUESTIONS, domainOf, getLesson, questionsFor } from '../../data/content
 import { UiKey } from '../../data/ui-text';
 import { Icon } from '../../shared/icon';
 import { Illo } from '../../shared/illo';
+import { StudyLinks } from '../../shared/study-links';
+import { studyForLesson } from '../../data/bank-study';
 import { ToastService } from '../../core/toast.service';
 
 const MOCK_D1 = 17;
@@ -45,7 +47,7 @@ const sameSet = (a: number[], b: number[]) => a.length === b.length && a.every((
 
 @Component({
   selector: 'app-quiz',
-  imports: [Rich, RouterLink, Icon, Illo],
+  imports: [Rich, RouterLink, Icon, Illo, StudyLinks],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './quiz.html',
   styleUrl: './quiz.scss',
@@ -58,6 +60,7 @@ export class Quiz {
   readonly lesson = input<string>();
 
   protected readonly i18n = inject(I18n);
+  protected readonly study = studyForLesson;
   private readonly progress = inject(ProgressService);
   private readonly destroyRef = inject(DestroyRef);
 

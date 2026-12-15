@@ -103,6 +103,7 @@
         @if (q.note) {
           <p class="q-note"><app-icon name="alert" [size]="14" /> {{ i18n.p(q.note) }}</p>
         }
+        <app-study-links [study]="study(q.n)" />
       </div>
     }
   }

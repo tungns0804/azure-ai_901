@@ -3,10 +3,12 @@ import { RouterLink } from '@angular/router';
 import { I18n } from '../../core/i18n.service';
 import { ProgressService } from '../../core/progress.service';
 import { ToastService } from '../../core/toast.service';
+import { studyFor } from '../../data/bank-study';
 import { BankQuestion, EXAM_BANK } from '../../data/exam-bank';
 import { Icon } from '../../shared/icon';
 import { Illo } from '../../shared/illo';
 import { Rich } from '../../shared/rich';
+import { StudyLinks } from '../../shared/study-links';
 
 const KEY = 'ai901.bank.v1';
 const PASS = 0.7;
@@ -45,7 +47,7 @@ function emptyPick(q: BankQuestion): number[] {
 
 @Component({
   selector: 'app-bank',
-  imports: [RouterLink, Icon, Illo, Rich],
+  imports: [RouterLink, Icon, Illo, Rich, StudyLinks],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './bank.html',
   styleUrl: './bank.scss',
@@ -57,6 +59,7 @@ export class Bank {
   private readonly toast = inject(ToastService);
 
   protected readonly total = EXAM_BANK.length;
+  protected readonly study = studyFor;
   protected readonly session = signal<Session | null>(this.load());
   /** false = intro screen. The saved session stays available to resume. */
   protected readonly running = signal(false);

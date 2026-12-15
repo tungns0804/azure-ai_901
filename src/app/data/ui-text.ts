@@ -221,6 +221,8 @@ export const UI = {
   'review.ready': l('Ready to practice?', 'Sẵn sàng luyện đề?'),
   'review.readyD': l('Go through all key questions with an explanation after each answer.', 'Làm hết các câu trọng tâm, có giải thích sau mỗi câu.'),
   'review.start': l('Start the key questions', 'Bắt đầu luyện câu trọng tâm'),
+  'study.label': l('Study this:', 'Học lại:'),
+  'study.lesson': l('Lesson', 'Bài'),
   'bank.noWrong': l('No wrong answers. Great job!', 'Không có câu sai. Tuyệt vời!'),
 
   'quiz.question': l('Question', 'Câu'),

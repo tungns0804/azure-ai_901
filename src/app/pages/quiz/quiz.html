@@ -64,7 +64,8 @@
                 <app-icon [name]="lastCorrect() ? 'sparkles' : 'alert'" [size]="18" />
                 {{ lastCorrect() ? i18n.t('quiz.correct') : i18n.t('quiz.incorrect') }}
               </strong>
-              <p><b>{{ i18n.t('quiz.explain') }}:</b> <app-rich [text]="i18n.p(it.q.explain)" [lead]="false" /></p>
+              <p><b>{{ i18n.t('quiz.explain') }}:&nbsp;</b><app-rich [text]="i18n.p(it.q.explain)" [lead]="false" /></p>
+              <app-study-links [study]="study(it.q.lesson)" />
             </div>
           }
 
@@ -193,6 +194,7 @@
               <li class="good"><b>{{ i18n.t('res.rightAnswer') }}:</b> {{ answerText(row.it, row.it.q.answer) }}</li>
               <li class="explain"><app-rich [text]="i18n.p(row.it.q.explain)" [lead]="false" /></li>
             </ul>
+            <app-study-links [study]="study(row.it.q.lesson)" />
           </article>
         }
       </div>

@@ -3,15 +3,17 @@ import { NgTemplateOutlet } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { I18n } from '../../core/i18n.service';
 import { REVIEW_DOUBTS, REVIEW_TOPICS, ReviewTopic } from '../../data/bank-review';
+import { studyFor } from '../../data/bank-study';
 import { BankQuestion, EXAM_BANK } from '../../data/exam-bank';
 import { Icon } from '../../shared/icon';
 import { Illo } from '../../shared/illo';
 import { Rich } from '../../shared/rich';
+import { StudyLinks } from '../../shared/study-links';
 
 /** Fast theory review of the key questions, grouped by topic, before the practice run. */
 @Component({
   selector: 'app-bank-review',
-  imports: [NgTemplateOutlet, RouterLink, Icon, Illo, Rich],
+  imports: [NgTemplateOutlet, RouterLink, Icon, Illo, Rich, StudyLinks],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './bank-review.html',
   styleUrl: './bank-review.scss',
@@ -21,6 +23,7 @@ export class BankReview {
   protected readonly topics = REVIEW_TOPICS;
   protected readonly doubts = REVIEW_DOUBTS;
   protected readonly total = EXAM_BANK.length;
+  protected readonly study = studyFor;
 
   protected readonly filter = signal<string>('');
   protected readonly shown = computed<ReviewTopic[]>(() =>

@@ -131,10 +131,11 @@
             @if (!lastOk()) {
               <p class="right-ans"><b>{{ i18n.t('res.rightAnswer') }}:</b> {{ answerText(q, q.answer) }}</p>
             }
-            <p><b>{{ i18n.t('quiz.explain') }}:</b> <app-rich [text]="i18n.p(q.explain)" [lead]="false" /></p>
+            <p><b>{{ i18n.t('quiz.explain') }}:&nbsp;</b><app-rich [text]="i18n.p(q.explain)" [lead]="false" /></p>
             @if (q.note) {
               <p class="note"><app-icon name="alert" [size]="14" /> <span><b>{{ i18n.t('bank.note') }}:</b> {{ i18n.p(q.note) }}</span></p>
             }
+            <app-study-links [study]="study(q.n)" />
           </div>
         }
 
@@ -215,6 +216,7 @@
               <li class="explain"><app-rich [text]="i18n.p(row.q.explain)" [lead]="false" /></li>
               @if (row.q.note) { <li class="explain"><b>{{ i18n.t('bank.note') }}:</b> {{ i18n.p(row.q.note) }}</li> }
             </ul>
+            <app-study-links [study]="study(row.q.n)" />
           </article>
         } @empty {
           <p class="muted">{{ i18n.t('bank.noWrong') }}</p>
