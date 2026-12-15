@@ -4,11 +4,13 @@ import { I18n } from '../../core/i18n.service';
 import { ProgressService } from '../../core/progress.service';
 import { ToastService } from '../../core/toast.service';
 import { studyFor } from '../../data/bank-study';
+import { BANK_WHY } from '../../data/bank-why';
 import { BankQuestion, EXAM_BANK } from '../../data/exam-bank';
 import { Icon } from '../../shared/icon';
 import { Illo } from '../../shared/illo';
 import { Rich } from '../../shared/rich';
 import { StudyLinks } from '../../shared/study-links';
+import { Why, WhyItem } from '../../shared/why';
 
 const KEY = 'ai901.bank.v1';
 const PASS = 0.7;
@@ -47,7 +49,7 @@ function emptyPick(q: BankQuestion): number[] {
 
 @Component({
   selector: 'app-bank',
-  imports: [RouterLink, Icon, Illo, Rich, StudyLinks],
+  imports: [RouterLink, Icon, Illo, Rich, StudyLinks, Why],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './bank.html',
   styleUrl: './bank.scss',
@@ -253,6 +255,36 @@ export class Bank {
     }
     if (!pick?.length) return this.i18n.t('res.notAnswered');
     return [...pick].sort().map((o) => `${this.letter(o)}. ${q.options[o]}`).join(' · ');
+  }
+
+  /** One explanation per option (choice) or per row (grid), with the learner's pick marked. */
+  protected why(q: BankQuestion, pick: number[] | undefined): WhyItem[] {
+    const lines = BANK_WHY[q.n];
+    if (!lines) return [];
+    const vi = this.i18n.lang() === 'vi' ? 1 : 0;
+    if (q.kind === 'grid') {
+      return (q.rows ?? []).map((row, r) => {
+        const p = pick?.[r] ?? -1;
+        const ok = p === q.answer[r];
+        // The answer is shown as a tag, so drop the "Yes." / "[1] → x:" that opens the line.
+        const text = lines[r][vi].replace(/^(Yes|No|Có|Không)\. /, '').replace(/^(\[\d\] )?→ [^:]+: /, '');
+        return {
+          key: `${r + 1}.`,
+          label: row,
+          ok,
+          answer: q.options[q.answer[r]],
+          picked: ok ? undefined : p >= 0 ? q.options[p] : this.i18n.t('res.notAnswered'),
+          text: text.charAt(0).toUpperCase() + text.slice(1),
+        };
+      });
+    }
+    return q.options.map((o, k) => ({
+      key: `${this.letter(k)}.`,
+      label: o,
+      ok: q.answer.includes(k),
+      mine: !!pick?.includes(k),
+      text: lines[k][vi],
+    }));
   }
 
   protected time(sec: number): string {
