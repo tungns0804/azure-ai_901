@@ -1,0 +1,55 @@
+.filter { margin-bottom: 18px; flex-wrap: wrap; gap: 8px; }
+
+.topics { display: flex; flex-direction: column; gap: 18px; }
+.topic {
+  display: flex; flex-direction: column; gap: 12px;
+  header { flex-wrap: nowrap; }
+  h2 { margin: 0; font-size: 1.2rem; }
+}
+.num {
+  width: 32px; height: 32px; border-radius: 10px; flex: none; display: grid; place-items: center;
+  background: linear-gradient(135deg, var(--primary), var(--primary-2)); color: var(--on-primary);
+  &.warn { background: var(--warn); }
+}
+.traps-h {
+  display: flex; align-items: center; gap: 8px; margin: 6px 0 0; font-size: 0.95rem;
+  app-icon { color: var(--warn); }
+}
+
+.q-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.q-chip {
+  padding: 2px 9px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+  font: inherit; font-size: 0.72rem; font-weight: 700;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+  &:hover { border-color: var(--primary); color: var(--primary); }
+  &.on { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+}
+
+.q-peek {
+  margin-top: 10px; padding: 12px 14px; border-radius: 12px;
+  background: var(--surface); border: 1px solid var(--border);
+  display: flex; flex-direction: column; gap: 10px;
+  animation: peek-in 0.25s ease-out both;
+  p { margin: 0; }
+  .q-text { color: var(--text); font-weight: 560; }
+  .q-ans ul { margin: 6px 0 0; padding-left: 20px; color: var(--success); font-weight: 600; }
+  .q-why { color: var(--text-2); font-size: 0.92rem; }
+  .q-note {
+    display: flex; gap: 6px; align-items: flex-start; padding: 8px 10px; border-radius: 10px;
+    background: var(--warn-soft); font-size: 0.88rem;
+    app-icon { color: var(--warn); flex: none; margin-top: 3px; }
+  }
+}
+.exhibit {
+  margin: 0; padding: 10px 12px; border-radius: 10px; overflow-x: auto;
+  background: var(--surface-2); border: 1px solid var(--border);
+  font-family: var(--mono); font-size: 0.82rem; line-height: 1.5; white-space: pre-wrap; color: var(--text);
+}
+
+.cta {
+  margin-top: 22px; gap: 14px;
+  p { margin: 4px 0 0; }
+}
+
+@keyframes peek-in { from { opacity: 0; transform: translateY(-4px); } }

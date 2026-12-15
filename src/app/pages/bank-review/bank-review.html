@@ -1,0 +1,109 @@
+<div class="page">
+  <header class="page-head">
+    <div class="text">
+      <div class="eyebrow"><app-icon name="target" [size]="16" /> {{ i18n.t('bank.title') }}</div>
+      <h1>{{ i18n.t('review.title') }}</h1>
+      <p class="sub">{{ i18n.t('review.sub', { n: total }) }}</p>
+    </div>
+    <app-illo name="summary" />
+  </header>
+
+  <div class="row filter">
+    <button type="button" class="btn sm" [class.primary]="!filter()" (click)="filter.set('')">{{ i18n.t('common.all') }}</button>
+    @for (t of topics; track t.id) {
+      <button type="button" class="btn sm" [class.primary]="filter() === t.id" (click)="filter.set(t.id)">
+        <app-icon [name]="t.icon" [size]="14" /> {{ i18n.p(t.title) }}
+      </button>
+    }
+  </div>
+
+  <div class="topics stagger">
+    @for (t of shown(); track t.id; let ti = $index) {
+      <article class="card topic">
+        <header class="row">
+          <span class="num"><app-icon [name]="t.icon" [size]="16" /></span>
+          <h2>{{ i18n.p(t.title) }}</h2>
+        </header>
+
+        <ul class="lines check">
+          @for (pt of t.points; track $index) {
+            @let key = t.id + '.p' + $index;
+            <li>
+              <app-rich [text]="i18n.p(pt.text)" />
+              <ng-container *ngTemplateOutlet="qs; context: { key, list: pt.qs }" />
+            </li>
+          }
+        </ul>
+
+        @if (t.traps?.length) {
+          <h3 class="traps-h"><app-icon name="alert" [size]="16" /> {{ i18n.t('review.traps') }}</h3>
+          <ul class="lines tip">
+            @for (pt of t.traps; track $index) {
+              @let key = t.id + '.t' + $index;
+              <li>
+                <app-rich [text]="i18n.p(pt.text)" />
+                <ng-container *ngTemplateOutlet="qs; context: { key, list: pt.qs }" />
+              </li>
+            }
+          </ul>
+        }
+      </article>
+    }
+
+    @if (!filter()) {
+      <article class="card topic doubts">
+        <header class="row">
+          <span class="num warn"><app-icon name="alert" [size]="16" /></span>
+          <h2>{{ i18n.t('review.doubts') }}</h2>
+        </header>
+        <ul class="lines tip">
+          @for (pt of doubts; track $index) {
+            @let key = 'doubt.' + $index;
+            <li>
+              <app-rich [text]="i18n.p(pt.text)" />
+              <ng-container *ngTemplateOutlet="qs; context: { key, list: pt.qs }" />
+            </li>
+          }
+        </ul>
+      </article>
+    }
+  </div>
+
+  <section class="card cta row">
+    <div>
+      <strong>{{ i18n.t('review.ready') }}</strong>
+      <p class="muted small">{{ i18n.t('review.readyD') }}</p>
+    </div>
+    <span class="spacer"></span>
+    <a class="btn primary" routerLink="/practice/bank"><app-icon name="play" [size]="16" /> {{ i18n.t('review.start') }}</a>
+  </section>
+</div>
+
+<!-- Question chips under a point, and the question opened from one of them. -->
+<ng-template #qs let-key="key" let-list="list">
+  <div class="q-chips">
+    @for (n of list; track n) {
+      <button type="button" class="q-chip" [class.on]="isOpen(key, n)" [attr.aria-expanded]="isOpen(key, n)" (click)="toggle(key, n)">
+        {{ i18n.t('quiz.question') }} {{ n }}
+      </button>
+    }
+  </div>
+  @if (openIn(key); as n) {
+    @if (question(n); as q) {
+      <div class="q-peek">
+        <p class="q-text">{{ q.q }}</p>
+        @if (q.code) { <pre class="exhibit"><code>{{ q.code }}</code></pre> }
+        <div class="q-ans">
+          <span class="chip success"><app-icon name="check" [size]="12" /> {{ i18n.t('review.answer') }}</span>
+          <ul>
+            @for (a of answerLines(q); track $index) { <li>{{ a }}</li> }
+          </ul>
+        </div>
+        <p class="q-why"><app-rich [text]="i18n.p(q.explain)" /></p>
+        @if (q.note) {
+          <p class="q-note"><app-icon name="alert" [size]="14" /> {{ i18n.p(q.note) }}</p>
+        }
+      </div>
+    }
+  }
+</ng-template>

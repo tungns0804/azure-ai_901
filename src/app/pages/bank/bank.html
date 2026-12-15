@@ -10,6 +10,15 @@
       <app-illo name="quiz" />
     </header>
 
+    <a class="card review-link" routerLink="/practice/bank/review">
+      <span class="rl-icon"><app-icon name="book" [size]="20" /></span>
+      <span class="rl-text">
+        <strong>{{ i18n.t('bank.review') }}</strong>
+        <span class="muted small">{{ i18n.t('bank.reviewD', { n: total }) }}</span>
+      </span>
+      <app-icon name="play" [size]="16" />
+    </a>
+
     <section class="card intro">
       <ul class="rules">
         <li><app-icon name="check" [size]="18" /> {{ i18n.t('bank.rule1') }}</li>
