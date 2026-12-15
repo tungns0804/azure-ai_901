@@ -19,6 +19,8 @@ import { UiKey } from '../../data/ui-text';
 import { Icon } from '../../shared/icon';
 import { Illo } from '../../shared/illo';
 import { StudyLinks } from '../../shared/study-links';
+import { Why, WhyItem } from '../../shared/why';
+import { QUIZ_WHY } from '../../data/quiz-why';
 import { studyForQuestion } from '../../data/bank-study';
 import { ToastService } from '../../core/toast.service';
 
@@ -47,7 +49,7 @@ const sameSet = (a: number[], b: number[]) => a.length === b.length && a.every((
 
 @Component({
   selector: 'app-quiz',
-  imports: [Rich, RouterLink, Icon, Illo, StudyLinks],
+  imports: [Rich, RouterLink, Icon, Illo, StudyLinks, Why],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './quiz.html',
   styleUrl: './quiz.scss',
@@ -283,6 +285,20 @@ export class Quiz {
   protected answerText(it: Item, idxs: number[]): string {
     if (!idxs?.length) return this.i18n.t('res.notAnswered');
     return idxs.map((o) => `${this.letter(it.order.indexOf(o))}. ${this.i18n.p(it.q.options[o])}`).join(' · ');
+  }
+
+  /** One explanation per option, in the order shown on screen, with the learner's pick marked. */
+  protected why(it: Item, pick: number[] | undefined): WhyItem[] {
+    const lines = QUIZ_WHY[it.q.id];
+    if (!lines) return [];
+    const vi = this.i18n.lang() === 'vi' ? 1 : 0;
+    return it.order.map((o, k) => ({
+      key: `${this.letter(k)}.`,
+      label: this.i18n.p(it.q.options[o]),
+      ok: it.q.answer.includes(o),
+      mine: !!pick?.includes(o),
+      text: lines[o][vi],
+    }));
   }
 
   protected time(): string {
