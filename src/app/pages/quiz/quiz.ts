@@ -19,7 +19,7 @@ import { UiKey } from '../../data/ui-text';
 import { Icon } from '../../shared/icon';
 import { Illo } from '../../shared/illo';
 import { StudyLinks } from '../../shared/study-links';
-import { studyForLesson } from '../../data/bank-study';
+import { studyForQuestion } from '../../data/bank-study';
 import { ToastService } from '../../core/toast.service';
 
 const MOCK_D1 = 17;
@@ -60,7 +60,7 @@ export class Quiz {
   readonly lesson = input<string>();
 
   protected readonly i18n = inject(I18n);
-  protected readonly study = studyForLesson;
+  protected readonly study = studyForQuestion;
   private readonly progress = inject(ProgressService);
   private readonly destroyRef = inject(DestroyRef);
 
