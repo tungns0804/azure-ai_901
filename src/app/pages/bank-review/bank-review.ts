@@ -32,6 +32,14 @@ export class BankReview {
   /** The question opened under one point: "<point key>#<question number>". */
   protected readonly open = signal<string | null>(null);
 
+  /** The row whose question numbers are listed. */
+  protected readonly listed = signal<string | null>(null);
+
+  protected toggleList(key: string): void {
+    this.listed.set(this.listed() === key ? null : key);
+    this.open.set(null);
+  }
+
   protected toggle(key: string, n: number): void {
     const id = `${key}#${n}`;
     this.open.set(this.open() === id ? null : id);

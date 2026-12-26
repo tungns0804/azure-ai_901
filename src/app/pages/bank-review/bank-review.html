@@ -24,24 +24,22 @@
           <h2>{{ i18n.p(t.title) }}</h2>
         </header>
 
-        <ul class="lines check">
+        <ul class="facts">
           @for (pt of t.points; track $index) {
             @let key = t.id + '.p' + $index;
             <li>
-              <app-rich [text]="i18n.p(pt.text)" />
-              <ng-container *ngTemplateOutlet="qs; context: { key, list: pt.qs }" />
+              <ng-container *ngTemplateOutlet="fact; context: { key, pt }" />
             </li>
           }
         </ul>
 
         @if (t.traps?.length) {
           <h3 class="traps-h"><app-icon name="alert" [size]="16" /> {{ i18n.t('review.traps') }}</h3>
-          <ul class="lines tip">
+          <ul class="facts trap">
             @for (pt of t.traps; track $index) {
               @let key = t.id + '.t' + $index;
               <li>
-                <app-rich [text]="i18n.p(pt.text)" />
-                <ng-container *ngTemplateOutlet="qs; context: { key, list: pt.qs }" />
+                <ng-container *ngTemplateOutlet="fact; context: { key, pt }" />
               </li>
             }
           </ul>
@@ -55,12 +53,11 @@
           <span class="num warn"><app-icon name="alert" [size]="16" /></span>
           <h2>{{ i18n.t('review.doubts') }}</h2>
         </header>
-        <ul class="lines tip">
+        <ul class="facts trap">
           @for (pt of doubts; track $index) {
             @let key = 'doubt.' + $index;
             <li>
-              <app-rich [text]="i18n.p(pt.text)" />
-              <ng-container *ngTemplateOutlet="qs; context: { key, list: pt.qs }" />
+              <ng-container *ngTemplateOutlet="fact; context: { key, pt }" />
             </li>
           }
         </ul>
@@ -78,15 +75,24 @@
   </section>
 </div>
 
-<!-- Question chips under a point, and the question opened from one of them. -->
-<ng-template #qs let-key="key" let-list="list">
-  <div class="q-chips">
-    @for (n of list; track n) {
-      <button type="button" class="q-chip" [class.on]="isOpen(key, n)" [attr.aria-expanded]="isOpen(key, n)" (click)="toggle(key, n)">
-        {{ i18n.t('quiz.question') }} {{ n }}
-      </button>
-    }
+<!-- One idea: the name, the hint, and a button that lists its questions. -->
+<ng-template #fact let-key="key" let-pt="pt">
+  <div class="f-row">
+    <strong class="f-key"><app-rich [text]="i18n.p(pt.key)" [lead]="false" /></strong>
+    <span class="f-text"><app-rich [text]="i18n.p(pt.text)" [lead]="false" /></span>
+    <button type="button" class="q-chip" [class.on]="listed() === key" [attr.aria-expanded]="listed() === key" (click)="toggleList(key)">
+      {{ i18n.t('review.count', { n: pt.qs.length }) }}
+    </button>
   </div>
+  @if (listed() === key) {
+    <div class="q-chips">
+      @for (n of pt.qs; track n) {
+        <button type="button" class="q-chip" [class.on]="isOpen(key, n)" [attr.aria-expanded]="isOpen(key, n)" (click)="toggle(key, n)">
+          {{ i18n.t('quiz.question') }} {{ n }}
+        </button>
+      }
+    </div>
+  }
   @if (openIn(key); as n) {
     @if (question(n); as q) {
       <div class="q-peek">
