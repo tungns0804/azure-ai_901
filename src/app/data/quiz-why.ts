@@ -286,8 +286,8 @@ export const QUIZ_WHY: Record<string, W[]> = {
   m6: [
     ['An embedding model only outputs vectors. It cannot solve problems.',
      'Embedding model chỉ xuất vector. Không giải được bài toán.'],
-    ['Reasoning models (o-series) think through several steps before answering, which suits complex maths.',
-     'Model suy luận (dòng o) suy nghĩ qua nhiều bước trước khi trả lời, hợp với toán phức tạp.'],
+    ['Reasoning models think through several steps before answering, which suits complex maths.',
+     'Model suy luận suy nghĩ qua nhiều bước trước khi trả lời, hợp với toán phức tạp.'],
     ['A text-to-speech model only reads text aloud.',
      'Model text to speech chỉ đọc to văn bản.'],
     ['An image generation model creates pictures, not solutions.',
@@ -1488,8 +1488,8 @@ export const QUIZ_WHY: Record<string, W[]> = {
      'learn.microsoft.com là tài liệu và khoá học.'],
   ],
   f10: [
-    ['"View code" shows sample code that uses your current deployment and settings.',
-     '"View code" hiển thị code mẫu dùng deployment và thiết lập hiện tại của bạn.'],
+    ['The Code tab ("View code" in the classic portal) shows sample code that uses your current deployment and settings.',
+     'Tab Code ("View code" ở portal cũ) hiển thị code mẫu dùng deployment và thiết lập hiện tại của bạn.'],
     ['Model weights are not downloadable for Azure OpenAI models, and they are not code.',
      'Trọng số model Azure OpenAI không tải về được, và đó cũng không phải code.'],
     ['Billing shows costs.',

@@ -155,7 +155,7 @@ export const DIAGRAMS: Record<DiagramName, DiagramDef> = {
       l('Browse the model catalog and choose a model that fits the job.', 'Duyệt danh mục model và chọn model phù hợp với việc cần làm.'),
       l('Deploy it. The deployment name is what your code will call.', 'Triển khai nó. Tên deployment chính là thứ code của bạn sẽ gọi.'),
       l('Try prompts in the playground and tune the system message.', 'Thử prompt trong playground và chỉnh system message.'),
-      l('Select "View code" and call the same deployment from your app.', 'Chọn "View code" và gọi đúng deployment đó từ ứng dụng.'),
+      l('Open the Code tab and call the same deployment from your app.', 'Mở tab Code và gọi đúng deployment đó từ ứng dụng.'),
     ],
   },
   'chat-history': {

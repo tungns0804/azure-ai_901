@@ -36,8 +36,9 @@ export const LESSON: LessonBody = {
         r('1. Identify', '1. Identify (xác định)', 'List the possible harms', 'Liệt kê tác hại có thể xảy ra'),
         r('2. Measure', '2. Measure (đo lường)', 'Test how often they happen', 'Kiểm tra chúng xảy ra thường xuyên đến đâu'),
         r('3. Mitigate', '3. Mitigate (giảm thiểu)', 'Reduce them in several layers', 'Giảm chúng bằng nhiều lớp'),
-        r('4. Operate', '4. Operate (vận hành)', 'Monitor and plan for incidents', 'Giám sát và có kế hoạch xử lý sự cố'),
+        r('4. Operate', '4. Operate (vận hành)', 'Follow a deployment and operations plan', 'Làm theo kế hoạch triển khai và vận hành'),
       ],
+      note: l('Microsoft training calls the same stages Map, Measure, Mitigate, Manage.', 'Khoá học của Microsoft gọi bốn giai đoạn này là Map, Measure, Mitigate, Manage.'),
     },
     {
       heading: l('Four layers of mitigation', 'Bốn lớp giảm thiểu'),
@@ -47,6 +48,7 @@ export const LESSON: LessonBody = {
         r('Application', 'Ứng dụng', 'System message, grounding, safe interface', 'System message, grounding, giao diện an toàn'),
         r('Positioning', 'Định vị', 'Tell users what the AI can and cannot do', 'Cho người dùng biết AI làm được gì và không làm được gì'),
       ],
+      note: l('Microsoft training names the last two layers "system message and grounding" and "user experience".', 'Khoá học của Microsoft gọi hai lớp cuối là "system message and grounding" và "user experience".'),
     },
     {
       heading: l('Content safety', 'An toàn nội dung'),

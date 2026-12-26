@@ -16,7 +16,7 @@ export const LESSON: LessonBody = {
       ],
       code: {
         lang: 'bash',
-        src: `pip install "azure-ai-projects>=2.3.0" azure-identity openai python-dotenv
+        src: `pip install "azure-ai-projects>=2.3.0" "openai>=3.0.0" azure-identity python-dotenv
 az login`,
       },
     },

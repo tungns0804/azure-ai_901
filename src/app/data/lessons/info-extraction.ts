@@ -12,7 +12,7 @@ export const LESSON: LessonBody = {
       facts: [
         r('Input', 'Đầu vào', 'Unstructured: PDF, photo, call, video', 'Phi cấu trúc: PDF, ảnh, cuộc gọi, video'),
         r('Output', 'Đầu ra', 'Structured fields, usually JSON', 'Các trường có cấu trúc, thường là JSON'),
-        r('Confidence', 'Độ tin cậy', 'How sure the AI is about a value', 'AI chắc chắn đến đâu về một giá trị'),
+        r('Confidence', 'Độ tin cậy', 'How sure the AI is about a value, 0 to 1', 'AI chắc chắn đến đâu về một giá trị, từ 0 đến 1'),
       ],
     },
     {

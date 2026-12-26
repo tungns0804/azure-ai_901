@@ -21,7 +21,7 @@ export const LESSON: LessonBody = {
         head: [l('You need', 'Bạn cần'), l('Model type', 'Loại model'), l('Example', 'Ví dụ')],
         rows: [
           [l('Chat and writing', 'Chat và viết'), l('Chat model', 'Model chat'), l('GPT-4.1, GPT-5', 'GPT-4.1, GPT-5')],
-          [l('Maths, logic, planning', 'Toán, logic, lập kế hoạch'), l('Reasoning model', 'Model suy luận'), l('GPT-5, o-series', 'GPT-5, dòng o')],
+          [l('Maths, logic, planning', 'Toán, logic, lập kế hoạch'), l('Reasoning model', 'Model suy luận'), l('GPT-5', 'GPT-5')],
           [l('Low cost, on a device', 'Rẻ, chạy trên thiết bị'), l('Small language model', 'Model ngôn ngữ nhỏ'), l('Phi-4', 'Phi-4')],
           [l('Understand images', 'Hiểu hình ảnh'), l('Multimodal model', 'Model đa phương thức'), l('GPT-4.1, GPT-5', 'GPT-4.1, GPT-5')],
           [l('Create images', 'Tạo hình ảnh'), l('Image model', 'Model tạo ảnh'), l('gpt-image-2', 'gpt-image-2')],
@@ -49,7 +49,7 @@ export const LESSON: LessonBody = {
       terms: [
         r('Global Standard', 'Global Standard', 'Pay per token. Any Azure region. Highest default quota', 'Trả theo token. Mọi vùng Azure. Hạn mức mặc định cao nhất'),
         r('Data Zone Standard', 'Data Zone Standard', 'Pay per token. Data stays in one zone: US, EU or Asia Pacific', 'Trả theo token. Dữ liệu ở trong một vùng: Mỹ, EU hoặc châu Á – Thái Bình Dương'),
-        r('Standard (regional)', 'Standard (theo vùng)', 'Pay per token. Processed in the region of your resource', 'Trả theo token. Xử lý tại vùng của resource'),
+        r('Standard (regional)', 'Standard (theo vùng)', 'Pay per token. Processed in the Azure geography you choose', 'Trả theo token. Xử lý trong khu vực địa lý Azure bạn chọn'),
         r('Provisioned (PTU)', 'Provisioned (PTU)', 'Buy capacity in advance. For high, steady traffic', 'Mua trước công suất. Cho lưu lượng lớn, đều đặn'),
         r('Batch', 'Batch', 'Not urgent: 24-hour target, 50% cheaper', 'Không gấp: mục tiêu 24 giờ, rẻ hơn 50%'),
         r('Developer', 'Developer', 'Only to test fine-tuned models', 'Chỉ để thử model đã fine-tune'),

@@ -25,7 +25,7 @@ export const LESSON: LessonBody = {
         r('3. Deploy', '3. Deploy', 'Set a name and a deployment type', 'Đặt tên và chọn kiểu triển khai'),
         r('4. Playground', '4. Playground', 'Write the system message, then chat', 'Viết system message, rồi chat'),
         r('5. Adjust', '5. Tinh chỉnh', 'Change temperature or max tokens', 'Đổi temperature hoặc max tokens'),
-        r('6. View code', '6. View code', 'Copy sample code for your app', 'Chép code mẫu cho ứng dụng'),
+        r('6. Code tab', '6. Tab Code', 'Copy sample code. The classic portal says "View code"', 'Chép code mẫu. Portal cũ (classic) ghi là "View code"'),
       ],
     },
     {

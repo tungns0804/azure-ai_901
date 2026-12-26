@@ -42,9 +42,9 @@ export const LESSON: LessonBody = {
     {
       heading: l('Build it in the portal', 'Tạo trong portal'),
       facts: [
-        r('1. New agent', '1. New agent', 'Open Agents in your project', 'Mở Agents trong project'),
-        r('2. Model', '2. Model', 'Choose a deployment', 'Chọn một deployment'),
-        r('3. Instructions', '3. Chỉ dẫn', 'Name it and write clear rules', 'Đặt tên và viết quy tắc rõ ràng'),
+        r('1. Create agent', '1. Create agent', 'In the portal: Build, then Agents', 'Trong portal: Build, rồi Agents'),
+        r('2. Name and model', '2. Tên và model', 'Choose a deployment', 'Chọn một deployment'),
+        r('3. Instructions', '3. Chỉ dẫn', 'Write clear rules', 'Viết quy tắc rõ ràng'),
         r('4. Tools', '4. Công cụ', 'Add files, search or actions', 'Thêm file, search hoặc action'),
         r('5. Playground', '5. Playground', 'Chat to test it', 'Chat để thử'),
         r('6. Traces', '6. Trace', 'See which tools it called', 'Xem nó đã gọi công cụ nào'),

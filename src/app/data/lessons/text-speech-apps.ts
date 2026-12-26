@@ -13,6 +13,8 @@ export const LESSON: LessonBody = {
         r('Client', 'Client', 'TextAnalyticsClient(endpoint, credential)', 'TextAnalyticsClient(endpoint, credential)'),
         r('Send', 'Gửi', 'A list of documents', 'Một danh sách tài liệu'),
         r('Get', 'Nhận', 'One result per document', 'Mỗi tài liệu một kết quả'),
+        r('detect_language', 'detect_language', 'Language name, code and score', 'Tên ngôn ngữ, mã và điểm tin cậy'),
+        r('recognize_pii_entities', 'recognize_pii_entities', 'Personal data and the redacted text', 'Dữ liệu cá nhân và văn bản đã che'),
       ],
       code: {
         lang: 'python',
@@ -29,7 +31,10 @@ phrases = client.extract_key_phrases(reviews)[0]
 print(phrases.key_phrases)
 
 for e in client.recognize_entities(reviews)[0].entities:
-    print(e.text, e.category)`,
+    print(e.text, e.category)
+
+print(client.detect_language(reviews)[0].primary_language.name)
+print(client.recognize_pii_entities(["Call Maria: 020 7946 0958"])[0].redacted_text)`,
       },
     },
     {
@@ -46,7 +51,7 @@ for e in client.recognize_entities(reviews)[0].entities:
       facts: [
         r('Model', 'Model', 'gpt-audio or gpt-audio-mini', 'gpt-audio hoặc gpt-audio-mini'),
         r('Message part', 'Phần tin nhắn', 'type input_audio, audio in base64', 'type input_audio, âm thanh dạng base64'),
-        r('Answer', 'Trả lời', 'Text, or text and audio', 'Chữ, hoặc cả chữ và giọng nói'),
+        r('Answer', 'Trả lời', 'Text, or text + audio', 'Chữ, hoặc chữ + giọng nói'),
       ],
       code: {
         lang: 'python',
@@ -118,9 +123,10 @@ synthesizer.speak_text_async("Your order has shipped.").get()`,
     {
       heading: l('Try it without code', 'Thử không cần code'),
       facts: [
+        r('Where', 'Ở đâu', 'Foundry portal: Build, Models, AI services tab', 'Foundry portal: Build, Models, tab AI services'),
         r('Speech playground', 'Speech playground', 'Speech to text, text to speech', 'Giọng nói thành chữ, chữ thành giọng nói'),
         r('Voice gallery', 'Voice gallery', 'Listen to the neural voices', 'Nghe thử các giọng neural'),
-        r('Language playground', 'Language playground', 'Test text analysis', 'Thử phân tích văn bản'),
+        r('Language playground', 'Language playground', 'Test language and PII detection', 'Thử nhận diện ngôn ngữ và PII'),
       ],
     },
   ],

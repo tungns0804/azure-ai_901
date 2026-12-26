@@ -19,7 +19,7 @@ export const LESSON: LessonBody = {
     {
       heading: l('Key words', 'Từ khoá chính'),
       terms: [
-        r('Token', 'Token', 'A small piece of text. About 4 English characters', 'Một mẩu văn bản nhỏ. Khoảng 4 ký tự tiếng Anh'),
+        r('Token', 'Token', 'A small piece of text: a word, part of a word or punctuation. About 4 English characters', 'Một mẩu văn bản nhỏ: một từ, một phần của từ hoặc dấu câu. Khoảng 4 ký tự tiếng Anh'),
         r('Context window', 'Cửa sổ ngữ cảnh', 'Most tokens a model handles at once: input + output', 'Số token tối đa model xử lý một lần: đầu vào + đầu ra'),
         r('Embedding', 'Embedding', 'Meaning as a list of numbers. Similar meaning = close numbers', 'Ý nghĩa dưới dạng dãy số. Nghĩa giống nhau = số gần nhau'),
         r('Transformer', 'Transformer', 'The neural network design behind modern language models', 'Kiến trúc mạng nơ-ron của các model ngôn ngữ hiện đại'),

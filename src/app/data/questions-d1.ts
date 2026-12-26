@@ -159,7 +159,7 @@ export const QUESTIONS_D1: Question[] = [
     ['Data Zone deployments keep processing inside a zone such as the EU.', 'Data Zone giữ việc xử lý trong một vùng như EU.']),
   q('m6', 'models-deploy',
     ['You need to solve complex multi-step maths problems. Which model type is the best fit?', 'Bạn cần giải bài toán nhiều bước phức tạp. Loại model nào phù hợp nhất?'],
-    [['Embedding model', 'Model embedding'], ['Reasoning model (o-series)', 'Model suy luận (dòng o)'], ['Text-to-speech model', 'Model chữ thành giọng nói'], ['Image generation model', 'Model tạo ảnh']],
+    [['Embedding model', 'Model embedding'], ['Reasoning model', 'Model suy luận'], ['Text-to-speech model', 'Model chữ thành giọng nói'], ['Image generation model', 'Model tạo ảnh']],
     1,
     ['Reasoning models are built for complex logic, maths and planning.', 'Model suy luận được tạo ra cho logic, toán và lập kế hoạch phức tạp.']),
   q('m7', 'models-deploy',

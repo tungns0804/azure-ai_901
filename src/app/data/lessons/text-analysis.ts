@@ -14,7 +14,7 @@ export const LESSON: LessonBody = {
         r('Entity recognition (NER)', 'Nhận diện thực thể (NER)', 'Which people, places, dates, amounts?', 'Có người, nơi chốn, ngày, số tiền nào?'),
         r('Entity linking', 'Liên kết thực thể', 'Which one exactly? Links to Wikipedia', 'Chính xác là cái nào? Liên kết tới Wikipedia'),
         r('PII detection', 'Phát hiện PII', 'Finds and hides personal data', 'Tìm và che dữ liệu cá nhân'),
-        r('Sentiment analysis', 'Phân tích cảm xúc', 'Positive, negative, neutral or mixed, with scores 0 to 1', 'Tích cực, tiêu cực, trung tính hoặc mixed, kèm điểm từ 0 đến 1'),
+        r('Sentiment analysis', 'Phân tích cảm xúc', 'Positive, negative, neutral or mixed, with scores from 0 to 1', 'Tích cực, tiêu cực, trung tính hoặc mixed, kèm điểm từ 0 đến 1'),
         r('Opinion mining', 'Khai phá ý kiến', 'Sentiment about one aspect, such as "the staff"', 'Cảm xúc về một khía cạnh, như "nhân viên"'),
         r('Summarization', 'Tóm tắt', 'Makes a long text short', 'Rút gọn văn bản dài'),
       ],
@@ -51,7 +51,7 @@ export const LESSON: LessonBody = {
       heading: l('What is current, what is legacy', 'Cái nào còn mới, cái nào đã cũ'),
       facts: [
         r('Recommended', 'Khuyến nghị', 'PII, language detection, NER, health text analytics', 'PII, nhận diện ngôn ngữ, NER, health text analytics'),
-        r('Legacy', 'Legacy (cũ)', 'Sentiment, key phrases, summarization, CLU, question answering: retire March 31, 2029', 'Cảm xúc, cụm từ khoá, tóm tắt, CLU, question answering: ngừng 31/03/2029'),
+        r('Legacy', 'Legacy (cũ)', 'Sentiment, key phrases, summarization, CLU, question answering, custom classification: retire March 31, 2029', 'Cảm xúc, cụm từ khoá, tóm tắt, CLU, question answering, custom classification: ngừng 31/03/2029'),
         r('Entity linking', 'Liên kết thực thể', 'Also legacy: retires September 1, 2028', 'Cũng là legacy: ngừng 01/09/2028'),
         r('For new apps', 'Cho ứng dụng mới', 'Microsoft suggests generative models in Foundry', 'Microsoft gợi ý dùng model tạo sinh trong Foundry'),
       ],
