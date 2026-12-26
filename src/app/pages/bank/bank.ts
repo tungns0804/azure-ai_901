@@ -65,6 +65,8 @@ export class Bank {
   /** false = intro screen. The saved session stays available to resume. */
   protected readonly running = signal(false);
   protected readonly onlyWrong = signal(false);
+  /** Asking the learner to confirm that the saved run may be deleted. */
+  protected readonly confirmingReset = signal(false);
 
   protected readonly idx = computed(() => this.session()?.idx ?? 0);
   protected readonly q = computed(() => {
@@ -147,6 +149,7 @@ export class Bank {
   }
 
   protected resume(): void {
+    this.confirmingReset.set(false);
     this.running.set(true);
   }
 
@@ -155,9 +158,17 @@ export class Bank {
     this.top();
   }
 
+  /** Nothing graded yet means nothing to lose, so no confirmation is needed. */
+  protected askReset(): void {
+    if (this.tally().done) this.confirmingReset.set(true);
+    else this.reset();
+  }
+
   protected reset(): void {
     this.session.set(null);
     this.running.set(false);
+    this.confirmingReset.set(false);
+    this.toast.show(this.i18n.t('bank.resetDone'), 'refresh', 'info');
   }
 
   protected choose(option: number, row = 0): void {

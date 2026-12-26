@@ -449,6 +449,15 @@ button { font: inherit; color: inherit; }
     background: var(--success-soft); color: var(--success); border-color: transparent;
     @media (hover: hover) { &:hover:not(:disabled) { background: var(--success-soft); color: var(--success); border-color: var(--success); } }
   }
+  &.danger {
+    background: var(--danger); color: var(--on-primary); border-color: transparent;
+    @media (hover: hover) {
+      &:hover:not(:disabled) {
+        background: color-mix(in srgb, var(--danger) 80%, var(--text)); color: var(--on-primary); border-color: transparent;
+        box-shadow: 0 4px 14px color-mix(in srgb, var(--danger) 35%, transparent);
+      }
+    }
+  }
   &.sm { padding: 5px 10px; font-size: 0.82rem; }
 }
 

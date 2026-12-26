@@ -11,14 +11,27 @@
 
     <section class="card intro">
       @if (session(); as s) {
-        <div class="resume">
-          <div>
-            <strong>{{ i18n.t('bank.saved') }}</strong>
-            <span class="muted small">{{ i18n.t('bank.savedAt', { n: s.idx + 1, total: total, right: tally().right, done: tally().done }) }}</span>
+        @if (confirmingReset()) {
+          <div class="resume" role="alert">
+            <div>
+              <strong>{{ i18n.t('bank.resetAsk') }}</strong>
+              <span class="muted small">{{ i18n.t('bank.resetAskD', { n: tally().done }) }}</span>
+            </div>
+            <span class="spacer"></span>
+            <button type="button" class="btn" (click)="confirmingReset.set(false)">{{ i18n.t('bank.resetNo') }}</button>
+            <button type="button" class="btn danger" (click)="reset()"><app-icon name="refresh" [size]="16" /> {{ i18n.t('bank.resetYes') }}</button>
           </div>
-          <span class="spacer"></span>
-          <button type="button" class="btn primary" (click)="resume()"><app-icon name="play" [size]="16" /> {{ i18n.t('common.continue') }}</button>
-        </div>
+        } @else {
+          <div class="resume">
+            <div>
+              <strong>{{ i18n.t('bank.saved') }}</strong>
+              <span class="muted small">{{ i18n.t('bank.savedAt', { n: s.idx + 1, total: total, right: tally().right, done: tally().done }) }}</span>
+            </div>
+            <span class="spacer"></span>
+            <button type="button" class="btn" (click)="askReset()"><app-icon name="refresh" [size]="16" /> {{ i18n.t('bank.reset') }}</button>
+            <button type="button" class="btn primary" (click)="resume()"><app-icon name="play" [size]="16" /> {{ i18n.t('common.continue') }}</button>
+          </div>
+        }
       }
 
       <ul class="rules">
@@ -29,18 +42,17 @@
       </ul>
 
       <div class="row starts">
-        <button type="button" class="btn" [class.primary]="!session()" (click)="start(false)">
-          <app-icon name="list" [size]="16" /> {{ i18n.t('bank.inOrder') }}
-        </button>
-        <button type="button" class="btn" (click)="start(true)">
-          <app-icon name="shuffle" [size]="16" /> {{ i18n.t('bank.shuffled') }}
-        </button>
+        @if (!session()) {
+          <button type="button" class="btn primary" (click)="start(false)">
+            <app-icon name="list" [size]="16" /> {{ i18n.t('bank.inOrder') }}
+          </button>
+          <button type="button" class="btn" (click)="start(true)">
+            <app-icon name="shuffle" [size]="16" /> {{ i18n.t('bank.shuffled') }}
+          </button>
+        }
         <span class="spacer"></span>
         <a class="btn ghost" routerLink="/practice">{{ i18n.t('res.backToPractice') }}</a>
       </div>
-      @if (session()) {
-        <p class="muted small">{{ i18n.t('bank.restartNote') }}</p>
-      }
     </section>
 
     <a class="card review-link" routerLink="/practice/bank/review">
