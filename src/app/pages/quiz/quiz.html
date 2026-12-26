@@ -46,7 +46,7 @@
 
           <div class="options" role="group">
             @for (o of it.order; track o; let k = $index) {
-              <button type="button" class="opt" [class]="'opt ' + optionState(o)" (click)="choose(o)"
+              <button type="button" class="opt" [class]="'opt ' + optionState(o)" (click)="choose(o)" [disabled]="isChecked()"
                 [attr.aria-pressed]="selected().includes(o)">
                 <span class="letter">{{ letter(k) }}</span>
                 <span class="opt-text">{{ i18n.p(it.q.options[o]) }}</span>

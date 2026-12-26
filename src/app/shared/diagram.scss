@@ -143,12 +143,16 @@
   width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--border);
   background: var(--surface); color: var(--text); display: grid; place-items: center; cursor: pointer;
   &:disabled { opacity: 0.4; cursor: default; }
+  transition: border-color 0.15s, background-color 0.15s, color 0.15s;
+  &:hover:not(:disabled, .main) { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+  &.main:hover { background: color-mix(in srgb, var(--primary) 78%, var(--text)); }
   &.main { background: var(--primary); color: var(--on-primary); border: 0; }
 }
 .dots { flex: 1; display: flex; gap: 6px; margin-left: 6px; }
 .dot {
   flex: 1; height: 6px; border-radius: 3px; border: 0; padding: 0; cursor: pointer;
   background: var(--border); position: relative; overflow: hidden;
+  &:hover { background: color-mix(in srgb, var(--primary) 70%, var(--border)); }
   &.past { background: color-mix(in srgb, var(--primary) 55%, var(--border)); }
   &.on { background: color-mix(in srgb, var(--primary) 25%, var(--border)); }
   i { position: absolute; inset: 0; background: var(--primary); transform-origin: left; transform: scaleX(1); }

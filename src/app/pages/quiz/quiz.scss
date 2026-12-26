@@ -27,8 +27,12 @@
   display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
   padding: 10px 12px; border-radius: 10px; cursor: pointer;
   border: 1px solid var(--border-strong); background: var(--surface);
-  transition: border-color 0.15s, background 0.15s;
-  &:hover:not(:disabled) { border-color: color-mix(in srgb, var(--primary) 60%, var(--border)); }
+  transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s, transform 0.1s;
+  &:disabled { cursor: default; }
+  @media (hover: hover) {
+    &:hover:not(:disabled, .picked) { border-color: var(--primary); background: var(--primary-soft); box-shadow: var(--shadow-hover); .letter { background: var(--surface); color: var(--primary); } }
+  }
+  &:active:not(:disabled) { transform: scale(0.995); }
   .letter {
     width: 26px; height: 26px; border-radius: 6px; font-size: 0.85rem; flex: none; display: grid; place-items: center;
     font-weight: 600; background: var(--surface-2); color: var(--muted);
@@ -54,7 +58,7 @@
   background: var(--surface); border-top: 1px solid var(--border); border-radius: 0 0 10px 10px;
   @media (max-width: 900px) { bottom: var(--tabbar); }
 }
-.flag-on { background: var(--warn-soft); color: var(--warn); border-color: transparent; }
+.btn.flag-on, .btn.flag-on:hover:not(:disabled) { background: var(--warn-soft); color: var(--warn); border-color: var(--warn); }
 
 .palette {
   position: sticky; top: 20px; display: flex; flex-direction: column; gap: 12px;
@@ -63,6 +67,8 @@
   .cell {
     aspect-ratio: 1; padding: 0; border-radius: 6px; border: 1px solid var(--border); background: var(--surface-2);
     font-size: 0.8rem; font-weight: 600; cursor: pointer; position: relative;
+    transition: border-color 0.15s, background-color 0.15s, color 0.15s;
+    &:hover { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
     &.ans { background: var(--primary-soft); color: var(--primary); border-color: transparent; }
     &.cur { outline: 2px solid var(--primary); outline-offset: 1px; }
     &.flag::after { content: ''; position: absolute; top: 3px; right: 3px; width: 7px; height: 7px; border-radius: 50%; background: var(--warn); }
@@ -117,7 +123,7 @@
   100% { opacity: 0; transform: translateY(420px) rotate(540deg); }
 }
 
-.toggle { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; cursor: pointer; }
+.toggle { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; cursor: pointer; transition: color 0.15s; &:hover { color: var(--primary); } }
 .review { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
 .rv {
   h3 { margin: 10px 0; font-size: 1.02rem; }
