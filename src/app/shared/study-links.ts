@@ -4,7 +4,10 @@ import { I18n } from '../core/i18n.service';
 import { Study } from '../data/bank-study';
 import { Icon } from './icon';
 
-/** "Study this": the lesson in the app and the official Microsoft Learn page. */
+/**
+ * "Study this": the lesson in the app and the official Microsoft Learn page.
+ * Both open in a new tab, so the question being answered stays where it is.
+ */
 @Component({
   selector: 'app-study-links',
   imports: [RouterLink, Icon],
@@ -13,8 +16,8 @@ import { Icon } from './icon';
   template: `
     @if (study(); as s) {
       <span class="sl-label">{{ i18n.t('study.label') }}</span>
-      <a class="sl-link" [routerLink]="['/learn', s.lesson.id]">
-        <app-icon name="book" [size]="14" /> {{ i18n.t('study.lesson') }} {{ s.lesson.order }}: {{ i18n.p(s.lesson.title) }}
+      <a class="sl-link" [routerLink]="['/learn', s.lesson.id]" target="_blank" rel="noopener">
+        <app-icon name="book" [size]="14" /> {{ i18n.t('study.lesson') }} {{ s.lesson.order }}: {{ i18n.p(s.lesson.title) }} ↗
       </a>
       @if (s.ref; as r) {
         <a class="sl-link" [href]="r.url" target="_blank" rel="noopener">
