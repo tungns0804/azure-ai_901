@@ -195,18 +195,22 @@
               <span class="muted small">{{ i18n.t('quiz.question') }} {{ row.i + 1 }}</span>
             </div>
             <h3>{{ i18n.p(row.it.q.q) }}</h3>
-            <ul class="lines">
-              <li [class.bad]="!row.ok"><b>{{ i18n.t('res.yourAnswer') }}:</b> {{ answerText(row.it, answers()[row.i]) }}</li>
-              <li class="good"><b>{{ i18n.t('res.rightAnswer') }}:</b> {{ answerText(row.it, row.it.q.answer) }}</li>
-              @if (why(row.it, answers()[row.i]); as lines) {
-                @if (lines.length) {
-                  <li class="explain"><app-why [items]="lines" /></li>
-                } @else {
-                  <li class="explain"><app-rich [text]="i18n.p(row.it.q.explain)" [lead]="false" /></li>
+            @defer (on viewport) {
+              <ul class="lines">
+                <li [class.bad]="!row.ok"><b>{{ i18n.t('res.yourAnswer') }}:</b> {{ answerText(row.it, answers()[row.i]) }}</li>
+                <li class="good"><b>{{ i18n.t('res.rightAnswer') }}:</b> {{ answerText(row.it, row.it.q.answer) }}</li>
+                @if (why(row.it, answers()[row.i]); as lines) {
+                  @if (lines.length) {
+                    <li class="explain"><app-why [items]="lines" /></li>
+                  } @else {
+                    <li class="explain"><app-rich [text]="i18n.p(row.it.q.explain)" [lead]="false" /></li>
+                  }
                 }
-              }
-            </ul>
-            <app-study-links [study]="study(row.it.q)" />
+              </ul>
+              <app-study-links [study]="study(row.it.q)" />
+            } @placeholder {
+              <div class="rv-wait"></div>
+            }
           </article>
         }
       </div>

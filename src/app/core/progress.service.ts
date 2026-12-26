@@ -1,7 +1,7 @@
 import { Injectable, computed, effect, signal } from '@angular/core';
 import { Attempt } from './models';
 import { addDays, diffDays, todayIso } from './dates';
-import { PLAN } from '../data/roadmap';
+import { PLAN_DAYS } from '../data/catalog';
 
 const KEY = 'ai901.progress.v1';
 
@@ -28,14 +28,14 @@ export class ProgressService {
   readonly attempts = computed(() => this.state().attempts);
   readonly wrong = computed(() => this.state().wrong);
 
-  readonly planEnd = computed(() => addDays(this.startDate(), PLAN.length - 1));
+  readonly planEnd = computed(() => addDays(this.startDate(), PLAN_DAYS - 1));
   readonly daysToExam = computed(() => diffDays(todayIso(), this.examDate()));
-  /** 1-based plan day for today, or 0 before start / > PLAN.length after the end. */
+  /** 1-based plan day for today, or 0 before start / > PLAN_DAYS after the end. */
   readonly todayDay = computed(() => diffDays(this.startDate(), todayIso()) + 1);
-  readonly planPercent = computed(() => Math.round((this.doneDays().size / PLAN.length) * 100));
+  readonly planPercent = computed(() => Math.round((this.doneDays().size / PLAN_DAYS) * 100));
   /** How many past plan days are still not ticked. */
   readonly behindBy = computed(() => {
-    const due = Math.min(Math.max(this.todayDay() - 1, 0), PLAN.length);
+    const due = Math.min(Math.max(this.todayDay() - 1, 0), PLAN_DAYS);
     let missing = 0;
     for (let d = 1; d <= due; d++) if (!this.doneDays().has(d)) missing++;
     return missing;

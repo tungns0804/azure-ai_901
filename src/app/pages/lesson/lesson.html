@@ -1,4 +1,5 @@
 @if (lesson(); as x) {
+@if (body(); as b) {
   <div class="page">
     <a class="btn ghost sm back" routerLink="/learn"><app-icon name="arrowLeft" [size]="14" /> {{ i18n.t('nav.learn') }}</a>
 
@@ -12,32 +13,23 @@
         <div class="row">
           <span class="chip"><app-icon name="clock" [size]="13" /> {{ x.minutes }} {{ i18n.t('common.minutes') }}</span>
           <span class="chip"><app-icon name="target" [size]="13" /> {{ qCount() }} {{ i18n.t('common.questions') }}</span>
+          <button type="button" class="chip jump" (click)="jump(sum)"><app-icon name="list" [size]="13" /> {{ i18n.t('lesson.summary') }}</button>
           @if (done()) { <span class="chip success"><app-icon name="check" [size]="13" /> {{ i18n.t('lesson.learned') }}</span> }
         </div>
       </div>
       <app-illo [name]="x.illo" />
     </header>
 
-    <!-- Objectives -->
-    <section class="card objectives">
-      <h2><app-icon name="flag" /> {{ i18n.t('lesson.objectives') }}</h2>
-      <ul class="lines check">
-        @for (o of x.objectives; track $index) { <li><app-rich [text]="i18n.p(o)" /></li> }
+    <!-- In plain words -->
+    <section class="card plain">
+      <h2><app-icon name="bulb" /> {{ i18n.t('lesson.plain') }}</h2>
+      <ul class="lines">
+        @for (pl of b.plain; track $index) { <li><app-rich [text]="i18n.p(pl)" [lead]="false" /></li> }
       </ul>
     </section>
 
-    <!-- In plain words -->
-    @if (x.plain?.length) {
-      <section class="card plain">
-        <h2><app-icon name="bulb" /> {{ i18n.t('lesson.plain') }}</h2>
-        <ul class="lines">
-          @for (pl of x.plain; track $index) { <li><app-rich [text]="i18n.p(pl)" /></li> }
-        </ul>
-      </section>
-    }
-
     <!-- Sections -->
-    @for (s of x.sections; track $index; let i = $index) {
+    @for (s of b.sections; track $index; let i = $index) {
       <section class="card block">
         <div class="block-head">
           <span class="step">{{ i + 1 }}</span>
@@ -46,21 +38,17 @@
 
         <div class="block-body" [class.with-illo]="!!s.illo && i > 0">
           <div class="block-main">
-            @if (s.points) {
-              <ul class="lines">
-                @for (pt of s.points; track $index) { <li><app-rich [text]="i18n.p(pt)" /></li> }
-              </ul>
-            }
+            @if (s.quote) { <p class="quote">{{ i18n.p(s.quote) }}</p> }
 
-            @if (s.terms) {
-              <div class="terms">
-                @for (t of s.terms; track $index) {
-                  <div class="term">
-                    <strong>{{ i18n.p(t.term) }}</strong>
-                    <span><app-rich [text]="i18n.p(t.def)" [lead]="false" /></span>
-                  </div>
+            @if (s.terms ?? s.facts; as rows) {
+              <ul class="facts">
+                @for (t of rows; track $index) {
+                  <li class="f-row">
+                    <strong class="f-key"><app-rich [text]="i18n.p(t.term)" [lead]="false" /></strong>
+                    <span class="f-text"><app-rich [text]="i18n.p(t.def)" [lead]="false" /></span>
+                  </li>
                 }
-              </div>
+              </ul>
             }
 
             @if (s.table) {
@@ -88,7 +76,11 @@
             }
 
             @if (s.diagram) {
-              <app-diagram [name]="s.diagram" />
+              @defer (on viewport; prefetch on idle) {
+                <app-diagram [name]="s.diagram" />
+              } @placeholder {
+                <div class="diagram-wait"></div>
+              }
             }
           </div>
           @if (s.illo && i > 0) {
@@ -98,28 +90,30 @@
       </section>
     }
 
-    <!-- Key points + tips -->
-    <div class="grid c2">
+    <!-- Lesson summary -->
+    <div class="grid c2 sum" #sum>
       <section class="card key">
-        <h2><app-icon name="sparkles" /> {{ i18n.t('lesson.keyPoints') }}</h2>
+        <h2><app-icon name="sparkles" /> {{ i18n.t('lesson.summary') }}</h2>
         <ul class="lines check">
-          @for (k of x.keyPoints; track $index) { <li><app-rich [text]="i18n.p(k)" /></li> }
+          @for (k of b.keyPoints; track $index) { <li><app-rich [text]="i18n.p(k)" /></li> }
         </ul>
       </section>
       <section class="card tips">
         <h2><app-icon name="bulb" /> {{ i18n.t('lesson.examTips') }}</h2>
         <ul class="lines tip">
-          @for (k of x.examTips; track $index) { <li><app-rich [text]="i18n.p(k)" /></li> }
+          @for (k of b.examTips; track $index) { <li><app-rich [text]="i18n.p(k)" /></li> }
         </ul>
       </section>
     </div>
 
+    <app-lesson-note [lesson]="x.id" />
+
     <!-- Official sources -->
-    @if (x.refs?.length) {
+    @if (b.refs.length) {
       <section class="card refs">
         <h2><app-icon name="book" /> {{ i18n.t('lesson.refs') }}</h2>
         <ul class="ref-list">
-          @for (r of x.refs; track r.url) {
+          @for (r of b.refs; track r.url) {
             <li><a [href]="r.url" target="_blank" rel="noopener">{{ r.title }} <app-icon name="arrowRight" [size]="14" /></a></li>
           }
         </ul>
@@ -193,6 +187,7 @@
       </nav>
     </section>
   </div>
+}
 } @else {
   <div class="card">
     <p>{{ i18n.t('lesson.notFound') }}</p>

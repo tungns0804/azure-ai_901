@@ -5,7 +5,7 @@ import { I18n } from '../../core/i18n.service';
 import { ProgressService } from '../../core/progress.service';
 import { ToastService } from '../../core/toast.service';
 import { studyFor } from '../../data/bank-study';
-import { BANK_WHY } from '../../data/bank-why';
+import type { BANK_WHY } from '../../data/bank-why';
 import { BankQuestion, EXAM_BANK } from '../../data/exam-bank';
 import { Icon } from '../../shared/icon';
 import { Rich } from '../../shared/rich';
@@ -123,7 +123,18 @@ export class Bank {
       .filter((r) => !this.onlyWrong() || !r.ok);
   });
 
+  /** The explanations are a big file, so they load only once a run is open. */
+  private readonly whyData = signal<typeof BANK_WHY | undefined>(undefined);
+  private loadWhy(): void {
+    if (this.whyData()) return;
+    // On failure the short explanation is shown instead, and the next check tries again.
+    import('../../data/bank-why').then((m) => this.whyData.set(m.BANK_WHY)).catch(() => undefined);
+  }
+
   constructor() {
+    effect(() => {
+      if (this.running()) this.loadWhy();
+    });
     effect(() => {
       const s = this.session();
       if (s) localStorage.setItem(KEY, JSON.stringify(s));
@@ -208,6 +219,7 @@ export class Bank {
 
   protected check(): void {
     if (!this.ready() || this.isChecked()) return;
+    this.loadWhy();
     this.patch((s) => ({ ...s, checked: s.checked.map((c, i) => (i === s.idx ? true : c)) }));
   }
 
@@ -288,7 +300,7 @@ export class Bank {
 
   /** One explanation per option (choice) or per row (grid), with the learner's pick marked. */
   protected why(q: BankQuestion, pick: number[] | undefined): WhyItem[] {
-    const lines = BANK_WHY[q.n];
+    const lines = this.whyData()?.[q.n];
     if (!lines) return [];
     const vi = this.i18n.lang() === 'vi' ? 1 : 0;
     if (q.kind === 'grid') {

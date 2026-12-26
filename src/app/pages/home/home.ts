@@ -3,7 +3,7 @@ import { RouterLink } from '@angular/router';
 import { I18n } from '../../core/i18n.service';
 import { ProgressService } from '../../core/progress.service';
 import { formatDate } from '../../core/dates';
-import { LESSONS, QUESTIONS } from '../../data/content';
+import { LESSONS, QUESTION_TOTAL } from '../../data/catalog';
 import { PLAN } from '../../data/roadmap';
 import { UiKey } from '../../data/ui-text';
 import { Icon } from '../../shared/icon';
@@ -22,7 +22,7 @@ export class Home {
   protected readonly p = inject(ProgressService);
 
   protected readonly lessonsTotal = LESSONS.length;
-  protected readonly questionCount = QUESTIONS.length;
+  protected readonly questionCount = QUESTION_TOTAL;
   protected readonly planLength = PLAN.length;
 
   protected readonly today = computed(() => PLAN.find((d) => d.day === this.p.todayDay()));

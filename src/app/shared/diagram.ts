@@ -62,12 +62,13 @@ export class Diagram {
     effect(() => {
       clearInterval(this.timer);
       if (this.running()) {
-        this.timer = setInterval(() => this.step.set(this.step() >= this.last() ? 0 : this.step() + 1), STEP_MS);
+        this.timer = setInterval(() => (this.step() >= this.last() ? this.playing.set(false) : this.step.update((n) => n + 1)), STEP_MS);
       }
     });
     effect(() => {
       this.name();
       this.step.set(0);
+      this.playing.set(!matchMedia('(prefers-reduced-motion: reduce)').matches);
     });
     afterNextRender(() => {
       const io = new IntersectionObserver(([e]) => this.visible.set(e.isIntersecting), { threshold: 0.35 });

@@ -826,8 +826,8 @@ export const QUIZ_WHY: Record<string, W[]> = {
   m15: [
     ['Semantic search compares meanings, so you need an embedding model such as text-embedding-3-small.',
      'Tìm kiếm ngữ nghĩa so sánh ý nghĩa, nên cần embedding model như text-embedding-3-small.'],
-    ['gpt-image-1 generates images.',
-     'gpt-image-1 tạo ảnh.'],
+    ['gpt-image-2 generates images.',
+     'gpt-image-2 tạo ảnh.'],
     ['Whisper transcribes speech.',
      'Whisper chép lời giọng nói.'],
     ['gpt-4o-mini-tts turns text into speech.',
@@ -1096,8 +1096,8 @@ export const QUIZ_WHY: Record<string, W[]> = {
      'Nó không đưa ra nhiệm vụ nào.'],
   ],
   f7: [
-    ['Add your data indexes your PDFs (with Azure AI Search) and grounds the answers in them.',
-     'Add your data lập chỉ mục PDF của bạn (bằng Azure AI Search) và dùng chúng làm căn cứ cho câu trả lời.'],
+    ['File search indexes your PDFs and grounds the answers in them.',
+     'File search lập chỉ mục PDF của bạn và dùng chúng làm căn cứ cho câu trả lời.'],
     ['Temperature changes randomness; the model still does not know your manuals.',
      'Temperature thay đổi độ ngẫu nhiên; model vẫn không biết tài liệu của bạn.'],
     ['A voice only changes how text sounds.',

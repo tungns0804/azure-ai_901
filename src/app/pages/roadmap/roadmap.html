@@ -50,7 +50,7 @@
 
   <!-- Timeline -->
   @for (w of weeks; track w.key) {
-    <section class="section">
+    <section class="section week lazy">
       <h2>{{ i18n.t(w.key) }}</h2>
       <ol class="timeline">
         @for (d of w.days; track d.day) {

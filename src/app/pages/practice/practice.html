@@ -31,7 +31,7 @@
         <a class="card hover lesson-row" routerLink="/practice/lesson" [queryParams]="{ lesson: x.id }">
           <span class="num" [class.d2]="x.domain === 2">{{ x.order }}</span>
           <span class="grow">{{ i18n.p(x.title) }}</span>
-          <span class="chip">{{ count(x.id) }}</span>
+          <span class="chip">{{ x.questions }}</span>
         </a>
       }
     </div>

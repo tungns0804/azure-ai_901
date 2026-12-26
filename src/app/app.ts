@@ -7,6 +7,7 @@ import { LoadingService } from './core/loading.service';
 import { ToastService } from './core/toast.service';
 import { Icon, IconName } from './shared/icon';
 import { Prefs } from './shared/prefs';
+import { loadAllLessons } from './data/lessons';
 import { UiKey } from './data/ui-text';
 
 interface NavItem {
@@ -29,6 +30,11 @@ export class App {
   protected readonly toast = inject(ToastService);
   // Injected so the saved theme is applied at start-up.
   private readonly theme = inject(ThemeService);
+
+  /** The summary needs every lesson: start the download while the pointer is on its way to click. */
+  protected warm(path: string): void {
+    if (path === '/summary') loadAllLessons().catch(() => undefined);
+  }
 
   protected readonly nav: NavItem[] = [
     { path: '/', icon: 'home', key: 'nav.home', exact: true },

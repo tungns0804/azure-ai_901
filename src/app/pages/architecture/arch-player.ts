@@ -51,7 +51,7 @@ const STEP_MS = 4200;
 
       <div class="controls">
         <button type="button" class="ctl" (click)="go(step() - 1)" [disabled]="step() === 0" [attr.aria-label]="i18n.t('common.prev')"><app-icon name="arrowLeft" [size]="16" /></button>
-        <button type="button" class="ctl main" (click)="playing.set(!playing())" [attr.aria-label]="playing() ? 'Pause' : 'Play'">
+        <button type="button" class="ctl main" (click)="toggle()" [attr.aria-label]="playing() ? 'Pause' : 'Play'">
           @if (playing()) {
             <svg viewBox="0 0 24 24" width="16" height="16"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor" /><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor" /></svg>
           } @else { <app-icon name="play" [size]="16" /> }
@@ -99,11 +99,12 @@ export class ArchPlayer {
   constructor() {
     effect(() => {
       clearInterval(this.timer);
-      if (this.running()) this.timer = setInterval(() => this.step.set(this.step() >= this.last() ? 0 : this.step() + 1), STEP_MS);
+      if (this.running()) this.timer = setInterval(() => (this.step() >= this.last() ? this.playing.set(false) : this.step.update((n) => n + 1)), STEP_MS);
     });
     effect(() => {
       this.arch();
       this.step.set(0);
+      this.playing.set(!matchMedia('(prefers-reduced-motion: reduce)').matches);
     });
     afterNextRender(() => {
       const io = new IntersectionObserver(([e]) => this.visible.set(e.isIntersecting), { threshold: 0.25 });
@@ -111,6 +112,11 @@ export class ArchPlayer {
       this.destroyRef.onDestroy(() => io.disconnect());
     });
     this.destroyRef.onDestroy(() => clearInterval(this.timer));
+  }
+
+  protected toggle(): void {
+    if (!this.playing() && this.step() >= this.last()) this.step.set(0);
+    this.playing.set(!this.playing());
   }
 
   protected go(i: number): void {

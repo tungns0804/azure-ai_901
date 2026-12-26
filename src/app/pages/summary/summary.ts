@@ -1,9 +1,9 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 import { Rich } from '../../shared/rich';
 import { RouterLink } from '@angular/router';
 import { I18n } from '../../core/i18n.service';
-import { Term } from '../../core/models';
-import { LESSONS } from '../../data/content';
+import { LessonBody, Term } from '../../core/models';
+import { LESSONS } from '../../data/catalog';
 import { PICK_TABLE } from '../../data/pick-table';
 import { Icon } from '../../shared/icon';
 
@@ -22,6 +22,8 @@ interface Card extends Term {
 })
 export class Summary {
   protected readonly i18n = inject(I18n);
+  /** Lesson content, loaded by the route. */
+  readonly bodies = input.required<Record<string, LessonBody>>();
   protected readonly lessons = LESSONS;
   protected readonly pick = PICK_TABLE;
 
@@ -32,14 +34,14 @@ export class Summary {
   );
 
   // ── Flashcards: every term from every lesson
-  private readonly allCards: Card[] = LESSONS.flatMap((x) =>
-    x.sections.flatMap((s) => (s.terms ?? []).map((t) => ({ ...t, lesson: x.id }))),
+  private readonly allCards = computed<Card[]>(() =>
+    LESSONS.flatMap((x) => this.bodies()[x.id].sections.flatMap((s) => (s.terms ?? []).map((t) => ({ ...t, lesson: x.id })))),
   );
   protected readonly cardFilter = signal<string>('');
   protected readonly order = signal<number[]>([]);
   protected readonly cards = computed(() => {
     const f = this.cardFilter();
-    const list = f ? this.allCards.filter((c) => c.lesson === f) : this.allCards;
+    const list = f ? this.allCards().filter((c) => c.lesson === f) : this.allCards();
     const ord = this.order();
     return ord.length === list.length ? ord.map((i) => list[i]) : list;
   });

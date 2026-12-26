@@ -2,8 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/c
 import { RouterLink } from '@angular/router';
 import { I18n } from '../../core/i18n.service';
 import { ProgressService } from '../../core/progress.service';
-import { domainOf, LESSONS, QUESTIONS, questionsFor } from '../../data/content';
-import { EXAM_BANK } from '../../data/exam-bank';
+import { BANK_TOTAL, LESSONS, questionsIn } from '../../data/catalog';
 import { UiKey } from '../../data/ui-text';
 import { Icon, IconName } from '../../shared/icon';
 import { ToastService } from '../../core/toast.service';
@@ -30,11 +29,11 @@ export class Practice {
   protected readonly lessons = LESSONS;
 
   protected readonly modes = computed<Mode[]>(() => [
-    { id: 'bank', icon: 'list', title: 'bank.title', desc: 'bank.card.d', count: EXAM_BANK.length, featured: true },
+    { id: 'bank', icon: 'list', title: 'bank.title', desc: 'bank.card.d', count: BANK_TOTAL, featured: true },
     { id: 'mock', icon: 'clock', title: 'prac.mock', desc: 'prac.mock.d', count: '40 · 45′', featured: true },
     { id: 'quick', icon: 'zap', title: 'prac.quick', desc: 'prac.quick.d', count: 10 },
-    { id: 'd1', icon: 'bulb', title: 'prac.d1', desc: 'prac.d1.d', count: QUESTIONS.filter((x) => domainOf(x) === 1).length },
-    { id: 'd2', icon: 'code', title: 'prac.d2', desc: 'prac.d2.d', count: QUESTIONS.filter((x) => domainOf(x) === 2).length },
+    { id: 'd1', icon: 'bulb', title: 'prac.d1', desc: 'prac.d1.d', count: questionsIn(1) },
+    { id: 'd2', icon: 'code', title: 'prac.d2', desc: 'prac.d2.d', count: questionsIn(2) },
     { id: 'wrong', icon: 'refresh', title: 'prac.wrong', desc: 'prac.wrong.d', count: this.p.wrong().length },
   ]);
 
@@ -50,10 +49,6 @@ export class Practice {
 
   protected pct(a: { correct: number; total: number }): number {
     return Math.round((a.correct / a.total) * 100);
-  }
-
-  protected count(id: string): number {
-    return questionsFor(id).length;
   }
 
   protected when(iso: string): string {

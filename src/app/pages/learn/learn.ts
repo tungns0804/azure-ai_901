@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { I18n } from '../../core/i18n.service';
 import { ProgressService } from '../../core/progress.service';
-import { LESSONS, questionsFor } from '../../data/content';
+import { LESSONS } from '../../data/catalog';
 import { UiKey } from '../../data/ui-text';
 import { Icon } from '../../shared/icon';
 
@@ -33,7 +33,7 @@ import { Icon } from '../../shared/icon';
                 <div class="row meta">
                   <span class="num">{{ x.order }}</span>
                   <span class="chip"><app-icon name="clock" [size]="13" /> {{ x.minutes }} {{ i18n.t('common.minutes') }}</span>
-                  <span class="chip"><app-icon name="target" [size]="13" /> {{ count(x.id) }}</span>
+                  <span class="chip"><app-icon name="target" [size]="13" /> {{ x.questions }}</span>
                   @if (done) { <span class="chip success"><app-icon name="check" [size]="13" /> {{ i18n.t('lesson.learned') }}</span> }
                 </div>
                 <h3>{{ i18n.p(x.title) }}</h3>
@@ -66,7 +66,4 @@ export class Learn {
     { n: 1, key: 'domain1' as UiKey, weight: '40–45%', lessons: LESSONS.filter((x) => x.domain === 1) },
     { n: 2, key: 'domain2' as UiKey, weight: '55–60%', lessons: LESSONS.filter((x) => x.domain === 2) },
   ];
-  protected count(id: string): number {
-    return questionsFor(id).length;
-  }
 }

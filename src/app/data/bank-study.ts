@@ -1,5 +1,5 @@
-import { Lesson, Question, Ref } from '../core/models';
-import { LESSONS } from './content';
+import { LessonMeta, Question, Ref } from '../core/models';
+import { LESSONS } from './catalog';
 
 const LEARN = 'https://learn.microsoft.com/en-us';
 
@@ -281,7 +281,7 @@ for (const line of QUIZ_SPEC.trim().split('\n')) {
 }
 
 export interface Study {
-  lesson: Lesson;
+  lesson: LessonMeta;
   ref?: Ref;
 }
 
@@ -301,5 +301,5 @@ export const studyFor = (n: number): Study | undefined => MAP.get(n);
 /** Study links for a regular question: its lesson and the Learn page for its feature. */
 export function studyForQuestion(q: Question): Study | undefined {
   const lesson = LESSONS.find((x) => x.id === q.lesson);
-  return lesson ? { lesson, ref: QUIZ_REF.get(q.id) ?? lesson.refs?.[0] } : undefined;
+  return lesson ? { lesson, ref: QUIZ_REF.get(q.id) } : undefined;
 }

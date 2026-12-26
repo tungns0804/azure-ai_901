@@ -4,9 +4,10 @@ import {
   withComponentInputBinding,
   withInMemoryScrolling,
   withNavigationErrorHandler,
-  withViewTransitions,
+  withPreloading,
 } from '@angular/router';
 import { routes } from './app.routes';
+import { IdlePreload } from './core/idle-preload';
 import { reloadOnStaleBuild } from './core/stale-build';
 
 export const appConfig: ApplicationConfig = {
@@ -16,7 +17,7 @@ export const appConfig: ApplicationConfig = {
       routes,
       withComponentInputBinding(),
       withNavigationErrorHandler(reloadOnStaleBuild),
-      withViewTransitions({ skipInitialTransition: true }),
+      withPreloading(IdlePreload),
       withInMemoryScrolling({ scrollPositionRestoration: 'top', anchorScrolling: 'enabled' }),
     ),
   ],

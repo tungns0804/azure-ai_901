@@ -14,13 +14,14 @@ import { RouterLink } from '@angular/router';
 import { I18n } from '../../core/i18n.service';
 import { ProgressService } from '../../core/progress.service';
 import { Question } from '../../core/models';
-import { QUESTIONS, domainOf, getLesson, questionsFor } from '../../data/content';
+import { getLesson } from '../../data/catalog';
+import { QUESTIONS, domainOf, questionsFor } from '../../data/questions';
 import { UiKey } from '../../data/ui-text';
 import { Icon } from '../../shared/icon';
 import { Illo } from '../../shared/illo';
 import { StudyLinks } from '../../shared/study-links';
 import { Why, WhyItem } from '../../shared/why';
-import { QUIZ_WHY } from '../../data/quiz-why';
+import type { QUIZ_WHY } from '../../data/quiz-why';
 import { studyForQuestion } from '../../data/bank-study';
 import { ToastService } from '../../core/toast.service';
 
@@ -133,7 +134,16 @@ export class Quiz {
     });
   }
 
+  /** The explanations are a big file, so they arrive after the first question is on screen. */
+  private readonly whyData = signal<typeof QUIZ_WHY | undefined>(undefined);
+  private loadWhy(): void {
+    if (this.whyData()) return;
+    // On failure the short explanation is shown instead, and the next check tries again.
+    import('../../data/quiz-why').then((m) => this.whyData.set(m.QUIZ_WHY)).catch(() => undefined);
+  }
+
   private start(): void {
+    this.loadWhy();
     this.items.set(this.build());
     this.answers.set(this.items().map(() => []));
     this.checked.set(this.items().map(() => false));
@@ -188,6 +198,7 @@ export class Quiz {
   }
 
   protected check(): void {
+    this.loadWhy();
     const it = this.item();
     const ok = sameSet(this.selected(), it.q.answer);
     this.progress.recordAnswer(it.q.id, ok);
@@ -289,7 +300,7 @@ export class Quiz {
 
   /** One explanation per option, in the order shown on screen, with the learner's pick marked. */
   protected why(it: Item, pick: number[] | undefined): WhyItem[] {
-    const lines = QUIZ_WHY[it.q.id];
+    const lines = this.whyData()?.[it.q.id];
     if (!lines) return [];
     const vi = this.i18n.lang() === 'vi' ? 1 : 0;
     return it.order.map((o, k) => ({

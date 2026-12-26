@@ -132,7 +132,7 @@ export const QUESTIONS_D1_EXTRA: Question[] = [
     ['Quota is assigned in tokens per minute, and RPM is derived from it.', 'Hạn mức được cấp theo token mỗi phút, và RPM được suy ra từ đó.']),
   q('m15', 'models-deploy',
     ['You must build semantic search over product descriptions. Which model should you deploy?', 'Bạn phải xây dựng tìm kiếm ngữ nghĩa trên mô tả sản phẩm. Nên triển khai model nào?'],
-    [['text-embedding-3-small', 'text-embedding-3-small'], ['gpt-image-1', 'gpt-image-1'], ['whisper', 'whisper'], ['gpt-4o-mini-tts', 'gpt-4o-mini-tts']],
+    [['text-embedding-3-small', 'text-embedding-3-small'], ['gpt-image-2', 'gpt-image-2'], ['whisper', 'whisper'], ['gpt-4o-mini-tts', 'gpt-4o-mini-tts']],
     0,
     ['Embedding models turn text into vectors for semantic search.', 'Model embedding biến văn bản thành vector để tìm kiếm ngữ nghĩa.']),
 

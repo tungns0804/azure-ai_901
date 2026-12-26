@@ -6,6 +6,9 @@ export interface L {
 
 export const l = (en: string, vi: string): L => ({ en, vi });
 
+/** One idea: a short name and a short hint, both bilingual. */
+export const r = (termEn: string, termVi: string, en: string, vi: string): Term => ({ term: l(termEn, termVi), def: l(en, vi) });
+
 export type Lang = 'en' | 'vi';
 export type Theme = 'light' | 'dark' | 'night';
 
@@ -54,9 +57,12 @@ export interface Term {
 
 export interface Section {
   heading: L;
-  /** One idea per item. Rendered one per line. */
-  points?: L[];
+  /** An example sentence the section talks about. */
+  quote?: L;
+  /** Vocabulary. Shown like facts, and also used as flashcards. */
   terms?: Term[];
+  /** One idea per row: name + hint. */
+  facts?: Term[];
   table?: { head: L[]; rows: L[][] };
   code?: { lang: string; src: string; caption?: L };
   note?: L;
@@ -65,22 +71,29 @@ export interface Section {
   diagram?: DiagramName;
 }
 
-export interface Lesson {
+/** What lists and menus need. Kept apart from the content so they stay small. */
+export interface LessonMeta {
   id: string;
   domain: 1 | 2;
   order: number;
   title: L;
   subtitle: L;
   minutes: number;
+  /** How many practice questions the lesson has (checked by scripts/check-content.mjs). */
+  questions: number;
   illo: IlloName;
-  objectives: L[];
-  /** "In plain words": an everyday explanation shown before the details. One idea per line. */
-  plain?: L[];
+}
+
+/** The content of one lesson. Each lesson is its own file, downloaded when it is opened. */
+export interface LessonBody {
+  /** "In plain words": an everyday picture, at most two lines. */
+  plain: L[];
   sections: Section[];
+  /** The lesson summary: "need → answer", one per line. */
   keyPoints: L[];
   examTips: L[];
   /** Official Microsoft Learn sources for this lesson. */
-  refs?: Ref[];
+  refs: Ref[];
 }
 
 export interface Question {

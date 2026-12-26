@@ -18,7 +18,7 @@
 
   <div class="topics">
     @for (t of shown(); track t.id; let ti = $index) {
-      <article class="card topic">
+      <article class="card topic lazy">
         <header class="row">
           <span class="num"><app-icon [name]="t.icon" [size]="16" /></span>
           <h2>{{ i18n.p(t.title) }}</h2>

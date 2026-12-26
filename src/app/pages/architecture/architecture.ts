@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { RouterLink } from '@angular/router';
 import { I18n } from '../../core/i18n.service';
 import { AI_VS_AZURE, ARCHITECTURES } from '../../data/architectures';
-import { getLesson } from '../../data/content';
+import { getLesson } from '../../data/catalog';
 import { Icon } from '../../shared/icon';
 import { ArchPlayer } from './arch-player';
 import { Rich } from '../../shared/rich';

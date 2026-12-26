@@ -1,7 +1,7 @@
 .back { margin-bottom: 12px; }
 .lesson-head .row { margin-top: 10px; }
 
-.card + .card, .grid, .grid + .card, .actions, .block { margin-top: 16px; }
+.card + .card, .grid, .grid + .card, app-lesson-note, app-lesson-note + .card, .actions, .block { margin-top: 16px; }
 .grid > .card { margin-top: 0; }
 
 h2 { display: flex; align-items: center; gap: 8px; }
@@ -114,3 +114,8 @@ h2 { display: flex; align-items: center; gap: 8px; }
 .key .lines li { color: var(--text); }
 .key h2 { color: var(--success); }
 .tips h2 { color: var(--warn); }
+
+.sum { scroll-margin-top: 72px; }
+.jump { cursor: pointer; border: 1px solid var(--border-strong); font: inherit; font-size: 0.78rem; font-weight: 600; &:hover { border-color: var(--primary); color: var(--primary); } }
+.quote { margin: 0; padding-left: 12px; border-left: 2px solid var(--primary); color: var(--text); font-weight: 500; }
+.diagram-wait { min-height: 340px; }
