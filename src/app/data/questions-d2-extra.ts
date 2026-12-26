@@ -33,7 +33,7 @@ export const QUESTIONS_D2_EXTRA: Question[] = [
     ['What does a deployment give you that a model in the catalog does not?', 'Deployment cho bạn điều gì mà model trong danh mục không có?'],
     [['A named endpoint your apps can call', 'Một endpoint có tên để ứng dụng gọi được'], ['The model training data', 'Dữ liệu huấn luyện của model'], ['A free unlimited quota', 'Hạn mức miễn phí không giới hạn'], ['A copy of the source code', 'Bản sao mã nguồn']],
     0,
-    ['You must deploy a model before apps can call it.', 'Bạn phải triển khai model thì ứng dụng mới gọi được.']),
+    ['You normally deploy a model before apps can call it. Instant access (preview) skips this step for some models.', 'Thông thường phải triển khai model thì ứng dụng mới gọi được. Instant access (preview) bỏ qua bước này với một số model.']),
   q('f15', 'foundry-prompts',
     ['Which TWO items belong in a good system message? (Choose two.)', 'HAI thành phần nào nên có trong system message tốt? (Chọn hai.)'],
     [["The assistant's role and scope", 'Vai trò và phạm vi của trợ lý'], ['What to do when it does not know the answer', 'Phải làm gì khi không biết câu trả lời'], ['The API key', 'API key'], ['The Azure subscription ID', 'Subscription ID của Azure']],

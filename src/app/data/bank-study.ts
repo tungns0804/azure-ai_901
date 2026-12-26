@@ -33,7 +33,7 @@ const REFS: Record<string, Ref> = {
   // Agents
   agents: { title: 'What is Microsoft Foundry Agent Service?', url: `${LEARN}/azure/foundry/agents/overview` },
   toolChoice: { title: 'Tool best practices (tool_choice)', url: `${LEARN}/azure/foundry/agents/concepts/tool-best-practice` },
-  publish: { title: 'Agent applications: publish an agent', url: `${LEARN}/azure/foundry/agents/how-to/agent-applications` },
+  publish: { title: 'Agent publishing: old and new model', url: `${LEARN}/azure/foundry/agents/how-to/migrate-agent-applications` },
   languageMcp: { title: 'Azure Language tools and agents (MCP server)', url: `${LEARN}/azure/ai-services/language-service/concepts/foundry-tools-agents` },
   // Azure Language and Translator
   ner: { title: 'Named entity recognition (NER)', url: `${LEARN}/azure/ai-services/language-service/named-entity-recognition/overview` },

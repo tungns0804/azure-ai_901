@@ -143,7 +143,7 @@ export const REVIEW_TOPICS: ReviewTopic[] = [
       p('TPM', 'Processing speed and scale', 'Tốc độ và quy mô xử lý', [87]),
       p('Evaluators', 'Score quality and safety', 'Chấm chất lượng và an toàn', [49]),
       p('GPT', 'Writes and summarizes text', 'Viết và tóm tắt văn bản', [93, 94, 148]),
-      p('DALL-E', 'Creates images', 'Tạo ảnh', [94, 96]),
+      p('DALL-E', 'Creates images. Retired March 4, 2026, now gpt-image', 'Tạo ảnh. Đã ngừng 04/03/2026, nay là gpt-image', [94, 96]),
       p('Whisper', 'Speech → text', 'Giọng nói → chữ', [116]),
       p('Embedding', 'Text → numeric vectors', 'Văn bản → vector số', [78, 116]),
     ],
@@ -222,7 +222,7 @@ export const REVIEW_TOPICS: ReviewTopic[] = [
 export const REVIEW_DOUBTS: ReviewPoint[] = [
   p(['Q53, statement 3', 'Câu 53, ý 3'], 'The key says saving publishes the agent; Question 138 says publishing is separate', 'Đáp án đề: lưu là tự publish; Câu 138: publish là bước riêng', [53, 138]),
   p(['Publish today', 'Publish hiện nay'], 'New docs: creating an agent already gives an endpoint; publish sends it to Teams / M365', 'Tài liệu mới: tạo agent là có endpoint; publish để đưa lên Teams / M365', [53, 138]),
-  p(['Q54', 'Câu 54'], 'Key: responses.create. Real Images API: images.generate', 'Đáp án đề: responses.create. Images API thật: images.generate', [54]),
+  p(['Q54', 'Câu 54'], 'Key: responses.create. Microsoft Learn: images.generate', 'Đáp án đề: responses.create. Microsoft Learn: images.generate', [54]),
   p(['Q47', 'Câu 47'], 'The key writes binary data; the real value is base64, as in Question 98', 'Đáp án đề ghi dữ liệu binary; thực tế là base64 như Câu 98', [47, 98]),
   p(['Q11, Q72', 'Câu 11, 72'], 'The code uses input_url; the current SDK uses inputs=[AnalysisInput(url=...)]', 'Code trong đề dùng input_url; SDK hiện tại dùng inputs=[AnalysisInput(url=...)]', [11, 72]),
   p(['Q129', 'Câu 129'], 'Broken question; the real answer is NER, as in Question 134', 'Câu bị lỗi; đáp án thật là NER như Câu 134', [129, 134]),

@@ -81,7 +81,7 @@ Return prices in USD.`,
     },
   ],
   keyPoints: [
-    l('Order: Foundry resource, then project, then deployment', 'Thứ tự: Foundry resource, rồi project, rồi deployment'),
+    l('Order: Foundry resource, then project, then agents. Projects share the model deployments', 'Thứ tự: Foundry resource, rồi project, rồi agent. Các project dùng chung model deployment'),
     l('Apps call → the deployment name', 'Ứng dụng gọi → tên deployment'),
     l('Behaviour rules → system message', 'Quy tắc hành vi → system message'),
     l('Examples in the prompt → few-shot', 'Có ví dụ trong prompt → few-shot'),
