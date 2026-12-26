@@ -4,6 +4,8 @@ import { L, l } from '../core/models';
  * The AI-901 question bank (159 questions, in the order of the source PDF).
  * Questions and options stay in English, the language of the real exam.
  * Explanations are bilingual.
+ * Never change a question, its options or its answer: they come from the real exam.
+ * When Microsoft Learn says something else, add a `note` instead.
  *
  * Two shapes:
  * - choice: pick one option (or N options when `answer` has more than one index)
@@ -280,8 +282,8 @@ export const EXAM_BANK: BankQuestion[] = [
     ['The source answer is responses.create, the unified Responses API call.',
      'Đáp án trong tài liệu là responses.create, lệnh gọi thống nhất của Responses API.'],
     { code: 'response = client.________(\n    model="gpt-image-1",\n    prompt=prompt\n)',
-      ...note('The source answer looks wrong: Microsoft Learn calls the Images API with client.images.generate(model=..., prompt=...). responses.create takes input, not prompt. In the real exam, choose images.generate if the question says "Images API".',
-        'Đáp án của tài liệu có vẻ sai: Microsoft Learn gọi Images API bằng client.images.generate(model=..., prompt=...). responses.create nhận input, không nhận prompt. Khi thi thật, nếu đề ghi "Images API" thì chọn images.generate.') }),
+      ...note('The answer from the source is kept. Microsoft Learn differs: it calls the Images API with client.images.generate(model=..., prompt=...). responses.create takes input, not prompt.',
+        'Giữ đáp án của đề. Microsoft Learn thì khác: gọi Images API bằng client.images.generate(model=..., prompt=...). responses.create nhận input, không nhận prompt.') }),
   c(55, 'You are developing a lightweight application that will call an agent programmatically by using the Microsoft Foundry SDK. You need to identify the agent ID. What should you do?',
     ['In the model catalog, open the model card and copy the model family name.', 'In the Foundry portal, copy the project name.', 'In the Foundry tool catalog, copy the tool name used by the agent.', 'In the Foundry playground, select Code, and view the .env variables.'], 3,
     ['The playground "Code" view shows ready-to-use code and .env values, including the agent ID.',
