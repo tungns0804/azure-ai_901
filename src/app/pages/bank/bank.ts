@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, effect, inject, signal } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { I18n } from '../../core/i18n.service';
 import { ProgressService } from '../../core/progress.service';
@@ -48,7 +49,7 @@ function emptyPick(q: BankQuestion): number[] {
 
 @Component({
   selector: 'app-bank',
-  imports: [RouterLink, Icon, Rich, StudyLinks, Why],
+  imports: [NgTemplateOutlet, RouterLink, Icon, Rich, StudyLinks, Why],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './bank.html',
   styleUrl: './bank.scss',
@@ -154,6 +155,7 @@ export class Bank {
   }
 
   protected pause(): void {
+    this.confirmingReset.set(false);
     this.running.set(false);
     this.top();
   }
@@ -161,7 +163,19 @@ export class Bank {
   /** Nothing graded yet means nothing to lose, so no confirmation is needed. */
   protected askReset(): void {
     if (this.tally().done) this.confirmingReset.set(true);
-    else this.reset();
+    else this.confirmReset();
+  }
+
+  /** While answering, go straight to a new question 1 in the same mode. On the intro, back to the start options. */
+  protected confirmReset(): void {
+    if (!this.running()) {
+      this.reset();
+      return;
+    }
+    const shuffled = this.session()?.order.some((bi, i) => bi !== i) ?? false;
+    this.confirmingReset.set(false);
+    this.start(shuffled);
+    this.toast.show(this.i18n.t('bank.restarted'), 'refresh', 'info');
   }
 
   protected reset(): void {
@@ -227,6 +241,11 @@ export class Bank {
   protected onKey(e: KeyboardEvent): void {
     const q = this.q();
     if (!this.running() || this.finished() || !q || (e.target as HTMLElement)?.tagName === 'INPUT') return;
+    // Do not answer or skip a question while the learner is deciding whether to start over.
+    if (this.confirmingReset()) {
+      if (e.key === 'Escape') this.confirmingReset.set(false);
+      return;
+    }
     if (e.key === 'Enter') {
       e.preventDefault();
       this.isChecked() ? this.next() : this.check();

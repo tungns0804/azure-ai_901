@@ -206,6 +206,7 @@ export const UI = {
   'bank.resetAskD': l('Graded answers that will be deleted: {n}. This cannot be undone.', '{n} câu đã chấm trong lượt này sẽ bị xoá và không khôi phục được.'),
   'bank.resetYes': l('Delete and start over', 'Xoá và làm lại'),
   'bank.resetNo': l('Cancel', 'Huỷ'),
+  'bank.restarted': l('Started over from question 1.', 'Đã bắt đầu lại từ câu 1.'),
   'bank.resetDone': l('Run cleared. Choose how to start.', 'Đã xoá lượt cũ. Hãy chọn cách làm.'),
   'bank.pause': l('Pause', 'Tạm dừng'),
   'bank.tally': l('Correct / answered', 'Đúng / đã làm'),

@@ -12,15 +12,7 @@
     <section class="card intro">
       @if (session(); as s) {
         @if (confirmingReset()) {
-          <div class="resume" role="alert">
-            <div>
-              <strong>{{ i18n.t('bank.resetAsk') }}</strong>
-              <span class="muted small">{{ i18n.t('bank.resetAskD', { n: tally().done }) }}</span>
-            </div>
-            <span class="spacer"></span>
-            <button type="button" class="btn" (click)="confirmingReset.set(false)">{{ i18n.t('bank.resetNo') }}</button>
-            <button type="button" class="btn danger" (click)="reset()"><app-icon name="refresh" [size]="16" /> {{ i18n.t('bank.resetYes') }}</button>
-          </div>
+          <ng-container [ngTemplateOutlet]="resetPrompt" />
         } @else {
           <div class="resume">
             <div>
@@ -71,11 +63,18 @@
         <strong>{{ i18n.t('bank.title') }}</strong>
         <span class="muted small">{{ i18n.t('quiz.question') }} {{ idx() + 1 }} {{ i18n.t('quiz.of') }} {{ total }}</span>
       </div>
+      <button type="button" class="btn sm ghost restart" [disabled]="confirmingReset()" (click)="askReset()"
+        [attr.title]="i18n.t('bank.reset')" [attr.aria-label]="i18n.t('bank.reset')">
+        <app-icon name="refresh" [size]="14" /> <span>{{ i18n.t('bank.reset') }}</span>
+      </button>
       <div class="tally" [attr.title]="i18n.t('bank.tally')">
         <app-icon name="check" [size]="16" /> {{ tally().right }}/{{ tally().done }}
       </div>
     </header>
     <div class="bar progress"><i [style.width.%]="(tally().done / total) * 100"></i></div>
+    @if (confirmingReset()) {
+      <div class="card reset-bar"><ng-container [ngTemplateOutlet]="resetPrompt" /></div>
+    }
 
     @if (q(); as q) {
       <section class="card question" [attr.data-q]="idx()">
@@ -248,3 +247,16 @@
     </section>
   }
 </div>
+
+<!-- Asked before a run with graded answers is deleted: on the intro and while answering. -->
+<ng-template #resetPrompt>
+  <div class="resume" role="alert">
+    <div>
+      <strong>{{ i18n.t('bank.resetAsk') }}</strong>
+      <span class="muted small">{{ i18n.t('bank.resetAskD', { n: tally().done }) }}</span>
+    </div>
+    <span class="spacer"></span>
+    <button type="button" class="btn" (click)="confirmingReset.set(false)">{{ i18n.t('bank.resetNo') }}</button>
+    <button type="button" class="btn danger" (click)="confirmReset()"><app-icon name="refresh" [size]="16" /> {{ i18n.t('bank.resetYes') }}</button>
+  </div>
+</ng-template>
