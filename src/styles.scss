@@ -5,24 +5,25 @@
 
 :root,
 [data-theme='light'] {
-  --bg: #fafbfc;
+  --bg: #edf0f5;
   --surface: #ffffff;
-  --surface-2: #f3f5f8;
-  --text: #161b26;
-  --text-2: #3a4354;
-  --muted: #626d80;
+  --surface-2: #e8ecf3;
+  --text: #0b1220;
+  --text-2: #263041;
+  --muted: #4a5568;
   --hl: #fde68a;
-  --border: #e4e8ee;
-  --primary: #2f5fd0;
+  --border: #c8d0dc;
+  --border-strong: #8793a6;
+  --primary: #1d4fc4;
   --primary-2: #7c3aed;
-  --primary-soft: #edf2fd;
+  --primary-soft: #dee8fd;
   --on-primary: #ffffff;
   --accent: #06b6d4;
-  --success: #16a34a;
-  --success-soft: #dcfce7;
-  --danger: #dc2626;
+  --success: #11703a;
+  --success-soft: #d8f5e2;
+  --danger: #c01c1c;
   --danger-soft: #fee2e2;
-  --warn: #d97706;
+  --warn: #9a4b05;
   --warn-soft: #fef3c7;
   --code-bg: #0f172a;
   --code-text: #e2e8f0;
@@ -32,18 +33,19 @@
 }
 
 [data-theme='dark'] {
-  --bg: #0f1217;
-  --surface: #14181f;
-  --surface-2: #1b2029;
-  --text: #e9edf5;
-  --text-2: #bcc5d4;
-  --muted: #8a95a8;
+  --bg: #090c11;
+  --surface: #151a23;
+  --surface-2: #212836;
+  --text: #f6f8fc;
+  --text-2: #d5dce8;
+  --muted: #a6b1c3;
   --hl: rgba(250, 204, 21, 0.28);
-  --border: #262d39;
-  --primary: #7eabf8;
+  --border: #374154;
+  --border-strong: #69768e;
+  --primary: #8fb8ff;
   --primary-2: #a78bfa;
-  --primary-soft: rgba(126, 171, 248, 0.11);
-  --on-primary: #0f1217;
+  --primary-soft: rgba(143, 184, 255, 0.17);
+  --on-primary: #090c11;
   --accent: #22d3ee;
   --success: #4ade80;
   --success-soft: rgba(74, 222, 128, 0.14);
@@ -60,18 +62,19 @@
 
 /* Night light: warm amber palette with almost no blue, easy on the eyes late at night. */
 [data-theme='night'] {
-  --bg: #1b1510;
+  --bg: #140f0a;
   --surface: #241c15;
   --surface-2: #2e241a;
-  --text: #fbecd3;
-  --text-2: #e3cba8;
-  --muted: #ad9374;
+  --text: #fff3df;
+  --text-2: #efdbbb;
+  --muted: #c9af8d;
   --hl: rgba(245, 165, 36, 0.32);
-  --border: #3d3024;
+  --border: #574531;
+  --border-strong: #8f7353;
   --primary: #f5a524;
   --primary-2: #f97316;
-  --primary-soft: rgba(245, 165, 36, 0.14);
-  --on-primary: #1b1510;
+  --primary-soft: rgba(245, 165, 36, 0.18);
+  --on-primary: #140f0a;
   --accent: #eab308;
   --success: #a3c639;
   --success-soft: rgba(163, 198, 57, 0.15);
@@ -205,6 +208,7 @@ button { font: inherit; color: inherit; }
     &.active {
       background: var(--primary-soft);
       color: var(--primary);
+      font-weight: 600;
     }
   }
 }
@@ -400,7 +404,7 @@ button { font: inherit; color: inherit; }
   gap: 8px;
   padding: 8px 14px;
   border-radius: 8px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-strong);
   background: var(--surface);
   color: var(--text);
   font-weight: 500;
@@ -451,9 +455,9 @@ button { font: inherit; color: inherit; }
 
 /* ── Progress bars */
 .bar {
-  height: 4px;
+  height: 5px;
   border-radius: 999px;
-  background: var(--surface-2);
+  background: var(--border);
   overflow: hidden;
   > i {
     display: block;
@@ -605,9 +609,9 @@ table.tbl {
     font-weight: 500;
     color: var(--text);
     padding: 10px 12px;
-    border-radius: 10px;
-    border: 1px solid var(--border);
-    background: var(--surface-2);
+    border-radius: 8px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
   }
 }
 

@@ -13,7 +13,7 @@ export class ThemeService {
       localStorage.setItem(KEY, theme);
       document.documentElement.dataset['theme'] = theme;
       const meta = document.querySelector('meta[name="theme-color"]');
-      meta?.setAttribute('content', theme === 'light' ? '#fafbfc' : theme === 'dark' ? '#0f1217' : '#1b1510');
+      meta?.setAttribute('content', theme === 'light' ? '#edf0f5' : theme === 'dark' ? '#090c11' : '#140f0a');
     });
   }
 
