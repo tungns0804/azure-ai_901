@@ -7,13 +7,12 @@ import { LESSONS, QUESTIONS } from '../../data/content';
 import { PLAN } from '../../data/roadmap';
 import { UiKey } from '../../data/ui-text';
 import { Icon } from '../../shared/icon';
-import { Illo } from '../../shared/illo';
 import { PlanTaskList } from '../roadmap/plan-task-list';
 import { CountUp } from '../../shared/count-up';
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, Icon, Illo, PlanTaskList, CountUp],
+  imports: [RouterLink, Icon, PlanTaskList, CountUp],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './home.html',
   styleUrl: './home.scss',

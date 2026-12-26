@@ -6,7 +6,6 @@ import { domainOf, LESSONS, QUESTIONS, questionsFor } from '../../data/content';
 import { EXAM_BANK } from '../../data/exam-bank';
 import { UiKey } from '../../data/ui-text';
 import { Icon, IconName } from '../../shared/icon';
-import { Illo } from '../../shared/illo';
 import { ToastService } from '../../core/toast.service';
 
 interface Mode {
@@ -20,7 +19,7 @@ interface Mode {
 
 @Component({
   selector: 'app-practice',
-  imports: [RouterLink, Icon, Illo],
+  imports: [RouterLink, Icon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './practice.html',
   styleUrl: './practice.scss',

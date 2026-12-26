@@ -6,13 +6,12 @@ import { PlanDay } from '../../core/models';
 import { PLAN, TOTAL_HOURS } from '../../data/roadmap';
 import { UiKey } from '../../data/ui-text';
 import { Icon } from '../../shared/icon';
-import { Illo } from '../../shared/illo';
 import { PlanTaskList } from './plan-task-list';
 import { ToastService } from '../../core/toast.service';
 
 @Component({
   selector: 'app-roadmap',
-  imports: [Icon, Illo, PlanTaskList],
+  imports: [Icon, PlanTaskList],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './roadmap.html',
   styleUrl: './roadmap.scss',

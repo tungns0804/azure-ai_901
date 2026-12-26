@@ -6,7 +6,6 @@ import { Term } from '../../core/models';
 import { LESSONS } from '../../data/content';
 import { PICK_TABLE } from '../../data/pick-table';
 import { Icon } from '../../shared/icon';
-import { Illo } from '../../shared/illo';
 
 type Tab = 'sheet' | 'cards' | 'pick';
 
@@ -16,7 +15,7 @@ interface Card extends Term {
 
 @Component({
   selector: 'app-summary',
-  imports: [Rich, RouterLink, Icon, Illo],
+  imports: [Rich, RouterLink, Icon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './summary.html',
   styleUrl: './summary.scss',

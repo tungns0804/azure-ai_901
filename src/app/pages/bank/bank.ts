@@ -7,7 +7,6 @@ import { studyFor } from '../../data/bank-study';
 import { BANK_WHY } from '../../data/bank-why';
 import { BankQuestion, EXAM_BANK } from '../../data/exam-bank';
 import { Icon } from '../../shared/icon';
-import { Illo } from '../../shared/illo';
 import { Rich } from '../../shared/rich';
 import { StudyLinks } from '../../shared/study-links';
 import { Why, WhyItem } from '../../shared/why';
@@ -49,7 +48,7 @@ function emptyPick(q: BankQuestion): number[] {
 
 @Component({
   selector: 'app-bank',
-  imports: [RouterLink, Icon, Illo, Rich, StudyLinks, Why],
+  imports: [RouterLink, Icon, Rich, StudyLinks, Why],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './bank.html',
   styleUrl: './bank.scss',

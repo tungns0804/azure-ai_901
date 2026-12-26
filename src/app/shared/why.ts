@@ -51,13 +51,11 @@ export interface WhyItem {
   `,
   styles: `
     :host { display: block; margin-top: 4px; }
-    .w-title { margin: 0 0 8px; font-weight: 700; color: var(--text); }
-    .why { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+    .w-title { margin: 0 0 8px; font-weight: 600; color: var(--text); }
+    .why { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
     li {
-      display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 10px;
-      background: color-mix(in srgb, var(--surface) 70%, transparent); border: 1px solid var(--border);
-      &.ok { border-color: color-mix(in srgb, var(--success) 45%, var(--border)); }
-      &.mine:not(.ok) { border-color: color-mix(in srgb, var(--danger) 55%, var(--border)); }
+      display: flex; gap: 10px; align-items: flex-start; padding: 10px 0;
+      & + li { border-top: 1px solid var(--border); }
     }
     .w-mark {
       flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; margin-top: 1px;
@@ -66,10 +64,10 @@ export interface WhyItem {
     li.ok .w-mark { background: var(--success-soft); color: var(--success); }
     .w-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
     .w-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
-    .w-key { font-family: var(--mono); font-weight: 700; color: var(--muted); }
-    .w-label { font-weight: 700; color: var(--text); }
+    .w-key { font-family: var(--mono); font-weight: 600; color: var(--muted); }
+    .w-label { font-weight: 600; color: var(--text); }
     .w-tag {
-      font-size: 0.75rem; font-weight: 700; padding: 1px 8px; border-radius: 999px;
+      font-size: 0.75rem; font-weight: 600; padding: 1px 8px; border-radius: 999px;
       background: var(--success-soft); color: var(--success);
       &.bad { background: var(--danger-soft); color: var(--danger); }
       &.you { background: var(--primary-soft); color: var(--primary); }

@@ -7,26 +7,9 @@
         <h1>{{ i18n.t('bank.title') }}</h1>
         <p class="sub">{{ i18n.t('bank.sub', { n: total }) }}</p>
       </div>
-      <app-illo name="quiz" />
     </header>
 
-    <a class="card review-link" routerLink="/practice/bank/review">
-      <span class="rl-icon"><app-icon name="book" [size]="20" /></span>
-      <span class="rl-text">
-        <strong>{{ i18n.t('bank.review') }}</strong>
-        <span class="muted small">{{ i18n.t('bank.reviewD', { n: total }) }}</span>
-      </span>
-      <app-icon name="play" [size]="16" />
-    </a>
-
     <section class="card intro">
-      <ul class="rules">
-        <li><app-icon name="check" [size]="18" /> {{ i18n.t('bank.rule1') }}</li>
-        <li><app-icon name="bulb" [size]="18" /> {{ i18n.t('bank.rule2') }}</li>
-        <li><app-icon name="trophy" [size]="18" /> {{ i18n.t('bank.rule3') }}</li>
-        <li><app-icon name="globe" [size]="18" /> {{ i18n.t('bank.rule4') }}</li>
-      </ul>
-
       @if (session(); as s) {
         <div class="resume">
           <div>
@@ -37,6 +20,13 @@
           <button type="button" class="btn primary" (click)="resume()"><app-icon name="play" [size]="16" /> {{ i18n.t('common.continue') }}</button>
         </div>
       }
+
+      <ul class="rules">
+        <li><app-icon name="check" [size]="16" /> {{ i18n.t('bank.rule1') }}</li>
+        <li><app-icon name="bulb" [size]="16" /> {{ i18n.t('bank.rule2') }}</li>
+        <li><app-icon name="trophy" [size]="16" /> {{ i18n.t('bank.rule3') }}</li>
+        <li><app-icon name="globe" [size]="16" /> {{ i18n.t('bank.rule4') }}</li>
+      </ul>
 
       <div class="row starts">
         <button type="button" class="btn" [class.primary]="!session()" (click)="start(false)">
@@ -52,9 +42,18 @@
         <p class="muted small">{{ i18n.t('bank.restartNote') }}</p>
       }
     </section>
+
+    <a class="card review-link" routerLink="/practice/bank/review">
+      <span class="rl-icon"><app-icon name="book" [size]="20" /></span>
+      <span class="rl-text">
+        <strong>{{ i18n.t('bank.review') }}</strong>
+        <span class="muted small">{{ i18n.t('bank.reviewD', { n: total }) }}</span>
+      </span>
+      <app-icon name="play" [size]="16" />
+    </a>
   } @else if (!finished()) {
     <!-- Runner -->
-    <header class="quiz-top card">
+    <header class="quiz-top">
       <button type="button" class="btn sm ghost" (click)="pause()"><app-icon name="x" [size]="14" /> {{ i18n.t('bank.pause') }}</button>
       <div class="qt-title">
         <strong>{{ i18n.t('bank.title') }}</strong>

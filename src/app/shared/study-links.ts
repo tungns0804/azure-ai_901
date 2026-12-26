@@ -26,10 +26,10 @@ import { Icon } from './icon';
   styles: `
     :host { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 10px; font-size: 0.86rem; }
     :host:empty { display: none; }
-    .sl-label { font-weight: 700; color: var(--muted); }
+    .sl-label { font-weight: 600; color: var(--muted); }
     .sl-link {
       display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px;
-      background: var(--primary-soft); color: var(--primary); font-weight: 600; text-decoration: none;
+      background: var(--primary-soft); color: var(--primary); font-weight: 500; text-decoration: none;
       transition: background 0.15s;
       &:hover { background: color-mix(in srgb, var(--primary) 22%, transparent); }
     }

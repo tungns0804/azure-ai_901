@@ -5,7 +5,6 @@
       <h1>{{ i18n.t('sum.title') }}</h1>
       <p class="sub">{{ i18n.t('sum.sub') }}</p>
     </div>
-    <app-illo name="summary" />
   </header>
 
   <div class="tabs seg" role="tablist">
@@ -29,7 +28,7 @@
           </button>
         }
       </div>
-      <div class="sheet stagger">
+      <div class="sheet">
         @for (x of sheetLessons(); track x.id) {
           <article class="card sheet-card">
             <header class="row">
@@ -89,7 +88,7 @@
       <div class="row filter">
         <button type="button" class="btn sm" (click)="revealAll()"><app-icon name="rotate" [size]="14" /> {{ i18n.t('common.all') }}</button>
       </div>
-      <div class="pick stagger">
+      <div class="pick">
         @for (r of pick; track $index; let i = $index) {
           <button type="button" class="card pick-row" [class.open]="revealed().has(i)" (click)="toggleReveal(i)">
             <span class="scenario"><span class="muted small">{{ i18n.t('sum.scenario') }}</span>{{ i18n.p(r[0]) }}</span>

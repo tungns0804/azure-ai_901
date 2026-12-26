@@ -5,11 +5,10 @@ import { ProgressService } from '../../core/progress.service';
 import { LESSONS, questionsFor } from '../../data/content';
 import { UiKey } from '../../data/ui-text';
 import { Icon } from '../../shared/icon';
-import { Illo } from '../../shared/illo';
 
 @Component({
   selector: 'app-learn',
-  imports: [RouterLink, Icon, Illo],
+  imports: [RouterLink, Icon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page">
@@ -19,7 +18,6 @@ import { Illo } from '../../shared/illo';
           <h1>{{ i18n.t('learn.title') }}</h1>
           <p class="sub">{{ i18n.t('learn.sub') }}</p>
         </div>
-        <app-illo name="genai" />
       </header>
 
       @for (d of domains; track d.n) {
@@ -28,11 +26,10 @@ import { Illo } from '../../shared/illo';
             <span class="chip primary">{{ i18n.t('common.domain') }} {{ d.n }} · {{ d.weight }}</span>
             <h2>{{ i18n.t(d.key) }}</h2>
           </div>
-          <div class="grid c3 stagger">
+          <div class="grid c3">
             @for (x of d.lessons; track x.id) {
               @let done = p.doneLessons().has(x.id);
               <a class="card hover lesson-card" [routerLink]="['/learn', x.id]" [class.done]="done">
-                <div class="thumb"><app-illo [name]="x.illo" /></div>
                 <div class="row meta">
                   <span class="num">{{ x.order }}</span>
                   <span class="chip"><app-icon name="clock" [size]="13" /> {{ x.minutes }} {{ i18n.t('common.minutes') }}</span>
@@ -53,16 +50,12 @@ import { Illo } from '../../shared/illo';
     .lesson-card { display: flex; flex-direction: column; color: inherit; padding: 16px; }
     .lesson-card h3 { margin: 10px 0 4px; }
     .lesson-card p { margin: 0; color: var(--text-2); }
-    .lesson-card .thumb { transition: transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1); }
-    .lesson-card:hover .thumb { transform: scale(1.04) rotate(-1deg); }
-    .lesson-card:hover .num { animation: wiggle 0.5s ease; }
     .lesson-card.done { border-color: color-mix(in srgb, var(--success) 50%, var(--border)); }
-    .thumb { border-radius: 12px; background: var(--surface-2); padding: 6px 18px; }
-    .meta { margin-top: 12px; gap: 6px; }
+    .meta { gap: 6px; }
     .num {
-      width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center;
-      background: linear-gradient(135deg, var(--primary), var(--primary-2)); color: var(--on-primary);
-      font-weight: 800; font-size: 0.85rem;
+      width: 24px; height: 24px; border-radius: 6px; display: grid; place-items: center;
+      background: var(--primary-soft); color: var(--primary);
+      font-weight: 600; font-size: 0.85rem;
     }
   `,
 })

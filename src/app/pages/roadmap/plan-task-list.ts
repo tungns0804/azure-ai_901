@@ -28,13 +28,14 @@ import { Icon } from '../../shared/icon';
     </ul>
   `,
   styles: `
-    .tasks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+    .tasks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
     li {
       display: flex; align-items: center; gap: 12px;
-      padding: 10px 12px 10px 14px; border-radius: 12px; background: var(--surface-2);
+      padding: 8px 0;
+      & + li { border-top: 1px solid var(--border); }
     }
     .txt { flex: 1; }
-    .txt::before { content: '→'; color: var(--primary); font-weight: 800; margin-right: 8px; }
+    .txt::before { content: '→'; color: var(--primary); font-weight: 600; margin-right: 8px; }
     @media (max-width: 520px) { li { flex-direction: column; align-items: flex-start; } }
   `,
 })

@@ -5,7 +5,6 @@
       <h1>{{ i18n.t('review.title') }}</h1>
       <p class="sub">{{ i18n.t('review.sub', { n: total }) }}</p>
     </div>
-    <app-illo name="summary" />
   </header>
 
   <div class="row filter">
@@ -17,7 +16,7 @@
     }
   </div>
 
-  <div class="topics stagger">
+  <div class="topics">
     @for (t of shown(); track t.id; let ti = $index) {
       <article class="card topic">
         <header class="row">

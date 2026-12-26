@@ -6,14 +6,13 @@ import { REVIEW_DOUBTS, REVIEW_TOPICS, ReviewTopic } from '../../data/bank-revie
 import { studyFor } from '../../data/bank-study';
 import { BankQuestion, EXAM_BANK } from '../../data/exam-bank';
 import { Icon } from '../../shared/icon';
-import { Illo } from '../../shared/illo';
 import { Rich } from '../../shared/rich';
 import { StudyLinks } from '../../shared/study-links';
 
 /** Fast theory review of the key questions, grouped by topic, before the practice run. */
 @Component({
   selector: 'app-bank-review',
-  imports: [NgTemplateOutlet, RouterLink, Icon, Illo, Rich, StudyLinks],
+  imports: [NgTemplateOutlet, RouterLink, Icon, Rich, StudyLinks],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './bank-review.html',
   styleUrl: './bank-review.scss',

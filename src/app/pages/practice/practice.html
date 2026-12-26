@@ -5,19 +5,18 @@
       <h1>{{ i18n.t('prac.title') }}</h1>
       <p class="sub">{{ i18n.t('prac.sub') }}</p>
     </div>
-    <app-illo name="quiz" />
   </header>
 
-  <section class="grid c3 stagger modes">
+  <section class="grid c3 modes">
     @for (m of modes(); track m.id) {
       @let empty = m.id === 'wrong' && m.count === 0;
       <a class="card hover mode" [class.featured]="m.featured" [class.disabled]="empty"
          [routerLink]="empty ? null : ['/practice', m.id]">
-        <div class="mode-ico"><app-icon [name]="m.icon" [size]="22" /></div>
+        <div class="mode-ico"><app-icon [name]="m.icon" [size]="18" /></div>
         <h3>{{ i18n.t(m.title) }}</h3>
         <p class="muted small">{{ empty ? i18n.t('prac.wrong.none') : i18n.t(m.desc) }}</p>
         <div class="row">
-          <span class="chip" [class.primary]="!m.featured">{{ m.count }} @if (m.id !== 'mock') { {{ i18n.t('common.questions') }} }</span>
+          <span class="chip" [class.primary]="m.featured">{{ m.count }} @if (m.id !== 'mock') { {{ i18n.t('common.questions') }} }</span>
           <span class="spacer"></span>
           <app-icon name="arrowRight" [size]="18" />
         </div>

@@ -14,7 +14,7 @@
     </div>
   } @else if (!finished()) {
     <!-- Runner -->
-    <header class="quiz-top card">
+    <header class="quiz-top" [class.wide]="isExam()">
       <a class="btn sm ghost" routerLink="/practice"><app-icon name="x" [size]="14" /> {{ i18n.t('quiz.quit') }}</a>
       <div class="qt-title">
         <strong>{{ title() }}</strong>
@@ -26,7 +26,7 @@
         </div>
       }
     </header>
-    <div class="bar progress"><i [style.width.%]="((isExam() ? answeredCount() : idx() + (isChecked() ? 1 : 0)) / items().length) * 100"></i></div>
+    <div class="bar progress" [class.wide]="isExam()"><i [style.width.%]="((isExam() ? answeredCount() : idx() + (isChecked() ? 1 : 0)) / items().length) * 100"></i></div>
 
     <div class="runner" [class.exam]="isExam()">
       @if (item(); as it) {

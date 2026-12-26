@@ -4,13 +4,12 @@ import { I18n } from '../../core/i18n.service';
 import { AI_VS_AZURE, ARCHITECTURES } from '../../data/architectures';
 import { getLesson } from '../../data/content';
 import { Icon } from '../../shared/icon';
-import { Illo } from '../../shared/illo';
 import { ArchPlayer } from './arch-player';
 import { Rich } from '../../shared/rich';
 
 @Component({
   selector: 'app-architecture',
-  imports: [RouterLink, Icon, Illo, ArchPlayer, Rich],
+  imports: [RouterLink, Icon, ArchPlayer, Rich],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './architecture.html',
   styleUrl: './architecture.scss',

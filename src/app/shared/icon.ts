@@ -62,7 +62,7 @@ export class Icon {
   // The SVG strings are static constants defined above, so bypassing the sanitizer is safe.
   protected readonly svg = computed(() =>
     this.san.bypassSecurityTrustHtml(
-      `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${PATHS[this.name()]}</svg>`,
+      `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${PATHS[this.name()]}</svg>`,
     ),
   );
 }

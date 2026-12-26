@@ -20,7 +20,6 @@ import { UiKey } from '../data/ui-text';
         <button type="button" role="radio" [attr.aria-checked]="theme.theme() === t.id" [class.on]="theme.theme() === t.id"
           [attr.title]="i18n.t(t.label)" [attr.aria-label]="i18n.t(t.label)" (click)="theme.set(t.id)">
           <app-icon [name]="t.icon" [size]="16" />
-          @if (!compact()) { <span class="seg-label">{{ i18n.t(t.label) }}</span> }
         </button>
       }
     </div>
